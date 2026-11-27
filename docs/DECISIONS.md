@@ -95,13 +95,13 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 ## D-013 — Task structure: binary primary task, multi-class secondary task
 - Date: 2026-11-11
 - By: Ido
-- Status: Active
+- Status: Superseded by D-017
 - Decision: Primary task is binary (Hebrew prompt vs. non-Hebrew prompt). Secondary task is multi-class identification of the prompt language (8 classes, see D-014). Text-level only; no account level.
 
 ## D-014 — Prompt languages
 - Date: 2026-11-11
 - By: Ido
-- Status: Active
+- Status: Superseded by D-017
 - Decision: 8 prompt languages: Hebrew, Arabic, Persian, Russian, Chinese, English, French, Spanish. The output is always Hebrew.
 - Why: Covers languages relevant to influence operations (Arabic, Persian, Russian, Chinese), widely used languages (English, French, Spanish), and a range of distances from Hebrew.
 
@@ -117,4 +117,24 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 - By: Ido
 - Status: Active
 - Decision: All v1 material (docs snapshot, README, CLAUDE.md, proposal deck) is kept in `archive/v1-impostor-detection/` and is not edited. The live logs (`DECISIONS.md`, `PROGRESS.md`, `OPEN_QUESTIONS.md`) continue in `docs/`. The GitHub repo was renamed to `hebrew-prompt-language-detection` (by Ido, in GitHub settings).
+
+## D-017 — Adopt the lecturer's specification (cross-lingual prompting detectability)
+- Date: 2026-11-27
+- By: Ido
+- Status: Active
+- Decision: The lecturer's specification of 2026-11-27 is binding and replaces our own framing. Task: detect Hebrew LLM output generated from a cross-lingual prompt (English prompt + "answer in Hebrew" suffix) vs. a Hebrew prompt (LLM-translated beforehand). Prompts come from existing prompt datasets with diverse tasks; short tweet-like answers; several commercial generators; a BERT judge trained as a binary classifier (joint and per generator); statistical hypothesis testing; a detectability score per generator and error analysis by task and prompt. Variations: task type, suffix placement, original prompt + translation, languages beyond English. Supersedes D-013 (8-class secondary task) and D-014 (fixed list of 8 prompt languages). D-005 (methods, incl. zero/few-shot LLMs), D-006 (cross-generator), D-008, D-012 (prompt-language direction) and D-015 (no human-written class) remain active.
+- Why: The lecturer sets the project direction; the course grade depends on meeting his requirements.
+
+## D-018 — Roadmap board and docs/ROADMAP.md
+- Date: 2026-11-27
+- By: Ido
+- Status: Active
+- Decision: The project plan lives in `docs/ROADMAP.md` (English): milestones, the full requirement checklist from the lecturer's guides, and every task with owner, due date and the requirements it covers. A shared board (Claude artifact, Hebrew UI) shows the same tasks to Ido and Oren, with check-offs, notes, reassignment and questions for the lecturer. Task status is mirrored from the board into `docs/ROADMAP.md` by a scheduled task, which also emails both of us 3 days and 1 day before each deadline and when a task is overdue.
+- Why: One place that shows where we are against the next deadline and what is still missing for the lecturer's requirements.
+
+## D-019 — Proposal deck updated to the new direction
+- Date: 2026-11-27
+- By: Ido
+- Status: Active
+- Decision: The lecturer asked us to update the proposal presentation. The existing deck is edited in place (same design, title + 5 content slides) to match D-017, and exported to `slides/proposal.pptx` and `slides/proposal.pdf`. The v1 deck stays in the archive.
 

@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-11-27 — Ido — Adopted the lecturer's spec; roadmap; proposal deck update
+- The lecturer sent a detailed specification for the project (cross-lingual prompting detectability). Adopted it as binding (D-017); D-013 and D-014 superseded.
+- Rewrote `docs/PROJECT.md` and `docs/OPEN_QUESTIONS.md` for the new spec; updated `README.md` and `CLAUDE.md`.
+- Added `docs/ROADMAP.md` (D-018): milestones (interim 2026-12-09, final 2027-01-13, submission 2027-01-27), a 50-item requirement checklist built from the lecturer's guides, the course template and his spec, and 64 tasks split between Ido and Oren, each mapped to the requirements it covers. Shared Hebrew board for both of us; status sync and deadline emails by a scheduled task.
+- Updated the proposal deck to the new direction (D-019); exports in `slides/`.
+- Next: Oren reviews the plan and split (T01); pilot run (T05 to T11).
+
 ## 2026-11-11 — Ido — Pivot to prompt-language detection
 - Presented the v1 proposal (Hebrew impostor detection). Lecturer feedback: intent to impersonate cannot be inferred from text; suggested detecting whether Hebrew LLM output came from a Hebrew prompt or a prompt in another language.
 - Agreed with Oren to pivot (D-012). Decided task structure, prompt languages and no human class (D-013 to D-015).

@@ -1,27 +1,34 @@
 # Open Questions
 
 Questions not yet decided, or waiting on one of us. When resolved, move to **Resolved** with a pointer to the decision (D-XXX).
+Questions for the lecturer are also collected on the roadmap board ("Questions for the lecturer").
 
 Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 
 ## Open
-- [2026-11-11, Ido] How are prompts translated into the other 7 languages (machine translation, an LLM, native speakers)? Translation quality and style may itself become a signal.
-- [2026-11-11, Ido] How do we keep content identical across prompt languages (same prompt template translated, no language-specific names or context) to avoid content shortcuts?
-- [2026-11-11, Ido] How do we handle outputs that contain words or script from the prompt language: filter them, or keep and report separately?
-- [2026-11-11, Ido] Which generator LLMs do we use, and which are held out for the cross-generator test?
-- [2026-11-11, Ido] Which text genres do we generate (social-media posts, news-style, opinion, etc.), and how long should texts be?
-- [2026-11-11, Ido] Dataset size per (generator, prompt language) cell.
-- [2026-11-11, Ido] Additional research questions: cross-language generalization (train on some non-Hebrew prompt languages, test on unseen ones)? Is detection easier for languages far from Hebrew (Chinese) than close ones (Arabic)?
-- [2026-11-11, Ido] Run a small pilot (2 generators, Hebrew vs. 2 languages, ~200 texts per cell, TF-IDF baseline) before committing to the full pipeline?
-- [2026-11-06, Ido] Which small LLM for LoRA, and which LLM(s) for zero-shot / few-shot?
-- [2026-11-06, Ido] Which measures do we use for synthetic data quality at each stage?
-- [2026-11-11, Ido] Sources for related work (prompt-language effects on LLM output, translationese detection, AI-text attribution); the interim needs 3+ papers.
-- [2026-11-11, Ido] Speaker split for the new proposal presentation.
+- [2026-11-27, Ido] Oren to confirm D-017 (lecturer's spec), D-018 (roadmap board) and the proposed task split in `docs/ROADMAP.md` (Ido: generation pipeline, models, statistics; Oren: prompt datasets, translation QA, EDA, literature review, slide assembly). — owner: Oren
+- [2026-11-27, Ido] Which generators exactly (e.g. GPT, Claude, Gemini; which pinned versions), and which ones are held out for the cross-generator test? Decide after the pilot. — owner: Ido
+- [2026-11-27, Ido] Which LLM translates the prompts into Hebrew? It should not be one of the generators, to limit translationese shared with the outputs. — owner: Oren
+- [2026-11-27, Ido] Add a control arm of prompts written natively in Hebrew, to test whether the classifier detects translationese rather than cross-lingual prompting? Ask the lecturer. — owner: both
+- [2026-11-27, Ido] Exact suffix wording and the tweet-length instruction; fixed after manual tests in a chat interface (synthetic-data guide, step 6). — owner: Ido
+- [2026-11-27, Ido] Dataset size per (generator, condition) cell; target about 1,500 source prompts, final number after the pilot. — owner: both
+- [2026-11-27, Ido] Which additional source language beyond English (lecturer's variation list)? Candidates: Russian, Arabic. — owner: Oren
+- [2026-11-06, Ido] Which small LLM for LoRA, and which LLMs as zero-shot / few-shot judges? — owner: Ido
+- [2026-11-11, Ido] Related work: at least 3 recent, well-cited papers (prompt-language effects on LLM output, translationese detection, AI-text detection / attribution). — owner: Oren
+- [2026-11-27, Ido] Confirm the GitHub submission date (2027-01-27) on Moodle. — owner: Oren
 
 ## Resolved
-- [2026-11-06, Ido] Is there an existing dataset of authentic Hebrew social-media posts, or do we collect manually? — Dropped: no human-written class in the new direction (D-012, D-015).
-- [2026-11-06, Ido] Which generator LLMs for the impostor class, and which held out? — Replaced by the generator question above for the new direction (D-012).
-- [2026-11-06, Ido] Include the machine-translated Hebrew extension in the first version? — Dropped with the v1 direction (D-012).
-- [2026-11-06, Ido] How is an "account" defined for account-level classification? — Dropped: the new task is text-level only (D-012, D-013).
-- [2026-11-06, Ido] Sources for current solutions (slide 1 of the v1 proposal). — Replaced by the related-work question above (D-012).
-- [2026-11-06, Ido] Speaker split for the v1 proposal presentation. — Done; the v1 proposal was presented (D-012).
+- [2026-11-11, Ido] How are prompts translated into the other 7 languages? — Replaced by the translation question above; the 8-language design was dropped (D-017).
+- [2026-11-11, Ido] How do we keep content identical across prompt languages? — Resolved by the paired design: each source prompt appears in both conditions (D-017).
+- [2026-11-11, Ido] How do we handle outputs that contain words or script from the prompt language? — Filter non-Hebrew outputs, log the rate per generator, and measure the remaining trivial signal with the artifacts-only baseline (D-017, `docs/PROJECT.md`).
+- [2026-11-11, Ido] Which text genres, and how long? — Short, tweet-like answers to prompts from existing datasets (D-017).
+- [2026-11-11, Ido] Additional research questions (cross-language generalization, language distance)? — Replaced by the lecturer's variation list (D-017).
+- [2026-11-11, Ido] Run a small pilot first? — Yes: it is the first data task in `docs/ROADMAP.md`.
+- [2026-11-06, Ido] Measures for synthetic data quality? — Covered by the EDA checklist in `docs/ROADMAP.md` (sanity, coverage, variability, label quality, leakage, balance, difficulty).
+- [2026-11-11, Ido] Speaker split for the new proposal presentation. — No new presentation; the deck is updated in place (D-019).
+- [2026-11-06, Ido] Is there an existing dataset of authentic Hebrew social-media posts? — Dropped (D-012, D-015).
+- [2026-11-06, Ido] Which generator LLMs for the impostor class? — Replaced by the generator question above (D-012).
+- [2026-11-06, Ido] Include the machine-translated Hebrew extension? — Dropped with v1 (D-012).
+- [2026-11-06, Ido] How is an "account" defined? — Dropped: text-level only (D-012).
+- [2026-11-06, Ido] Sources for current solutions (v1 slide 1). — Replaced by the related-work question above (D-012).
+- [2026-11-06, Ido] Speaker split for the v1 proposal presentation. — Done (D-012).
