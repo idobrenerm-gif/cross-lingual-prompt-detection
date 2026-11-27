@@ -4,6 +4,10 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-11-27 — Ido — Roadmap board restructured
+- Ido found the first board hard to follow (internal codes, 64 tasks in one list). Rebuilt it: 8 phases with a one-line purpose each, 51 plain-language tasks (merged small ones), and a "what the lecturer checks" view grouped by slide for each milestone. No internal IDs shown on the board.
+- Regenerated `docs/ROADMAP.md` from the same data (phases, checks, tasks).
+
 ## 2026-11-27 — Ido — Adopted the lecturer's spec; roadmap; proposal deck update
 - The lecturer sent a detailed specification for the project (cross-lingual prompting detectability). Adopted it as binding (D-017); D-013 and D-014 superseded.
 - Rewrote `docs/PROJECT.md` and `docs/OPEN_QUESTIONS.md` for the new spec; updated `README.md` and `CLAUDE.md`.
