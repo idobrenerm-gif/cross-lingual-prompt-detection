@@ -1,6 +1,6 @@
 # Roadmap
 
-Generated plan for the project (D-018). Task status is mirrored from the shared board by a scheduled task; edit tasks on the board or ask Claude to change this file.
+Generated plan for the project (D-018). Shared board (Hebrew): https://claude.ai/artifact/7SyTp7t47UyKH3HaHdjkUh . Task status is checked off on the board and mirrored here; edit tasks on the board or ask Claude to change this file.
 Source of every requirement: the lecturer's guides, https://www.apartsin.com/teaching/guides/index.html#section-about-genai-llm-courses, the course template (lecture 1023) and the lecturer's spec of 2026-11-27.
 
 ## Milestones

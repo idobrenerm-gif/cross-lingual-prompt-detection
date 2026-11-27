@@ -6,6 +6,7 @@ Questions for the lecturer are also collected on the roadmap board ("Questions f
 Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 
 ## Open
+- [2026-11-27, Ido] Set up the scheduled task that mirrors board status into `docs/ROADMAP.md` and emails both of us before deadlines (blocked in the 2026-11-27 session by a permission check). — owner: Ido
 - [2026-11-27, Ido] Oren to confirm D-017 (lecturer's spec), D-018 (roadmap board) and the proposed task split in `docs/ROADMAP.md` (Ido: generation pipeline, models, statistics; Oren: prompt datasets, translation QA, EDA, literature review, slide assembly). — owner: Oren
 - [2026-11-27, Ido] Which generators exactly (e.g. GPT, Claude, Gemini; which pinned versions), and which ones are held out for the cross-generator test? Decide after the pilot. — owner: Ido
 - [2026-11-27, Ido] Which LLM translates the prompts into Hebrew? It should not be one of the generators, to limit translationese shared with the outputs. — owner: Oren
