@@ -6,7 +6,6 @@ Questions for the lecturer are also collected on the roadmap board ("Questions f
 Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 
 ## Open
-- [2026-11-27, Ido] Set up the scheduled task that mirrors board status into `docs/ROADMAP.md` and emails both of us before deadlines (blocked in the 2026-11-27 session by a permission check). — owner: Ido
 - [2026-11-27, Ido] Oren to confirm D-017 (lecturer's spec), D-018 (roadmap board) and the proposed task split in `docs/ROADMAP.md` (Ido: generation pipeline, models, statistics; Oren: prompt datasets, translation QA, EDA, literature review, slide assembly). — owner: Oren
 - [2026-11-27, Ido] Which generators exactly (e.g. GPT, Claude, Gemini; which pinned versions), and which ones are held out for the cross-generator test? Decide after the pilot. — owner: Ido
 - [2026-11-27, Ido] Which LLM translates the prompts into Hebrew? It should not be one of the generators, to limit translationese shared with the outputs. — owner: Oren
@@ -19,6 +18,7 @@ Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 - [2026-11-27, Ido] Confirm the GitHub submission date (2027-01-27) on Moodle. — owner: Oren
 
 ## Resolved
+- [2026-11-27, Ido] Set up the scheduled task for status sync and deadline emails. — Done: runs daily at 07:41 Israel time (D-018).
 - [2026-11-11, Ido] How are prompts translated into the other 7 languages? — Replaced by the translation question above; the 8-language design was dropped (D-017).
 - [2026-11-11, Ido] How do we keep content identical across prompt languages? — Resolved by the paired design: each source prompt appears in both conditions (D-017).
 - [2026-11-11, Ido] How do we handle outputs that contain words or script from the prompt language? — Filter non-Hebrew outputs, log the rate per generator, and measure the remaining trivial signal with the artifacts-only baseline (D-017, `docs/PROJECT.md`).

@@ -129,7 +129,7 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 - Date: 2026-11-27
 - By: Ido
 - Status: Active
-- Decision: The project plan lives in `docs/ROADMAP.md` (English): milestones, the full requirement checklist from the lecturer's guides, and every task with owner, due date and the requirements it covers. A shared board (Claude artifact, Hebrew UI) shows the same tasks to Ido and Oren, with check-offs, notes, reassignment and questions for the lecturer. Board: https://claude.ai/artifact/7SyTp7t47UyKH3HaHdjkUh . Task status is mirrored from the board into `docs/ROADMAP.md`, and both of us get an email 3 days and 1 day before each deadline and when a task is overdue (planned as a scheduled task; not set up yet, see `docs/OPEN_QUESTIONS.md`).
+- Decision: The project plan lives in `docs/ROADMAP.md` (English): milestones, the full requirement checklist from the lecturer's guides, and every task with owner, due date and the requirements it covers. A shared board (Claude artifact, Hebrew UI) shows the same tasks to Ido and Oren, with check-offs, notes, reassignment and questions for the lecturer. Board: https://claude.ai/artifact/7SyTp7t47UyKH3HaHdjkUh . Task status is mirrored from the board into `docs/ROADMAP.md`, and both of us get an email 3 days and 1 day before each deadline and when a task is overdue (a scheduled task, daily at 07:41 Israel time).
 - Why: One place that shows where we are against the next deadline and what is still missing for the lecturer's requirements.
 
 ## D-019 — Proposal deck updated to the new direction
