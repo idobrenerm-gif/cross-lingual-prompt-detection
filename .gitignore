@@ -222,3 +222,6 @@ __marimo__/
 # Project: local secrets. Only .env.example is committed.
 .env.*
 !.env.example
+
+# macOS
+.DS_Store
