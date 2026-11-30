@@ -17,6 +17,10 @@ Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 - [2026-11-11, Ido] Related work: at least 3 recent, well-cited papers (prompt-language effects on LLM output, translationese detection, AI-text detection / attribution). — owner: Oren
 - [2026-11-27, Ido] Confirm the GitHub submission date (2027-01-27) on Moodle. — owner: Oren
 
+- [2026-11-30, Ido] Each of us creates and pays for our own API keys (no course budget). Ido proposes this; Oren to confirm. — owner: Oren
+- [2026-11-30, Ido] Claude is not covered by any free or student route (Claude in Microsoft Foundry is unavailable on Azure for Students). Pay for Anthropic credits, or replace the third generator with a model paid from the Azure student credit (Microsoft-sold Foundry models)? Decide with the generator question after the pilot. — owner: both
+- [2026-11-30, Ido] Which LICENSE for the repo (required by the submission guide; e.g. MIT)? — owner: both
+
 ## Resolved
 - [2026-11-27, Ido] Set up the scheduled task for status sync and deadline emails. — Done: runs daily at 07:41 Israel time (D-018).
 - [2026-11-11, Ido] How are prompts translated into the other 7 languages? — Replaced by the translation question above; the 8-language design was dropped (D-017).

@@ -7,6 +7,7 @@ This repo is the single source of truth for the project. See:
 - [`docs/DECISIONS.md`](docs/DECISIONS.md): decision log
 - [`docs/PROGRESS.md`](docs/PROGRESS.md): progress log
 - [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md): open questions
+- [`docs/SETUP.md`](docs/SETUP.md): environment, API keys and key check
 - [`docs/ROADMAP.md`](docs/ROADMAP.md): milestones, the lecturer's requirement checklist and all tasks
 - [`CLAUDE.md`](CLAUDE.md): working rules for Claude sessions (both team members)
 

@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-11-30 — Ido — Repo prepared for code (task a4)
+- Added the full folder layout from the lecturer's GitHub submission guide (D-020), `.env.example`, `requirements.txt`, `environment.yml`, and stricter `.gitignore` rules for `.env` files. Branch `ido/repo-setup`, PR to `main`.
+- Added `src/utils/check_api_keys.py` (checks Azure OpenAI, Gemini and Anthropic keys without printing them) and `tests/test_secrets.py` (guards: `.env.example` has no values; `.env` ignored and untracked). Tests pass; the check script was run with empty and fake keys.
+- Added `docs/SETUP.md`: environment setup and how each of us gets keys. The lecturer said there will be no course AI budget, so: GPT via Azure for Students (USD 100 credit), Gemini via the AI Studio free tier, Claude only with paid Anthropic credits (Claude in Microsoft Foundry is not available on student subscriptions).
+- Not done yet: Ido still has to create his own keys and run the check locally.
+- Next: merge the PR; Ido creates keys; Oren creates his own keys; then b4 (generation script).
+
 ## 2026-11-27 — Ido — Roadmap board restructured
 - Ido found the first board hard to follow (internal codes, 64 tasks in one list). Rebuilt it: 8 phases with a one-line purpose each, 51 plain-language tasks (merged small ones), and a "what the lecturer checks" view grouped by slide for each milestone. No internal IDs shown on the board.
 - Regenerated `docs/ROADMAP.md` from the same data (phases, checks, tasks).

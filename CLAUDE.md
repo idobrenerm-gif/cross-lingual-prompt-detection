@@ -33,4 +33,13 @@ If a decision was discussed but not agreed by both, log it as an open question, 
 - `docs/` — project documentation (see above).
 - `slides/` — presentation exports for the current direction (`proposal.pptx`, `proposal.pdf`).
 - `archive/v1-impostor-detection/` — frozen snapshot of the first direction (docs, README, CLAUDE.md, v1 proposal deck). Read-only: do not edit, and do not treat it as current. Older log entries in `docs/` that refer to `slides/proposal.*` now live here.
-- Code, data and experiment folders will be added as the project grows; record the layout here when they are.
+- Code and experiment layout (D-020, from the lecturer's GitHub submission guide):
+  - `src/` — code: `data/`, `models/`, `training/`, `evaluation/`, `utils/` (e.g. `utils/check_api_keys.py`).
+  - `notebooks/` — numbered notebooks (`01_data_exploration.ipynb`, ...).
+  - `data/` — `raw/`, `processed/`, `samples/`.
+  - `configs/` — experiment and generation configs.
+  - `results/` — `metrics/`, `predictions/`, `experiment_logs/`.
+  - `visuals/` — `visual_abstract.png`, `pipeline.png`, `result_figures/`.
+  - `tests/` — tests (incl. secret guards).
+  - Root: `requirements.txt`, `environment.yml`, `.env.example` (`LICENSE` pending, see `docs/OPEN_QUESTIONS.md`).
+- Secrets: API keys live only in a local `.env` (git-ignored). Never commit, print or paste keys. Setup: `docs/SETUP.md`.

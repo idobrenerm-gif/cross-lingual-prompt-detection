@@ -138,3 +138,10 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 - Status: Active
 - Decision: The lecturer asked us to update the proposal presentation. The existing deck is edited in place (same design, title + 5 content slides) to match D-017 (https://claude.ai/artifact/SSH5fz5UPxVFSo4gLNzQ6X). PPTX and PDF exports go to `slides/proposal.pptx` and `slides/proposal.pdf`. The v1 deck stays in the archive.
 
+## D-020 — Repo layout and secrets handling
+- Date: 2026-11-30
+- By: Ido
+- Status: Active
+- Decision: The repo follows the folder layout of the lecturer's GitHub submission guide from now on (`src/` with `data/`, `models/`, `training/`, `evaluation/`, `utils/`; `notebooks/`; `data/` with `raw/`, `processed/`, `samples/`; `configs/`; `results/`; `visuals/`; `tests/`; root `requirements.txt`, `environment.yml`, `.env.example`). API keys live only in a local, git-ignored `.env`; `.env.example` documents the variable names with empty values, and a test enforces this.
+- Why: The submission guide requires this structure and forbids committed secrets; setting it up now avoids restructuring before submission (h1) and covers part of the final secrets check (h6).
+
