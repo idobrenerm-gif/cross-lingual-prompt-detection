@@ -6,6 +6,9 @@ Questions for the lecturer are also collected on the roadmap board ("Questions f
 Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 
 ## Open
+- [2026-11-30, Ido] Confirm the prompt sources and filters from task b1: no_robots + Dolly; kept categories (open QA, brainstorm, short writing); prompt <= 300 characters; human reference answer <= 500 characters. Details: `docs/PROGRESS.md` (2026-11-30, b1) and `results/metrics/prompt_sources_counts.md`. Becomes a decision once Oren agrees. — owner: Oren
+- [2026-11-30, Ido] Drop the flagged prompts in `data/processed/prompt_candidates.jsonl` when building the final list (c1)? Flags: English-only form constraints (rhyme, haiku, acrostic; 433 prompts), embedded text to translate (66), reasoning (31). Ido suggests dropping all flagged prompts (7,615 remain). Also: drop time-sensitive prompts ("current", "today"), whose answers depend on each model's knowledge cutoff? — owner: Oren
+- [2026-11-30, Ido] Task balance: open QA dominates the pool (5,091 vs 1,539 brainstorm and 1,500 short writing), and most brainstorm prompts are from Dolly. Sample equal numbers per task type for the pilot and the final list? — owner: both
 - [2026-11-27, Ido] Oren to confirm D-017 (lecturer's spec), D-018 (roadmap board) and the proposed task split in `docs/ROADMAP.md` (Ido: generation pipeline, models, statistics; Oren: prompt datasets, translation QA, EDA, literature review, slide assembly). — owner: Oren
 - [2026-11-30, Ido] Azure for Students has quota only for some GPT models (e.g. `gpt-5-mini` yes, `gpt-5.4-mini` no). Request more quota, or limit the GPT generator to models with quota? Part of the generator question below. — owner: Ido
 - [2026-11-27, Ido] Which generators exactly (e.g. GPT, Claude, Gemini; which pinned versions), and which ones are held out for the cross-generator test? Decide after the pilot. — owner: Ido

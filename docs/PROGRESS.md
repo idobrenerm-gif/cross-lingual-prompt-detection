@@ -4,6 +4,14 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-11-30 — Ido — Prompt sources chosen (task b1)
+- Added `src/data/prompt_sources.py` (`python -m src.data.prompt_sources`): downloads `HuggingFaceH4/no_robots` (10,000 rows, revision `e6f9a4ac`) and `databricks/databricks-dolly-15k` (15,011 rows, revision `bdd27f4d`), keeps short-answer task types without reasoning, and writes the candidate pool and counts. Tests in `tests/test_prompt_sources.py`. Branch `ido/prompt-sources`.
+- Kept categories: no_robots Generation, Open QA, Brainstorm; Dolly open_qa, general_qa, brainstorming, creative_writing. Dropped: tasks with an attached passage (closed QA, summarization, extraction, rewrite), chat (multi-turn), classification (near one-word answers), coding. Also dropped: system messages, rows with Dolly context, prompts over 300 characters, and prompts whose human reference answer is over 500 characters (proxy for "leads to a short answer"); exact duplicates removed.
+- Result: 8,130 candidate prompts in `data/processed/prompt_candidates.jsonl`: open QA 5,091 (no_robots 857, Dolly 4,234), brainstorm 1,539 (125, 1,414), short writing 1,500 (1,266, 234). Full table: `results/metrics/prompt_sources_counts.md`; revisions and settings: `results/metrics/prompt_sources_meta.json`.
+- Hand check of random samples per source and task type: answers are short and need no reasoning. Three problem groups are flagged (kept, not dropped) in the candidates file: English-only form constraints such as rhyme, haiku, acrostic (mostly short writing, 414 of 1,500), embedded text to translate (66), reasoning or calculation (31). 7,615 prompts have no flag. Also seen: some time-sensitive prompts ("current prime minister", "right now") and occasional Dolly mislabels (classification items under open_qa).
+- The categories and thresholds are Ido's choice, not yet agreed with Oren (see `docs/OPEN_QUESTIONS.md`). Licenses to cite: no_robots CC BY-NC 4.0, Dolly CC BY-SA 3.0.
+- Next: b3 (Oren) samples 200 prompts from the unflagged pool for the pilot translation; c1 builds the final list.
+
 ## 2026-11-30 — Ido — Azure for Students set up
 - Created Foundry project `hebrew-prompt-detection` (subscription Azure for Students, region Italy North; App Insights off). North Central US and Sweden Central were blocked by the student region policy.
 - Deployed `gpt-5-mini` (Global Standard, 100K TPM) as a test deployment. Most models have zero quota on the student subscription; `gpt-5-mini` had 500K TPM. This limits which GPT models can be generators (see the generator open question).
