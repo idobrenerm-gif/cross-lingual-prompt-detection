@@ -14,7 +14,7 @@ Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 - [2026-11-27, Ido] Which generators exactly (e.g. GPT, Claude, Gemini; which pinned versions), and which ones are held out for the cross-generator test? Decide after the pilot. — owner: Ido
 - [2026-11-27, Ido] Which LLM translates the prompts into Hebrew? It should not be one of the generators, to limit translationese shared with the outputs. — owner: Oren
 - [2026-11-27, Ido] Add a control arm of prompts written natively in Hebrew, to test whether the classifier detects translationese rather than cross-lingual prompting? Ask the lecturer. — owner: both
-- [2026-11-27, Ido] Exact suffix wording and the tweet-length instruction; fixed after manual tests in a chat interface (synthetic-data guide, step 6). — owner: Ido
+- [2026-11-30, Ido] Confirm the fixed prompt wording from task b2: English condition ends with `Keep the answer under 280 characters. Answer in Hebrew.`; Hebrew condition ends with the Hebrew length instruction only (`configs/prompt_template.yaml`, evidence in `results/metrics/b2_wording.md`). Becomes a decision once Oren agrees. — owner: Oren
 - [2026-11-27, Ido] Dataset size per (generator, condition) cell; target about 1,500 source prompts, final number after the pilot. — owner: both
 - [2026-11-27, Ido] Which additional source language beyond English (lecturer's variation list)? Candidates: Russian, Arabic. — owner: Oren
 - [2026-11-06, Ido] Which small LLM for LoRA, and which LLMs as zero-shot / few-shot judges? — owner: Ido
@@ -26,6 +26,7 @@ Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 - [2026-11-30, Ido] Which LICENSE for the repo (required by the submission guide; e.g. MIT)? — owner: both
 
 ## Resolved
+- [2026-11-27, Ido] Exact suffix wording and the tweet-length instruction. — Hand-tested in task b2 (2026-11-30); the proposed wording now waits for Oren's confirmation (open question above).
 - [2026-11-27, Ido] Set up the scheduled task for status sync and deadline emails. — Done: runs daily at 07:41 Israel time (D-018).
 - [2026-11-11, Ido] How are prompts translated into the other 7 languages? — Replaced by the translation question above; the 8-language design was dropped (D-017).
 - [2026-11-11, Ido] How do we keep content identical across prompt languages? — Resolved by the paired design: each source prompt appears in both conditions (D-017).
