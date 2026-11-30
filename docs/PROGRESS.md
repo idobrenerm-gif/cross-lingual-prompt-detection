@@ -9,7 +9,8 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - Deployed `gpt-5-mini` (Global Standard, 100K TPM) as a test deployment. Most models have zero quota on the student subscription; `gpt-5-mini` had 500K TPM. This limits which GPT models can be generators (see the generator open question).
 - `docs/SETUP.md` updated with these steps.
 - Key check on Ido's Mac (branch `ido/repo-setup`): Azure OpenAI OK (`gpt-5-mini-2025-08-07` answered), Google Gemini OK (AI Studio free-tier key), Anthropic skipped (no key; pending the Claude open question).
-- PR #1 merged into `main` (tests pass on main). Next: Oren sets up his own keys with `docs/SETUP.md`; then b4 (generation script).
+- PR #1 merged into `main` (tests pass on main). Next: b4 (generation script).
+- Board: a4 marked done; added a5 for Oren (own API keys and environment via `docs/SETUP.md`, due 2026-12-02).
 
 ## 2026-11-30 — Ido — Repo prepared for code (task a4)
 - Added the full folder layout from the lecturer's GitHub submission guide (D-020), `.env.example`, `requirements.txt`, `environment.yml`, and stricter `.gitignore` rules for `.env` files. Branch `ido/repo-setup`, PR to `main`.

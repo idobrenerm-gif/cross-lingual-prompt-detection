@@ -67,7 +67,8 @@ Status: `todo` / `done`.
 | a1 | done | Oren | 2026-11-29 | Getting started | Review the plan and confirm the task split |
 | a2 | todo | Ido | 2026-11-30 | Getting started | Run the updated proposal deck through the lecturer's bot |
 | a3 | done | Oren | 2026-11-30 | Getting started | Confirm registration and submission date on Moodle |
-| a4 | todo | Ido | 2026-11-29 | Getting started | Set up API keys and prepare the repo for code |
+| a4 | done | Ido | 2026-11-29 | Getting started | Set up API keys and prepare the repo for code |
+| a5 | todo | Oren | 2026-12-02 | Getting started | Set up your own API keys (Oren) |
 | b1 | todo | Oren | 2026-11-30 | Pilot | Choose the prompt sources |
 | b2 | todo | Ido | 2026-11-30 | Pilot | Hand-test the "answer in Hebrew" wording |
 | b3 | todo | Oren | 2026-12-01 | Pilot | Translate 200 prompts and hand-check 30 |
