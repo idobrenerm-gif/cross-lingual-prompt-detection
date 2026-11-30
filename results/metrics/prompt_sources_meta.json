@@ -1,0 +1,66 @@
+{
+  "revisions": {
+    "HuggingFaceH4/no_robots": "e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b",
+    "databricks/databricks-dolly-15k": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a"
+  },
+  "kept_categories": {
+    "no_robots": [
+      "Brainstorm",
+      "Generation",
+      "Open QA"
+    ],
+    "dolly": [
+      "brainstorming",
+      "creative_writing",
+      "general_qa",
+      "open_qa"
+    ]
+  },
+  "max_prompt_chars": 300,
+  "max_reference_chars": 500,
+  "rows_total": 25011,
+  "rows_kept": 8130,
+  "row_outcomes": {
+    "category": 9683,
+    "long_reference": 6262,
+    "long_prompt": 821,
+    "kept_before_dedupe": 8245
+  },
+  "kept_per_task_type": {
+    "short_writing": {
+      "no_robots": 1266,
+      "dolly": 234
+    },
+    "open_qa": {
+      "no_robots": 857,
+      "dolly": 4234
+    },
+    "brainstorm": {
+      "no_robots": 125,
+      "dolly": 1414
+    }
+  },
+  "review_flags_per_task_type": {
+    "short_writing": {
+      "kept": 1500,
+      "flag_language_specific": 414,
+      "flag_embedded_text": 33,
+      "flag_reasoning": 16,
+      "clean": 1050
+    },
+    "open_qa": {
+      "kept": 5091,
+      "flag_language_specific": 14,
+      "flag_embedded_text": 27,
+      "flag_reasoning": 14,
+      "clean": 5038
+    },
+    "brainstorm": {
+      "kept": 1539,
+      "flag_language_specific": 5,
+      "flag_embedded_text": 6,
+      "flag_reasoning": 1,
+      "clean": 1527
+    }
+  }
+}
