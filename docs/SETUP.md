@@ -24,11 +24,13 @@ cp .env.example .env        # then fill in your own values
 
 ### 2.1 Azure for Students (GPT models)
 1. Sign up at https://azure.microsoft.com/free/students with your university email and verify student status. No credit card is needed.
-2. Open https://ai.azure.com (Microsoft Foundry) and create a project. This also creates a Foundry resource. If creation fails with `RequestDisallowedByAzure`, your student subscription blocks that region: try another region (e.g. Sweden Central, East US 2, West Europe).
-3. In the project: **Models + endpoints → Deploy model**. Pick a GPT model with deployment type *Global Standard*. For testing the key, the cheapest small model is enough; which generator models we use in the study is still open (see `docs/OPEN_QUESTIONS.md`).
-4. Write down the **deployment name** you chose.
-5. In the resource's **Keys and Endpoint** page, copy the endpoint (`https://<resource>.openai.azure.com`) and Key 1 into `.env` (`AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT`).
-6. Recommended: in the Azure portal, **Cost Management → Budgets**, create a budget alert (e.g. at USD 25 and 50) so we see spending early.
+2. Find the regions your student subscription allows: Azure portal → **Policy → Assignments → Allowed resource deployment regions → Parameters**. The Foundry region list shows every region, but most are blocked (`RequestDisallowedByAzure` / `InvalidTemplateDeployment`). On Ido's subscription (2026-11-30) North Central US and Sweden Central were blocked; Italy North worked.
+3. Open https://ai.azure.com (Microsoft Foundry) → **Create project**. Under *Advanced options* pick subscription *Azure for Students* and an allowed region, and turn off "Set up recommended resources" (App Insights costs extra).
+4. Check which models have quota: **Manage → Quota → Show all**, search the model name. Most models show `0/0` on a student subscription. On Ido's subscription `gpt-5-mini` (Global Standard) had 500K TPM; `gpt-5.4-mini` had none.
+5. **Models → Deploy → Deploy a base model**, choose a model with quota, **Custom settings**, deployment type *Global Standard*, then **Deploy**. Which generator models we use in the study is still open (see `docs/OPEN_QUESTIONS.md`).
+6. Write down the **deployment name** you chose.
+7. On the project **Home** page, copy the API key and the *Azure OpenAI endpoint* (`https://<resource>.openai.azure.com`) and Key 1 into `.env` (`AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT`).
+8. Recommended: in the Azure portal, **Cost Management → Budgets**, create a budget alert (e.g. at USD 25 and 50) so we see spending early.
 
 ### 2.2 Google AI Studio (Gemini)
 1. Go to https://aistudio.google.com and sign in with a Google account.

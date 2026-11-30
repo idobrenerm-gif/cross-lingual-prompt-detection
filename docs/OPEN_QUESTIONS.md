@@ -7,6 +7,7 @@ Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 
 ## Open
 - [2026-11-27, Ido] Oren to confirm D-017 (lecturer's spec), D-018 (roadmap board) and the proposed task split in `docs/ROADMAP.md` (Ido: generation pipeline, models, statistics; Oren: prompt datasets, translation QA, EDA, literature review, slide assembly). — owner: Oren
+- [2026-11-30, Ido] Azure for Students has quota only for some GPT models (e.g. `gpt-5-mini` yes, `gpt-5.4-mini` no). Request more quota, or limit the GPT generator to models with quota? Part of the generator question below. — owner: Ido
 - [2026-11-27, Ido] Which generators exactly (e.g. GPT, Claude, Gemini; which pinned versions), and which ones are held out for the cross-generator test? Decide after the pilot. — owner: Ido
 - [2026-11-27, Ido] Which LLM translates the prompts into Hebrew? It should not be one of the generators, to limit translationese shared with the outputs. — owner: Oren
 - [2026-11-27, Ido] Add a control arm of prompts written natively in Hebrew, to test whether the classifier detects translationese rather than cross-lingual prompting? Ask the lecturer. — owner: both
