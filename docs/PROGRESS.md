@@ -7,7 +7,9 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 ## 2026-11-30 — Ido — Azure for Students set up
 - Created Foundry project `hebrew-prompt-detection` (subscription Azure for Students, region Italy North; App Insights off). North Central US and Sweden Central were blocked by the student region policy.
 - Deployed `gpt-5-mini` (Global Standard, 100K TPM) as a test deployment. Most models have zero quota on the student subscription; `gpt-5-mini` had 500K TPM. This limits which GPT models can be generators (see the generator open question).
-- `docs/SETUP.md` updated with these steps. Next: Ido copies the key and endpoint into his local `.env` and runs the key check.
+- `docs/SETUP.md` updated with these steps.
+- Key check on Ido's Mac (branch `ido/repo-setup`): Azure OpenAI OK (`gpt-5-mini-2025-08-07` answered), Google Gemini OK (AI Studio free-tier key), Anthropic skipped (no key; pending the Claude open question).
+- Next: merge PR #1; Oren sets up his own keys with `docs/SETUP.md`.
 
 ## 2026-11-30 — Ido — Repo prepared for code (task a4)
 - Added the full folder layout from the lecturer's GitHub submission guide (D-020), `.env.example`, `requirements.txt`, `environment.yml`, and stricter `.gitignore` rules for `.env` files. Branch `ido/repo-setup`, PR to `main`.
