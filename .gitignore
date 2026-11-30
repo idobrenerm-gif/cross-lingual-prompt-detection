@@ -218,3 +218,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project: local secrets. Only .env.example is committed.
+.env.*
+!.env.example
+
+# macOS
+.DS_Store

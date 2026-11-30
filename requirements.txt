@@ -1,0 +1,8 @@
+# Provider SDKs and config. Versions will be pinned before submission (task h1).
+openai
+anthropic
+google-genai
+python-dotenv
+
+# Tests
+pytest
