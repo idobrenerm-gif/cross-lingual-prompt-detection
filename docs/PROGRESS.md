@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-01 — Oren — Summary ready for the joint decision on model roles
+- Oren reports that Ido and Oren worked in parallel, each with their own Claude, and reached similar conclusions. They will make the final choice together, with one Claude. Ido's latest conclusions are not in the repo yet.
+- Added `docs/MODEL_ROLES_MEETING.md`: the requirements, findings, options, decisions to make and where the work is. Nothing in it is decided.
+- All of Oren's b3 work so far is pushed: the code, the 200 English prompts and both 12B trials are on `oren/b3-translation`. The 200 translations and the 30-prompt hand check are not done.
+- Next: Ido adds conclusions to the summary; then Ido and Oren decide and record the decisions. b3 continues after that.
+
 ## 2026-12-01 — Ido — Generator options compared for the joint decision (nothing decided)
 - Wrote `docs/MODEL_OPTIONS.md`: what the lecturer asks for generators, the smoke-run findings, and the candidates for the second and third generator (Claude, Gemini Flash / Flash-Lite, Gemma 3 27B on AI Studio, Qwen3 8B on Ollama, non-OpenAI models sold by Azure), with cost and limits.
 - Ido's proposal for the session: pilot (b5) on `gpt-5-mini` only; check Azure quota for non-OpenAI models; otherwise Gemma 3 27B as the second generator; Qwen3 8B via Ollama as an optional third.
