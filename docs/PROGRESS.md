@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-01 — Oren — Second 12B translation trial (task b3, in progress)
+- The same 10 prompts ran again on a Kaggle CPU session with instruction version 2. Claude downloaded the output from Kaggle at Oren's request. Files and notes: `results/experiment_logs/b3_trial_2_12b/` on branch `oren/b3-translation`. These outputs are not used as translations.
+- Better than trial 1: the problems in rows 1-3 are fixed, and rows 5 and 8 are no longer answered. By Claude's reading, serious problems remain in 3 of 10: a technical term translated word for word (row 6), a wrong instruction form and meaning (row 8), and an instruction that was replaced by the start of a review (row 10). Oren has not reviewed trial 2 yet.
+- The automatic flags did not identify these problems, so they cannot replace reading the translations.
+- Claude's recommendation: do not translate all 200 with 12B and this setup. The next model is an open question (see `docs/OPEN_QUESTIONS.md`).
+- Next: Oren reviews trial 2; Oren and Ido choose how to continue. b5 is still waiting for b3.
+
 ## 2026-12-01 — Ido — Generation script and smoke run (task b4); Gemini free tier too small
 - Branch `ido/b4-generation` (based on `ido/b2-wording`, which holds `configs/prompt_template.yaml`); PR to `main` still to open.
 - `src/data/generate.py` (`python -m src.data.generate`): builds both conditions from the D-022 wording (adds "." to prompts without final punctuation), sends one fresh single-message chat per sample, and appends one JSONL record per answer to `data/raw/generations/<run-name>/<generator>.jsonl`. Each record holds the prompt id, task type, condition (= label), exact prompt text and messages, generator, requested model (Azure: the deployment name) and the version the API served, sampling settings, answer, finish reason, token usage (incl. reasoning tokens), every attempt with its error and latency, simple text checks (length, Hebrew and Latin letters, over 280, emoji), a settings hash, SDK version and the code commit.
