@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-01 — Ido — Proposal deck updated after five review rounds; D-024 and D-025 proposed
+- Replaced `slides/proposal.pptx` and `slides/proposal.pdf` with the revised deck (5 content slides, a summary slide, appendices A–E; 19 slides). The PPTX is image-based (one picture per slide, speaker notes kept); an editable version can be exported from the deck's source in Claude.
+- Main changes in the deck: symmetric prompt templates (E, H, ablation H⁻), four task types, an artifacts-only baseline, a success rule (AUC at least 0.60 with the CI lower bound above 0.5, and a gain over the artifacts baseline of at least 0.05 with Holm correction across generators), a paired simulation of CI width and power for 225 prompts, a DictaBERT training recipe, a rights matrix for the sources, related work, risks and a budget slide.
+- Proposed D-024 (Hebrew condition also says "ענה בעברית") and D-025 (classification as a fourth task type); both wait for Oren. D-024 is implemented on `ido/b4-generation`.
+- Not changed: the choice of generators is still open (the deck says the other two generators are still being chosen).
+- Next: Oren confirms D-024 and D-025; re-run b1 if D-025 is confirmed.
+
 ## 2026-12-01 — Oren — Both model summaries connected for the joint decision (nothing decided)
 - `docs/MODEL_ROLES_MEETING.md` is now the starting point for the talk. It includes the proposal from `docs/MODEL_OPTIONS.md` and shows where the two documents agree and differ. Ido's file was not changed.
 - Corrected the summary to match `docs/LECTURER_SPEC.md`: the lecturer does not say "commercial" (D-017 does) or ask for three generators, and leaves open whether to train one judge on all generators or one per generator.

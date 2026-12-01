@@ -27,10 +27,11 @@ Test several models (the lecturer's examples: ChatGPT, Anthropic, "etc.") and me
 - **Expected result**: a "cross-language prompting detectability" number for each generator model, plus error analysis of which tasks and prompts make detection possible.
 
 ## Data
-1. **Prompts**: collected from existing prompt datasets that cover diverse task types (candidates: `no_robots`, `databricks-dolly-15k`). Prefer tasks with short, simple answers and no reasoning; the prompt may ask for a tweet-length answer. Candidate pool from task b1 (8,130 prompts; open QA, brainstorm, short writing; D-021): `data/processed/prompt_candidates.jsonl`, built by `src/data/prompt_sources.py`, counts in `results/metrics/prompt_sources_counts.md`.
+1. **Prompts**: collected from existing prompt datasets that cover diverse task types (candidates: `no_robots`, `databricks-dolly-15k`). Prefer tasks with short, simple answers and no reasoning; the prompt may ask for a tweet-length answer. Candidate pool from task b1 (8,130 prompts; open QA, brainstorm, short writing; D-021). Classification is proposed as a fourth type (D-025, waiting for Oren; b1 must be re-run): `data/processed/prompt_candidates.jsonl`, built by `src/data/prompt_sources.py`, counts in `results/metrics/prompt_sources_counts.md`.
 2. **Two prompt forms per source prompt** (paired design):
    - Hebrew: the prompt translated into Hebrew by an LLM.
    - English + "generate the response in Hebrew" suffix.
+   - Proposed (D-024, waiting for Oren): the Hebrew prompt also ends with "ענה בעברית", so both conditions carry a language instruction; the Hebrew prompt without it is an ablation.
 3. **Variations** (lecturer's list): task type, placement of the "answer in Hebrew" instruction, original prompt + translation, source languages beyond English.
 4. **Generators**: several models (lecturer: "ChatGPT, Anthropic, etc."); which ones is still open; every sample records prompt id, condition, model (pinned version), prompt text, output and sampling settings.
 
