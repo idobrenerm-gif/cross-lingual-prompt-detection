@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-01 — Oren — Trial 2 notes agreed, Claude considered as translator (task b3, in progress)
+- Oren agreed with Claude's notes on the second 12B trial (3 of 10 translations have serious problems). Oren saw the notes before answering, so this is not an independent review.
+- Oren asked whether Claude can translate the prompts. This is technically possible, but it depends on Claude's role in the project, so it is logged as an open question. Nothing was translated with Claude.
+- Checked: Claude Code 2.1.322 is installed on Oren's computer and has a non-interactive mode with a model option. Not checked: a real call, usage limits, or whether the model version can be fixed.
+- Next: Oren and Ido decide Claude's role and the translation model.
+
 ## 2026-12-01 — Oren — Second 12B translation trial (task b3, in progress)
 - The same 10 prompts ran again on a Kaggle CPU session with instruction version 2. Claude downloaded the output from Kaggle at Oren's request. Files and notes: `results/experiment_logs/b3_trial_2_12b/` on branch `oren/b3-translation`. These outputs are not used as translations.
 - Better than trial 1: the problems in rows 1-3 are fixed, and rows 5 and 8 are no longer answered. By Claude's reading, serious problems remain in 3 of 10: a technical term translated word for word (row 6), a wrong instruction form and meaning (row 8), and an instruction that was replaced by the start of a review (row 10). Oren has not reviewed trial 2 yet.
