@@ -4,6 +4,11 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-01 — Ido — Model roles partly decided (D-026 to D-029)
+- Ido (for both): one model per role (D-026); Claude translates through Claude Code and is not a generator; open generators allowed if their Hebrew is good (D-027, updates D-017); one joint BERT judge (D-028); pilot balance 67/67/66 confirmed (D-029). Dates on the board do not change.
+- Still open: the generators besides `gpt-5-mini`, and the LLM judges. Gemini can be used where no API is needed (Oren has Google AI Pro); its free API tier is too small for generation.
+- Board: task f4 ("compare one joint classifier vs one per model") needs to change after D-028; not changed here.
+
 ## 2026-12-01 — Oren — b1, b2 and b4 merged into main; D-024 confirmed
 - Ido approved the merges (confirmed by Oren). Merged b1 (pull request 2), b2 (3) and b4 (4), in this order. Claude opened pull requests 3 and 4 and merged all three from Oren's GitHub account, at Oren's request.
 - b4 had a new commit with the D-024 wording, so Claude asked Oren before merging it. Oren confirmed D-024, and it is now active. D-025 (classification) is still open.

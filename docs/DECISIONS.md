@@ -184,3 +184,29 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 - Decision: Kept task types: open QA, brainstorm, short writing and classification (as in the proposal deck, Data and appendix slides). Sources and the other filters stay as in D-021.
 - Why: The deck lists four task types to cover more of the lecturer's "task type" variation. The b1 code dropped classification because many reference answers are one or two words; the 280-character answers in our conditions are still short sentences, but this needs checking. b1 (`src/data/prompt_sources.py`) must be re-run to count the classification prompts, and the pilot sample (67/67/66 from b3) does not include them yet.
 
+## D-026 — One model per role; Claude translates, not generates
+- Date: 2026-12-01
+- By: both (stated by Ido for both on 2026-12-01)
+- Status: Active
+- Decision: The translator, each generator and each LLM judge are different models; no model has two roles. Claude is not a generator (no Anthropic API access). Claude translates the Hebrew-condition prompts, run through Claude Code (e.g. with subagents) on our own plan, not through the API; the exact Claude model and the translation instruction are saved with every translation. DictaLM 3.0 is not the translator (weak results in the b3 trials).
+- Why: A model that both translates and generates (or judges) could leave a shared trace that the classifier or judge picks up. Claude has no free API route, while the prompt count is small enough for Claude Code.
+
+## D-027 — Open models are allowed as generators (updates D-017)
+- Date: 2026-12-01
+- By: both (stated by Ido for both on 2026-12-01)
+- Status: Active. Updates the word "commercial" in D-017
+- Decision: Generators may be open-weight models, not only commercial ones, if their Hebrew output is good enough in a hand-checked smoke run. `gpt-5-mini` (Azure) stays a generator. The other generators are still open.
+- Why: The lecturer's text does not require commercial models (`docs/LECTURER_SPEC.md`), and the free routes for commercial non-OpenAI models are limited.
+
+## D-028 — One joint BERT judge for all generators
+- Date: 2026-12-01
+- By: both (stated by Ido for both on 2026-12-01)
+- Status: Active
+- Decision: The fine-tuned BERT judge is trained once, jointly on all generators (the lecturer's question 3.1). The per-generator detectability number is the joint judge's score on each generator's test subset. Training one judge per generator is not part of the plan; task f4 changes accordingly on the board.
+- Why: The lecturer asks for one of the two options, not a comparison; a joint judge needs less data per generator.
+
+## D-029 — Pilot task balance
+- Date: 2026-12-01
+- By: both (proposed by Oren, confirmed by Ido on 2026-12-01)
+- Status: Active
+- Decision: The pilot samples 67 open QA, 67 brainstorm and 66 short-writing prompts (as in the b3 sample). The final list (c1) is still open.
