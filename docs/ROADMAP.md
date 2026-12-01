@@ -75,6 +75,7 @@ Status: `todo` / `done`.
 | b4 | todo | Ido | 2026-12-01 | Pilot | Write the generation script that logs everything |
 | b5 | todo | Ido | 2026-12-01 | Pilot | Run the pilot and check for a signal |
 | b6 | todo | Both | 2026-12-02 | Pilot | Decide next steps from the pilot |
+| b7 | todo | Ido | 2026-12-02 | Pilot | **Top priority.** Smoke-test Hebrew output of candidate generators (Mistral, Qwen); 20 prompts x 2 conditions, hand-checked; decide generators 2 and 3. Blocks c2 |
 | c1 | todo | Oren | 2026-12-03 | Building the dataset | Build and translate the final prompt list |
 | c2 | todo | Ido | 2026-12-04 | Building the dataset | Generate all answers with three models |
 | c3 | todo | Ido | 2026-12-05 | Building the dataset | Clean the answers and split train/test |
