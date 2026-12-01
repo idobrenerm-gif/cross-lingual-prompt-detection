@@ -67,6 +67,7 @@ def run_settings(config: dict, model_key: str) -> dict:
         "sampling": config["sampling"],
         "max_attempts": config["max_attempts"],
         "system_prompt": config["system_prompt"],
+        "examples": config["examples"],
         "user_template": config["user_template"],
     }
 
@@ -77,11 +78,15 @@ def settings_hash(settings: dict) -> str:
 
 
 def build_messages(settings: dict, prompt: str) -> list[dict]:
-    # replace() and not format(): prompts may contain curly braces.
-    return [
-        {"role": "system", "content": settings["system_prompt"].strip()},
-        {"role": "user", "content": settings["user_template"].replace("{prompt}", prompt)},
-    ]
+    def user_turn(text: str) -> dict:
+        # replace() and not format(): prompts may contain curly braces.
+        content = settings["user_template"].strip().replace("{prompt}", text)
+        return {"role": "user", "content": content}
+
+    messages = [{"role": "system", "content": settings["system_prompt"].strip()}]
+    for example in settings["examples"]:
+        messages += [user_turn(example["en"]), {"role": "assistant", "content": example["he"]}]
+    return [*messages, user_turn(prompt)]
 
 
 def check_translation(source: str, translation: str) -> dict:

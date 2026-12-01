@@ -1,0 +1,1 @@
+{"mode": "trial", "model_key": "12b", "exit_code": 0, "repo_commit": "76f113550dc863286add24f47f9395bd134a8269", "llama_cpp_commit": "171527522610996f5f0acf12334e185156ca8f44", "platform": "kaggle", "device": "cpu", "cpu_cores": 4, "gpu": null, "started_utc": "2026-12-01T14:07:25+00:00", "finished_utc": "2026-12-01T14:17:18+00:00"}

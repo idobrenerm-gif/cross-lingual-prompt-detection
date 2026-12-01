@@ -113,10 +113,20 @@ def test_hebrew_hyphen_is_not_nikud():
 
 def test_messages_hold_only_the_source_prompt():
     messages = build_messages(SETTINGS, "Explain {x} briefly.")
-    assert messages[1]["content"] == "<source>Explain {x} briefly.</source>"
+    assert "<source>Explain {x} briefly.</source>" in messages[-1]["content"]
+    assert "{prompt}" not in json.dumps(messages)
+    roles = ["user", "assistant"] * len(SETTINGS["examples"])
+    assert [m["role"] for m in messages] == ["system", *roles, "user"]
     # These two are added later, by the generation script (b4).
     assert "280" not in json.dumps(messages)
     assert "Answer in Hebrew" not in json.dumps(messages)
+
+
+def test_examples_are_clean_and_not_in_the_pool():
+    pool = {p["prompt"].strip().lower() for p in read_jsonl(CANDIDATES_PATH)}
+    for example in SETTINGS["examples"]:
+        assert example["en"].strip().lower() not in pool
+        assert check_translation(example["en"], example["he"])["flags"] == []
 
 
 def test_strip_reasoning():
@@ -151,7 +161,7 @@ def test_rerun_retries_only_failures():
         output = Path(folder) / "out.jsonl"
 
         def fail_second(messages, sampling):
-            return _reply("" if "Hamlet" in messages[1]["content"] else "מהי בירת צרפת?")
+            return _reply("" if "Hamlet" in messages[-1]["content"] else "מהי בירת צרפת?")
 
         first = translate_all(prompts, SETTINGS, fail_second, output)
         assert [r["status"] for r in first] == ["ok", "error"]
@@ -159,11 +169,12 @@ def test_rerun_retries_only_failures():
         calls = []
 
         def succeed(messages, sampling):
-            calls.append(messages[1]["content"])
+            calls.append(messages[-1]["content"])
             return _reply("מי כתב את המלט?")
 
         translate_all(prompts, SETTINGS, succeed, output)
-        assert calls == ["<source>Who wrote Hamlet?</source>"]
+        assert len(calls) == 1
+        assert "<source>Who wrote Hamlet?</source>" in calls[0]
         saved = read_jsonl(output)
         assert [r["status"] for r in saved] == ["ok", "ok"]
         assert saved[0] == first[0]
