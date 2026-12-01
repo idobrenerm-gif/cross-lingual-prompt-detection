@@ -69,8 +69,8 @@ Status: `todo` / `done`.
 | a3 | done | Oren | 2026-11-30 | Getting started | Confirm registration and submission date on Moodle |
 | a4 | done | Ido | 2026-11-29 | Getting started | Set up API keys and prepare the repo for code |
 | a5 | todo | Oren | 2026-12-02 | Getting started | Set up your own API keys (Oren) |
-| b1 | todo | Oren | 2026-11-30 | Pilot | Choose the prompt sources |
-| b2 | todo | Ido | 2026-11-30 | Pilot | Hand-test the "answer in Hebrew" wording |
+| b1 | done | Ido | 2026-11-30 | Pilot | Choose the prompt sources |
+| b2 | done | Ido | 2026-11-30 | Pilot | Hand-test the "answer in Hebrew" wording |
 | b3 | todo | Oren | 2026-12-01 | Pilot | Translate 200 prompts and hand-check 30 |
 | b4 | todo | Ido | 2026-12-01 | Pilot | Write the generation script that logs everything |
 | b5 | todo | Ido | 2026-12-01 | Pilot | Run the pilot and check for a signal |
@@ -117,4 +117,4 @@ Status: `todo` / `done`.
 | h6 | todo | Both | 2027-01-25 | Repository submission | Final check: secrets, contributions, bot |
 | h7 | todo | Both | 2027-01-27 | Repository submission | Submit |
 
-<!-- status-sync: last synced 2026-11-30 -->
+<!-- status-sync: last synced 2026-12-01 -->

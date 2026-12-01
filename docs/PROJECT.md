@@ -27,7 +27,7 @@ Test several commercial LLMs (e.g. OpenAI, Anthropic, Google) and measure whethe
 - **Expected result**: a "cross-language prompting detectability" score for each generator model, plus error analysis of which tasks and prompts make detection possible.
 
 ## Data
-1. **Prompts**: collected from existing prompt datasets that cover diverse task types (candidates: `no_robots`, `databricks-dolly-15k`). Prefer tasks with short, simple answers and no reasoning; the prompt may ask for a tweet-length answer.
+1. **Prompts**: collected from existing prompt datasets that cover diverse task types (candidates: `no_robots`, `databricks-dolly-15k`). Prefer tasks with short, simple answers and no reasoning; the prompt may ask for a tweet-length answer. Candidate pool from task b1 (8,130 prompts; open QA, brainstorm, short writing; pending Oren's confirmation): `data/processed/prompt_candidates.jsonl`, built by `src/data/prompt_sources.py`, counts in `results/metrics/prompt_sources_counts.md`.
 2. **Two prompt forms per source prompt** (paired design):
    - Hebrew: the prompt translated into Hebrew by an LLM.
    - English + "generate the response in Hebrew" suffix.
