@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-01 — Oren — Both model summaries connected for the joint decision (nothing decided)
+- `docs/MODEL_ROLES_MEETING.md` is now the starting point for the talk. It includes the proposal from `docs/MODEL_OPTIONS.md` and shows where the two documents agree and differ. Ido's file was not changed.
+- Corrected the summary to match `docs/LECTURER_SPEC.md`: the lecturer does not say "commercial" (D-017 does) or ask for three generators, and leaves open whether to train one judge on all generators or one per generator.
+- Branches: `ido/prompt-sources` (b1, open pull request), `ido/b2-wording`, `ido/b4-generation` and `oren/b3-translation` are not in `main`. Trial merges of the b3 and b4 branches with `main`, and with each other, had no conflicts. The combined code was not tested. No branch was merged or deleted.
+- Next: Ido and Oren decide the model roles and the merge order. b3 is still in progress.
+
 ## 2026-12-01 — Oren — Summary ready for the joint decision on model roles
 - Oren reports that Ido and Oren worked in parallel, each with their own Claude, and reached similar conclusions. They will make the final choice together, with one Claude. Ido's latest conclusions are not in the repo yet.
 - Added `docs/MODEL_ROLES_MEETING.md`: the requirements, findings, options, decisions to make and where the work is. Nothing in it is decided.
