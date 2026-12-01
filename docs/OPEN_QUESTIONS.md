@@ -20,11 +20,12 @@ Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 - [2026-11-11, Ido] Related work: at least 3 recent, well-cited papers (prompt-language effects on LLM output, translationese detection, AI-text detection / attribution). — owner: Oren
 - [2026-11-27, Ido] Confirm the GitHub submission date (2027-01-27) on Moodle. — owner: Oren
 
-- [2026-11-30, Ido] Each of us creates and pays for our own API keys (no course budget). Ido proposes this; Oren to confirm. — owner: Oren
+- [2026-12-01, Oren] Turn off automatic model version upgrades on Ido's `gpt-5-mini` deployment too, before generating data? Foundry's default on Oren's deployment was to upgrade when a new default version becomes available, which could change the model mid-project; Oren opted out (`docs/SETUP.md`). Ido's setting is not known. — owner: Ido
 - [2026-11-30, Ido] Claude is not covered by any free or student route (Claude in Microsoft Foundry is unavailable on Azure for Students). Pay for Anthropic credits, or replace the third generator with a model paid from the Azure student credit (Microsoft-sold Foundry models)? Decide with the generator question after the pilot. — owner: both
 - [2026-11-30, Ido] Which LICENSE for the repo (required by the submission guide; e.g. MIT)? — owner: both
 
 ## Resolved
+- [2026-11-30, Ido] Each of us creates and pays for our own API keys (no course budget). — Confirmed by Oren on 2026-12-01 (D-023).
 - [2026-11-30, Ido] Confirm the prompt sources and filters from task b1. — Confirmed by Oren on 2026-12-01 (D-021).
 - [2026-11-30, Ido] Confirm the fixed prompt wording from task b2. — Confirmed by Oren on 2026-12-01 (D-022).
 - [2026-11-27, Ido] Exact suffix wording and the tweet-length instruction. — Hand-tested in task b2 (2026-11-30); the proposed wording now waits for Oren's confirmation (open question above).

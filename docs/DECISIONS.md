@@ -158,3 +158,10 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 - Status: Active
 - Decision: The English condition ends with `Keep the answer under 280 characters. Answer in Hebrew.` The Hebrew condition ends with the Hebrew length instruction only (`שמור על התשובה מתחת ל-280 תווים.`). Source of the wording: `configs/prompt_template.yaml`.
 - Why: The length instruction is in both conditions, so it is not a label cue. In the b2 hand test all 40 answers were in Hebrew, under 280 characters and without a preamble.
+
+## D-023 — Each team member creates and pays for their own API keys
+- Date: 2026-12-01
+- By: both (proposed by Ido on 2026-11-30, confirmed by Oren on 2026-12-01)
+- Status: Active
+- Decision: Ido and Oren each create their own API keys and cover their own usage. Keys are not shared. Whether to pay for Claude is not part of this decision and stays open.
+- Why: There is no course AI budget.

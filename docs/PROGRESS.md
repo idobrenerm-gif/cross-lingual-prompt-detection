@@ -4,6 +4,16 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-01 — Oren — Own API access and environment (task a5, key check passed)
+- Local environment: Python 3.13.2 in `.venv` (`environment.yml` says 3.11, which is not installed on Oren's computer). Installed `requirements.txt` from `oren/b3-translation`; 21 of 21 tests pass with pytest on that branch.
+- Azure for Students: Italy North is not allowed on Oren's subscription, so the Foundry project is in Poland Central (App Insights off in the creation form). Two university tag policies are set to `DoNotEnforce`; the project was created without adding tags.
+- Deployed `gpt-5-mini` version `2025-08-07` (Global Standard, 100K of 500K TPM, default guardrails). Turned off automatic version upgrades and confirmed the saved setting.
+- Budget on the subscription: USD 50 with an annual reset, and email alerts on actual cost at USD 25 and USD 50. No automatic actions.
+- Confirmed that each of us creates and pays for our own keys (D-023). Added a question for Ido about automatic upgrades on his deployment. Updated `docs/SETUP.md`.
+- Key check on Oren's computer (`python -m src.utils.check_api_keys`): Azure OpenAI OK (`gpt-5-mini-2025-08-07` answered), Google Gemini OK (28 models visible; this lists models and does not generate text), Anthropic SKIPPED (no key).
+- An earlier run failed: the Azure and Gemini keys were missing, and a link had been pasted as the Anthropic key, so the check sent the link to Anthropic. No API key was sent to the wrong provider. Before running the check, make sure each value is in the right field and unused fields are empty.
+- Next: Ido checks the upgrade policy on his deployment (see `docs/OPEN_QUESTIONS.md`); Oren marks a5 done on the board.
+
 ## 2026-12-01 — Oren — Translation notebook also runs on Kaggle (task b3, in progress)
 - When Oren tried to select a T4, Colab answered "No backend with GPU available", so the notebook was never run there. Moving the trial to Kaggle.
 - Renamed the notebook to `notebooks/02_translate_prompts_gpu.ipynb` (was `02_translate_prompts_colab.ipynb`). It detects Kaggle or Colab. On Kaggle it needs the GPU T4 x2 accelerator with Internet on, and keeps only the results in `/kaggle/working`; the models and the build stay outside it. The run log now also records the platform. The sample, models, instruction and sampling settings did not change. Branch `oren/b3-translation`.
