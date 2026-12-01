@@ -1,8 +1,8 @@
 """Translate the sampled pilot prompts into Hebrew (task b3).
 
 Needs a running llama.cpp server with one of the models in
-configs/translation.yaml. notebooks/02_translate_prompts_colab.ipynb builds
-and starts it on a Colab GPU.
+configs/translation.yaml. notebooks/02_translate_prompts_gpu.ipynb builds
+and starts it on a Kaggle or Colab GPU.
 
 Usage (from the repo root):
     python -m src.data.translate_prompts translate --model 24b --group trial \
