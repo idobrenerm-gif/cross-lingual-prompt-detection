@@ -4,6 +4,11 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-01 — Ido — Generator options compared for the joint decision (nothing decided)
+- Wrote `docs/MODEL_OPTIONS.md`: what the lecturer asks for generators, the smoke-run findings, and the candidates for the second and third generator (Claude, Gemini Flash / Flash-Lite, Gemma 3 27B on AI Studio, Qwen3 8B on Ollama, non-OpenAI models sold by Azure), with cost and limits.
+- Ido's proposal for the session: pilot (b5) on `gpt-5-mini` only; check Azure quota for non-OpenAI models; otherwise Gemma 3 27B as the second generator; Qwen3 8B via Ollama as an optional third.
+- Next: Ido and Oren decide the generators, the judge setup (f4) and what to pay for, in one session, and log the decisions.
+
 ## 2026-12-01 — Ido — Lecturer's specification saved verbatim; summary corrected
 - Found the lecturer's specification in Ido's mail: an email of 2026-11-12 (the repo had dated it 2026-11-27, the day we adopted it as D-017). Saved its full text in `docs/LECTURER_SPEC.md` and linked it from `README.md` and `docs/PROJECT.md`; that file wins where the summary differs.
 - Corrected `docs/PROJECT.md` to match it: the lecturer names "ChatGPT, Anthropic, etc." (not Google), asks for a detectability number per model, and leaves joint vs per-generator training as a question ("join ... or per generated model?") rather than asking to compare both. Our plan to compare both is now an open question (`docs/OPEN_QUESTIONS.md`).
