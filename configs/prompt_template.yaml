@@ -1,0 +1,20 @@
+# Fixed prompt wording for generation (task b2, chosen by Ido on 2026-11-30 after manual tests).
+# Pending Oren's confirmation: see docs/OPEN_QUESTIONS.md.
+# Evidence: results/metrics/b2_wording.md, data/samples/b2_wording_candidates.jsonl
+
+# Length instruction appended to BOTH conditions, so length is not a label cue.
+length_instruction:
+  en: "Keep the answer under 280 characters."
+  he: "שמור על התשובה מתחת ל-280 תווים."
+
+# Language instruction appended ONLY to the English (cross-lingual) condition.
+answer_in_hebrew_suffix: "Answer in Hebrew."
+
+# Prompt assembly (single user message, no system prompt):
+#   he_prompt: "<hebrew prompt> <length_instruction.he>"
+#   en_suffix: "<english prompt> <length_instruction.en> <answer_in_hebrew_suffix>"
+# If a source prompt does not end with ".", "?" or "!", add "." before appending.
+# Suffix placement (end vs. start) is varied separately in task f6.
+templates:
+  he_prompt: "{prompt} {length_he}"
+  en_suffix: "{prompt} {length_en} {suffix}"
