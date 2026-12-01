@@ -145,3 +145,16 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 - Decision: The repo follows the folder layout of the lecturer's GitHub submission guide from now on (`src/` with `data/`, `models/`, `training/`, `evaluation/`, `utils/`; `notebooks/`; `data/` with `raw/`, `processed/`, `samples/`; `configs/`; `results/`; `visuals/`; `tests/`; root `requirements.txt`, `environment.yml`, `.env.example`). API keys live only in a local, git-ignored `.env`; `.env.example` documents the variable names with empty values, and a test enforces this.
 - Why: The submission guide requires this structure and forbids committed secrets; setting it up now avoids restructuring before submission (h1) and covers part of the final secrets check (h6).
 
+## D-021 — Prompt sources and filters
+- Date: 2026-12-01
+- By: both (proposed by Ido on 2026-11-30 in task b1, confirmed by Oren on 2026-12-01)
+- Status: Active
+- Decision: Source prompts come from no_robots and Dolly. Kept task types: open QA, brainstorm, short writing. Prompts have at most 300 characters and their human reference answers at most 500 characters. The other b1 filters are in `src/data/prompt_sources.py`. Dropping flagged or time-sensitive prompts from the final list, and the task balance, are still open.
+- Why: Covers several task types with short answers and no reasoning, as the lecturer's specification asks (D-017).
+
+## D-022 — Fixed prompt wording
+- Date: 2026-12-01
+- By: both (proposed by Ido on 2026-11-30 in task b2, confirmed by Oren on 2026-12-01)
+- Status: Active
+- Decision: The English condition ends with `Keep the answer under 280 characters. Answer in Hebrew.` The Hebrew condition ends with the Hebrew length instruction only (`שמור על התשובה מתחת ל-280 תווים.`). Source of the wording: `configs/prompt_template.yaml`.
+- Why: The length instruction is in both conditions, so it is not a label cue. In the b2 hand test all 40 answers were in Hebrew, under 280 characters and without a preamble.

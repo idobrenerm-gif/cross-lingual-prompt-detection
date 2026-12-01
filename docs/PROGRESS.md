@@ -4,6 +4,17 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-01 — Oren — Translation pipeline ready, nothing translated yet (task b3, in progress)
+- Branch `oren/b3-translation`, based on `ido/b2-wording`, so its PR depends on the b1 and b2 work reaching `main`.
+- Sampled 200 prompts with a fixed seed (`src/data/translation_sample.py`): 67 open QA, 67 brainstorm, 66 short writing. Pool: 7,509 prompts (7,615 unflagged minus 106 that match a simple time-word filter). By source: Dolly 134, no_robots 66; 60 of the 67 brainstorm prompts are from Dolly. Output: `data/processed/b3_prompts_en.jsonl`; counts: `results/metrics/b3_sample_counts.json`.
+- Review groups were drawn at random before any translation, with no overlap: 10 trial prompts, 30 for the hand check (10 per task type), and 30 more for a new check if the instruction changes and all 200 are translated again.
+- `configs/translation.yaml` pins two DictaLM 3.0 candidates (24B Thinking Q4_K_M, Nemotron 12B Instruct Q6_K), the llama.cpp commit, the sampling settings and the instruction. The model is not chosen yet (see `docs/OPEN_QUESTIONS.md`). Temperature, top_p and top_k follow the 24B generation config; its frequency penalty is not used.
+- `src/data/translate_prompts.py` saves the source, translation, full messages, model and settings, raw response and every attempt. It can resume, and it refuses to mix settings in one file. Automatic checks (e.g. leftover Latin text, missing numbers, unusual length) only flag a translation. The hand-check sheet leaves these flags out and is filled in by Oren. The length and language instructions are not translated here; b4 adds them.
+- `notebooks/02_translate_prompts_colab.ipynb` builds llama.cpp from the official source and runs the models on a Colab GPU, without API keys.
+- Checked: the sample is identical when drawn again; 21 of 21 tests pass (called directly, because pytest is not installed on Oren's computer); the notebook's structure and code syntax are valid; both pinned model links respond. Not checked yet: the Colab run itself (build, GPU memory, speed), the real server call, and translation quality.
+- Confirmed the b1 sources and filters (D-021) and the b2 wording (D-022).
+- Next: Oren runs the trial; we choose the model and fix the instruction; translate all 200; Oren hand-checks 30; summarize the issues. b5 needs these translations, so it is waiting for b3.
+
 ## 2026-11-30 — Ido — "Answer in Hebrew" wording hand-tested (task b2)
 - Ran prompts by hand (Claude driving Ido's browser) in the Azure AI Foundry playground (`gpt-5-mini`, no system prompt, tools off) and Google AI Studio (`gemini-4-hydrogen`, grounding off), one fresh chat per prompt. Branch `ido/b2-wording` (based on `ido/prompt-sources`).
 - 10 unflagged prompts from the b1 pool (4 open QA, 3 brainstorm, 3 short writing, fixed seed); Hebrew versions translated by Claude for this pilot only (not the b3 translation).
