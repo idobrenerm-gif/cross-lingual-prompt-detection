@@ -59,16 +59,13 @@ It also says that no model family should have two roles.
 3. Who translates? Run the same 10-prompt trial first. If it is Claude, do we use the API or Claude Code, and which model version?
 4. Which LLM judges do we use in f3, and how do we report a judge that shares a family with a generator or with the translator?
 5. Do we use Gemini at all? If so, which route do we use, who pays, and what is the spending limit?
-6. Do we confirm the pilot settings in `configs/generation.yaml` (Ido's branch), the 67/67/66 task balance and the masculine singular form? Should Ido's `gpt-5-mini` deployment also stop automatic version upgrades?
+6. Do we confirm the pilot settings in `configs/generation.yaml` (now in `main`), the 67/67/66 task balance and the masculine singular form? Should Ido's `gpt-5-mini` deployment also stop automatic version upgrades?
 7. Do we train the BERT judge on all generators together, train one per generator, compare both, or train on one generator and test on the others (f4)?
 8. Who does what next, and do the dates for b3, b5 and c2 change? b5 needs the b3 translations.
 
 ## Where the work is
-- `oren/b3-translation`: the 200 sampled English prompts, translation code, instruction version 2, notebook and both trials. It includes Ido's b1 and b2 work. The 200 Hebrew translations do not exist yet.
-- `ido/b4-generation`: generation code, pilot settings and the smoke run.
-- Neither branch has been merged into `main`. In a trial merge on 2026-12-01 (nothing was changed), each one merged into `main` without conflicts, and they also merged with each other without conflicts. This does not test that the combined code works.
-- An open pull request covers only b1 (`ido/prompt-sources`): https://github.com/idobrenerm-gif/hebrew-prompt-language-detection/pull/2
-- Suggested merge order, after Ido and Oren agree: b1 (the open pull request), b2, b4, and then b3 when it is finished.
+- `main`: b1, b2 and b4 (merged on 2026-12-01 in pull requests 2, 3 and 4), with the D-024 wording. The generators and the other open pilot settings in `configs/generation.yaml` are still not confirmed.
+- `oren/b3-translation` (not merged, b3 is not finished): the 200 sampled English prompts, translation code, instruction version 2, notebook and both trials. The 200 Hebrew translations do not exist yet. In a temporary copy, it merged into `main` without conflicts and 43 of 43 tests passed.
 
 ## Ido's conclusions
 See `docs/MODEL_OPTIONS.md`. Ido's Claude wrote it as a proposal for the talk, not as final conclusions. The summary above was written by Oren's Claude. Ido can correct it or add to it here.

@@ -31,7 +31,7 @@ Test several models (the lecturer's examples: ChatGPT, Anthropic, "etc.") and me
 2. **Two prompt forms per source prompt** (paired design):
    - Hebrew: the prompt translated into Hebrew by an LLM.
    - English + "generate the response in Hebrew" suffix.
-   - Proposed (D-024, waiting for Oren): the Hebrew prompt also ends with "ענה בעברית", so both conditions carry a language instruction; the Hebrew prompt without it is an ablation.
+   - Wording (D-024): the Hebrew prompt also ends with "ענה בעברית", so both conditions carry a language instruction; the Hebrew prompt without it is an ablation.
 3. **Variations** (lecturer's list): task type, placement of the "answer in Hebrew" instruction, original prompt + translation, source languages beyond English.
 4. **Generators**: several models (lecturer: "ChatGPT, Anthropic, etc."); which ones is still open; every sample records prompt id, condition, model (pinned version), prompt text, output and sampling settings.
 

@@ -155,7 +155,7 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 ## D-022 — Fixed prompt wording
 - Date: 2026-12-01
 - By: both (proposed by Ido on 2026-11-30 in task b2, confirmed by Oren on 2026-12-01)
-- Status: Superseded by D-024 (proposed by Ido, waiting for Oren)
+- Status: Superseded by D-024
 - Decision: The English condition ends with `Keep the answer under 280 characters. Answer in Hebrew.` The Hebrew condition ends with the Hebrew length instruction only (`שמור על התשובה מתחת ל-280 תווים.`). Source of the wording: `configs/prompt_template.yaml`.
 - Why: The length instruction is in both conditions, so it is not a label cue. In the b2 hand test all 40 answers were in Hebrew, under 280 characters and without a preamble.
 
@@ -168,13 +168,13 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 
 ## D-024 — Symmetric prompt wording: the Hebrew condition also says "answer in Hebrew"
 - Date: 2026-12-01
-- By: Ido (Oren to confirm; see `docs/OPEN_QUESTIONS.md`)
-- Status: Proposed. Supersedes D-022 once Oren confirms
+- By: both (proposed by Ido, confirmed by Oren on 2026-12-01)
+- Status: Active. Supersedes D-022
 - Decision: Main conditions, as in the proposal deck (`slides/proposal.pdf`, Task slide):
   - English condition E: `{English prompt} Keep the answer under 280 characters. Answer in Hebrew.` (unchanged from D-022)
   - Hebrew condition H: `{Hebrew translation} שמור על התשובה מתחת ל-280 תווים. ענה בעברית.`
   - Ablation H⁻ (the D-022 Hebrew form): `{Hebrew translation} שמור על התשובה מתחת ל-280 תווים.` It is run on a subset to measure the effect of the extra Hebrew instruction.
-  Source of the wording: `configs/prompt_template.yaml` (branch `ido/b4-generation`).
+  Source of the wording: `configs/prompt_template.yaml` (in `main` since pull request 4).
 - Why: In D-022 only the English condition carried a language instruction, so the classifier could learn the effect of the instruction itself rather than the prompt language. With the instruction in both conditions, the prompt language is the only planned difference. The old form stays as an ablation so the effect can be reported.
 
 ## D-025 — Add classification as a fourth task type

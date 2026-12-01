@@ -4,6 +4,15 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-01 — Oren — b1, b2 and b4 merged into main; D-024 confirmed
+- Ido approved the merges (confirmed by Oren). Merged b1 (pull request 2), b2 (3) and b4 (4), in this order. Claude opened pull requests 3 and 4 and merged all three from Oren's GitHub account, at Oren's request.
+- b4 had a new commit with the D-024 wording, so Claude asked Oren before merging it. Oren confirmed D-024, and it is now active. D-025 (classification) is still open.
+- Checked: `main` has exactly the same files as the version tested before the merge, and 28 of 28 tests pass on it (no API calls). A temporary copy of `main` with `oren/b3-translation` had no conflicts, and 43 of 43 tests passed.
+- The b4 smoke run used the D-022 wording, so the D-024 wording has not been run on real models yet.
+- A comment in `configs/prompt_template.yaml` still says that D-024 is waiting for Oren. It is out of date and should be fixed in the next code change.
+- No branches were deleted. b3 was not merged, and the board was not changed. Ido decides whether b4 is done on the board.
+- Next: the joint decision on model roles (`docs/MODEL_ROLES_MEETING.md`), D-025, and whether to ask the lecturer about D-024.
+
 ## 2026-12-01 — Ido — Proposal deck updated after five review rounds; D-024 and D-025 proposed
 - Replaced `slides/proposal.pptx` and `slides/proposal.pdf` with the revised deck (5 content slides, a summary slide, appendices A–E; 19 slides). The PPTX is image-based (one picture per slide, speaker notes kept); an editable version can be exported from the deck's source in Claude.
 - Main changes in the deck: symmetric prompt templates (E, H, ablation H⁻), four task types, an artifacts-only baseline, a success rule (AUC at least 0.60 with the CI lower bound above 0.5, and a gain over the artifacts baseline of at least 0.05 with Holm correction across generators), a paired simulation of CI width and power for 225 prompts, a DictaBERT training recipe, a rights matrix for the sources, related work, risks and a budget slide.
