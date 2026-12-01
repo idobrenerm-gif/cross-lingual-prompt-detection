@@ -3,6 +3,7 @@ openai
 anthropic
 google-genai
 python-dotenv
+pyyaml
 
 # Data
 datasets
