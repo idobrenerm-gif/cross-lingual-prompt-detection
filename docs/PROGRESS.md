@@ -14,6 +14,14 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - An earlier run failed: the Azure and Gemini keys were missing, and a link had been pasted as the Anthropic key, so the check sent the link to Anthropic. No API key was sent to the wrong provider. Before running the check, make sure each value is in the right field and unused fields are empty.
 - Next: Ido checks the upgrade policy on his deployment (see `docs/OPEN_QUESTIONS.md`); Oren marks a5 done on the board.
 
+## 2026-12-01 — Oren — First 12B translation trial, instruction changed (task b3, in progress)
+- Oren ran the 10-prompt trial with the 12B model on a Kaggle CPU session. The build, the download, the model server and the pipeline all worked. Speed: about 1.6 output tokens per second.
+- The model answered 3 of the 10 prompts instead of translating them. All 3 were instructions, and the `too_long` flag marked all 3. Oren also marked unnatural word order, a wrong tense, a space after a prefix, and added meaning. Oren has not commented on one prompt (row 4).
+- Likely cause: the request to translate was only in the system prompt. Instruction version 2 repeats it next to every prompt, adds three example translations (written by Claude, not from the prompt pool, Oren still has to check them) and makes the rules more specific. Temperature changed from 0.6 to 0.2. The changes were made together, so we cannot tell how much each one helps.
+- Trial output, Oren's comments and the findings: `results/experiment_logs/b3_trial_1_12b/` on branch `oren/b3-translation`. These outputs are not used as translations.
+- Checked: 22 of 22 tests pass, including a new test that the examples are not in the prompt pool. Not checked yet: whether version 2 fixes the problem. Trial 2 uses the same 10 prompts, so it can look better than the full run.
+- Next: Oren checks the three examples and runs trial 2 (12B, CPU). 24B has not run yet, so the model is still not chosen.
+
 ## 2026-12-01 — Oren — CPU option for the translation trial (task b3, in progress)
 - Oren waited almost 4 hours for Kaggle and no cell ran. Other users report the same on Kaggle's forum (e.g. product-feedback/760923, with reports up to 30 November): T4 x2 sessions stay queued for hours, while two users report that CPU notebooks run right away. We found no official explanation or expected fix time.
 - The notebook now has a `DEVICE` setting. `"cpu"` (the default) needs no GPU and runs only the 12B model; `"gpu"` works as before, with both models. 24B is blocked on the CPU because its long reasoning could pass the 15-minute limit per request. The run log now also records the device and the number of CPU cores. The sample, models, instruction and sampling settings did not change. Branch `oren/b3-translation`.
