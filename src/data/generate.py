@@ -1,8 +1,10 @@
 """Generate model answers for both prompt conditions and log everything (task b4).
 
-Each source prompt is sent in two conditions (D-017, wording from D-022):
-- he_prompt: the Hebrew translation + the Hebrew length instruction.
+Each source prompt is sent in two main conditions (D-017, wording from D-024):
+- he_prompt: the Hebrew translation + the Hebrew length instruction + "ענה בעברית."
 - en_suffix: the English prompt + the English length instruction + "Answer in Hebrew."
+The ablation he_prompt_no_lang (the D-022 Hebrew form, without "ענה בעברית.") can be
+built with build_prompt, but is not part of the default run.
 
 Every answer is saved as one JSONL record with what is needed to reproduce it:
 prompt id, condition, the exact prompt text and messages, the generator, the
@@ -58,6 +60,7 @@ CONFIG_PATH = REPO_ROOT / "configs" / "generation.yaml"
 DEFAULT_OUTPUT_ROOT = REPO_ROOT / "data" / "raw" / "generations"
 
 CONDITIONS = ("he_prompt", "en_suffix")
+ABLATION_CONDITIONS = ("he_prompt_no_lang",)
 FINAL_PUNCTUATION = (".", "?", "!")
 NORMAL_FINISH = {"stop", "STOP", "end_turn"}
 SDK_PACKAGES = {"azure_openai": "openai", "gemini": "google-genai", "anthropic": "anthropic"}
@@ -158,6 +161,12 @@ def build_prompt(item: dict, condition: str, template: dict) -> str:
     length = template["length_instruction"]
     if condition == "he_prompt":
         return templates["he_prompt"].format(
+            prompt=ensure_final_punctuation(item["prompt_he"]),
+            length_he=length["he"],
+            suffix_he=template["answer_in_hebrew_suffix_he"],
+        )
+    if condition == "he_prompt_no_lang":
+        return templates["he_prompt_no_lang"].format(
             prompt=ensure_final_punctuation(item["prompt_he"]), length_he=length["he"]
         )
     if condition == "en_suffix":

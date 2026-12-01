@@ -10,7 +10,9 @@ TEMPLATE = {
     "length_instruction": {"en": "Keep the answer under 280 characters.",
                            "he": "שמור על התשובה מתחת ל-280 תווים."},
     "answer_in_hebrew_suffix": "Answer in Hebrew.",
-    "templates": {"he_prompt": "{prompt} {length_he}",
+    "answer_in_hebrew_suffix_he": "ענה בעברית.",
+    "templates": {"he_prompt": "{prompt} {length_he} {suffix_he}",
+                  "he_prompt_no_lang": "{prompt} {length_he}",
                   "en_suffix": "{prompt} {length_en} {suffix}"},
 }
 
@@ -69,7 +71,9 @@ def test_final_punctuation():
 def test_build_prompt_conditions():
     he = g.build_prompt(ITEM, "he_prompt", TEMPLATE)
     en = g.build_prompt(ITEM, "en_suffix", TEMPLATE)
-    assert he == "מי כתב את המלט? שמור על התשובה מתחת ל-280 תווים."
+    assert he == "מי כתב את המלט? שמור על התשובה מתחת ל-280 תווים. ענה בעברית."
+    he_no_lang = g.build_prompt(ITEM, "he_prompt_no_lang", TEMPLATE)
+    assert he_no_lang == "מי כתב את המלט? שמור על התשובה מתחת ל-280 תווים."
     assert en == "Who wrote Hamlet. Keep the answer under 280 characters. Answer in Hebrew."
     assert "Answer in Hebrew" not in he
     with pytest.raises(ValueError):
@@ -259,3 +263,13 @@ def test_real_config_loads():
     assert config["template"]["answer_in_hebrew_suffix"] == "Answer in Hebrew."
     enabled = [k for k, v in config["generators"].items() if v.get("enabled")]
     assert enabled == ["gpt-5-mini", "gemini"]
+
+
+def test_template_file_matches_d024():
+    import yaml
+    t = yaml.safe_load(g.REPO_ROOT.joinpath("configs", "prompt_template.yaml").read_text(encoding="utf-8"))
+    item = {"prompt_he": "מי כתב את המלט?", "prompt_en": "Who wrote Hamlet?"}
+    assert g.build_prompt(item, "he_prompt", t).endswith("ענה בעברית.")
+    assert g.build_prompt(item, "en_suffix", t).endswith("Answer in Hebrew.")
+    assert "ענה" not in g.build_prompt(item, "he_prompt_no_lang", t)
+
