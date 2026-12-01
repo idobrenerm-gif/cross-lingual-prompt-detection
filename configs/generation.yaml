@@ -1,0 +1,68 @@
+# Answer generation settings (task b4). Used by src/data/generate.py.
+# Written by Ido on 2026-12-01. The pilot generators and sampling settings are
+# Ido's choice and still need Oren's confirmation: see docs/OPEN_QUESTIONS.md.
+
+# Prompt wording (D-022). Its content is part of each generator's settings hash,
+# so a wording change can never be mixed into an existing output file.
+template_config: configs/prompt_template.yaml
+
+# One answer per (prompt, condition, generator) in the pilot.
+replicates: 1
+
+# An attempt fails on an API error, an empty answer, or a finish reason other
+# than a normal stop (e.g. the token limit or a safety block). Failed attempts
+# are kept in the record. Waits between attempts, in seconds.
+max_attempts: 3
+retry_backoff_seconds: [10, 30, 90]
+
+# Sampling: every generator keeps its own default sampling, pinned here
+# explicitly and saved with each sample.
+# - gpt-5-mini is a reasoning model and rejects temperature and top_p, so its
+#   only sampling control is reasoning_effort (default: medium).
+# - Gemini 3 models: Google recommends the default temperature 1.0; the default
+#   thinking level is high (also used in the b2 hand test).
+# Token limits leave room for hidden reasoning tokens; answers are short.
+generators:
+  gpt-5-mini:
+    enabled: true
+    provider: azure_openai
+    # Azure deployment name, read from .env (each of us has our own).
+    deployment_env: AZURE_OPENAI_DEPLOYMENT
+    # Pin guard: the run stops if the API reports another model version.
+    expected_model: gpt-5-mini-2025-08-07
+    max_workers: 4
+    min_interval_seconds: 0
+    timeout_seconds: 180
+    params:
+      reasoning_effort: medium
+      max_completion_tokens: 8000
+
+  gemini:
+    enabled: true
+    provider: gemini
+    # Same model as the b2 hand test (AI Studio). The API reports the exact
+    # version it served (model_version), which is saved with each sample.
+    model: gemini-4-hydrogen
+    expected_model: gemini-4-hydrogen
+    # Free tier is rate limited: one request at a time, at most 10 per minute.
+    max_workers: 1
+    min_interval_seconds: 6
+    timeout_seconds: 180
+    params:
+      temperature: 1.0
+      thinking_level: high
+      max_output_tokens: 8192
+      seed: 20261201
+
+  # Not used in the pilot: no Anthropic key yet (open question on Claude).
+  claude:
+    enabled: false
+    provider: anthropic
+    model: null
+    expected_model: null
+    max_workers: 2
+    min_interval_seconds: 0
+    timeout_seconds: 180
+    params:
+      temperature: 1.0
+      max_tokens: 1024
