@@ -4,6 +4,11 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-01 — Ido — Lecturer's specification saved verbatim; summary corrected
+- Found the lecturer's specification in Ido's mail: an email of 2026-11-12 (the repo had dated it 2026-11-27, the day we adopted it as D-017). Saved its full text in `docs/LECTURER_SPEC.md` and linked it from `README.md` and `docs/PROJECT.md`; that file wins where the summary differs.
+- Corrected `docs/PROJECT.md` to match it: the lecturer names "ChatGPT, Anthropic, etc." (not Google), asks for a detectability number per model, and leaves joint vs per-generator training as a question ("join ... or per generated model?") rather than asking to compare both. Our plan to compare both is now an open question (`docs/OPEN_QUESTIONS.md`).
+- Not changed: D-017 (decisions are append-only; its date refers to when we adopted the spec), and the "What the lecturer checks" table in `docs/ROADMAP.md`, which still lists the joint vs per-model check (f4) until we decide.
+
 ## 2026-12-01 — Oren — Model roles and script access checked (nothing decided)
 - Oren asked about using GPT as the generator, Claude as the translator and Gemini as the judge. GPT alone does not meet the requirement for several generators (D-017, D-006). Logged in `docs/OPEN_QUESTIONS.md`.
 - Checked the official Anthropic and Google pages on using their plans from scripts. Google AI Pro and Ultra plans may include monthly credits for the Gemini API, which may help with the Gemini quota problem. Details, sources and what was not checked are in `docs/OPEN_QUESTIONS.md`.
