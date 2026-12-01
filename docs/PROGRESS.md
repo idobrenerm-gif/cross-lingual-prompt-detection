@@ -4,6 +4,10 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-01 — Oren — Claude's role and LLM judges discussed (tasks b3 and f3, nothing decided)
+- Oren's position: if using Claude as a generator needs the paid API, leave it out as a generator. Oren also asked about an advanced Gemini model as a judge. Both are logged in `docs/OPEN_QUESTIONS.md` and wait for Ido.
+- No code or data changed.
+
 ## 2026-12-01 — Oren — Trial 2 notes agreed, Claude considered as translator (task b3, in progress)
 - Oren agreed with Claude's notes on the second 12B trial (3 of 10 translations have serious problems). Oren saw the notes before answering, so this is not an independent review.
 - Oren asked whether Claude can translate the prompts. This is technically possible, but it depends on Claude's role in the project, so it is logged as an open question. Nothing was translated with Claude.
