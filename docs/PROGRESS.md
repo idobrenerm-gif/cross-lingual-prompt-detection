@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-01 — Oren — Model roles and script access checked (nothing decided)
+- Oren asked about using GPT as the generator, Claude as the translator and Gemini as the judge. GPT alone does not meet the requirement for several generators (D-017, D-006). Logged in `docs/OPEN_QUESTIONS.md`.
+- Checked the official Anthropic and Google pages on using their plans from scripts. Google AI Pro and Ultra plans may include monthly credits for the Gemini API, which may help with the Gemini quota problem. Details, sources and what was not checked are in `docs/OPEN_QUESTIONS.md`.
+- No billing was set up, no model was called, and no code or data changed.
+- Next: Oren and Ido decide the roles and the Gemini route.
+
 ## 2026-12-01 — Oren — Claude's role and LLM judges discussed (tasks b3 and f3, nothing decided)
 - Oren's position: if using Claude as a generator needs the paid API, leave it out as a generator. Oren also asked about an advanced Gemini model as a judge. Both are logged in `docs/OPEN_QUESTIONS.md` and wait for Ido.
 - No code or data changed.
