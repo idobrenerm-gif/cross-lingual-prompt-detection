@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-01 — Oren — Translation notebook also runs on Kaggle (task b3, in progress)
+- When Oren tried to select a T4, Colab answered "No backend with GPU available", so the notebook was never run there. Moving the trial to Kaggle.
+- Renamed the notebook to `notebooks/02_translate_prompts_gpu.ipynb` (was `02_translate_prompts_colab.ipynb`). It detects Kaggle or Colab. On Kaggle it needs the GPU T4 x2 accelerator with Internet on, and keeps only the results in `/kaggle/working`; the models and the build stay outside it. The run log now also records the platform. The sample, models, instruction and sampling settings did not change. Branch `oren/b3-translation`.
+- Kaggle's docs (read on 2026-12-01): T4 x2 is offered, sessions last up to 12 hours, the GPU quota is 30 hours per week or sometimes more, and up to 20 GB is saved from `/kaggle/working`. Third-party sources say GPU use needs phone verification; not confirmed in the official docs we read.
+- Checked: notebook structure and syntax, no undefined names, a dry run of the display and save cells with fake results (Kaggle and Colab, trial and full), and 21 of 21 tests pass. Not checked yet: the build, the model servers and the translations on a real GPU.
+- Next: Oren runs the trial on Kaggle.
+
 ## 2026-12-01 — Oren — Translation pipeline ready, nothing translated yet (task b3, in progress)
 - Branch `oren/b3-translation`, based on `ido/b2-wording`, so its PR depends on the b1 and b2 work reaching `main`.
 - Sampled 200 prompts with a fixed seed (`src/data/translation_sample.py`): 67 open QA, 67 brainstorm, 66 short writing. Pool: 7,509 prompts (7,615 unflagged minus 106 that match a simple time-word filter). By source: Dolly 134, no_robots 66; 60 of the 67 brainstorm prompts are from Dolly. Output: `data/processed/b3_prompts_en.jsonl`; counts: `results/metrics/b3_sample_counts.json`.
