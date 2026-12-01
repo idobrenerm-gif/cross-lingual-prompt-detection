@@ -4,5 +4,9 @@ anthropic
 google-genai
 python-dotenv
 
+# Data
+datasets
+huggingface_hub
+
 # Tests
 pytest
