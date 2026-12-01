@@ -6,7 +6,7 @@
 - Files: `b3_trial_12b.jsonl` and `b3_runs.jsonl`, unchanged copies of the run output.
 - These outputs are not used as translations.
 - Speed: about 1.5 output tokens per second. The translation step took about 10 minutes, including the model download.
-- Oren has not reviewed these translations yet. The notes below are Claude's and are not a human check.
+- The notes below were written by Claude. Oren saw them next to the 10 translations and agreed with them on 2026-12-01, but did not write separate comments. Because Oren saw Claude's notes first, this is not an independent review. It is also not the 30-prompt hand check.
 
 | Row | Prompt | Automatic flags | Claude's notes |
 |---|---|---|---|
