@@ -14,6 +14,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - An earlier run failed: the Azure and Gemini keys were missing, and a link had been pasted as the Anthropic key, so the check sent the link to Anthropic. No API key was sent to the wrong provider. Before running the check, make sure each value is in the right field and unused fields are empty.
 - Next: Ido checks the upgrade policy on his deployment (see `docs/OPEN_QUESTIONS.md`); Oren marks a5 done on the board.
 
+## 2026-12-01 — Oren — CPU option for the translation trial (task b3, in progress)
+- Oren waited almost 4 hours for Kaggle and no cell ran. Other users report the same on Kaggle's forum (e.g. product-feedback/760923, with reports up to 30 November): T4 x2 sessions stay queued for hours, while two users report that CPU notebooks run right away. We found no official explanation or expected fix time.
+- The notebook now has a `DEVICE` setting. `"cpu"` (the default) needs no GPU and runs only the 12B model; `"gpu"` works as before, with both models. 24B is blocked on the CPU because its long reasoning could pass the 15-minute limit per request. The run log now also records the device and the number of CPU cores. The sample, models, instruction and sampling settings did not change. Branch `oren/b3-translation`.
+- A CPU trial tests the pipeline, the instruction and the 12B translations. It does not compare the two candidates, so the model question stays open.
+- Checked: the settings and machine checks with fake hardware, a dry run of the display and save cells, no undefined names, and 21 of 21 tests pass. Not checked yet: the real CPU build, memory, speed and the translations.
+- Next: Oren runs the 12B trial on a Kaggle CPU session. 24B still needs a GPU.
+
 ## 2026-12-01 — Oren — Translation notebook also runs on Kaggle (task b3, in progress)
 - When Oren tried to select a T4, Colab answered "No backend with GPU available", so the notebook was never run there. Moving the trial to Kaggle.
 - Renamed the notebook to `notebooks/02_translate_prompts_gpu.ipynb` (was `02_translate_prompts_colab.ipynb`). It detects Kaggle or Colab. On Kaggle it needs the GPU T4 x2 accelerator with Internet on, and keeps only the results in `/kaggle/working`; the models and the build stay outside it. The run log now also records the platform. The sample, models, instruction and sampling settings did not change. Branch `oren/b3-translation`.
