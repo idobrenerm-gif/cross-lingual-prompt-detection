@@ -71,8 +71,24 @@ EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
 CallModel = Callable[[list[dict]], dict]
 
 
-class PinError(RuntimeError):
+class StopGenerator(RuntimeError):
+    """An error that makes further calls to this generator pointless."""
+
+
+class PinError(StopGenerator):
     """The API served a model other than the pinned one."""
+
+
+class QuotaExhausted(StopGenerator):
+    """A daily quota is used up; every further call would fail and waste attempts."""
+
+
+DAILY_QUOTA = re.compile(r"per\s*day", re.IGNORECASE)
+
+
+def is_daily_quota_error(exc: Exception) -> bool:
+    text = str(exc)
+    return ("429" in text or "RESOURCE_EXHAUSTED" in text) and bool(DAILY_QUOTA.search(text))
 
 
 # ---------------------------------------------------------------- utilities
@@ -352,10 +368,13 @@ def generate_one(
                 error = "empty response"
             elif result.get("finish_reason") not in NORMAL_FINISH:
                 error = f"finish_reason={result.get('finish_reason')}"
-        except PinError:
+        except StopGenerator:
             raise
         except Exception as exc:  # any SDK, network, quota or auth error
-            error = _mask_secrets(f"{type(exc).__name__}: {exc}")[:500]
+            message = _mask_secrets(f"{type(exc).__name__}: {exc}")
+            if is_daily_quota_error(exc):
+                raise QuotaExhausted(f"{generator_key}: daily quota used up: {message[:300]}") from None
+            error = message[:500]
         attempts.append({
             "attempt": n,
             "started_utc": started,
@@ -387,7 +406,9 @@ def generate_one(
         "messages": messages,
         "generator": generator_key,
         "provider": generator["provider"],
-        "requested_model": generator.get("model") or generator.get("deployment_env"),
+        # Azure: the deployment name from .env; other providers: the model id.
+        "requested_model": generator.get("model")
+        or os.environ.get(generator.get("deployment_env") or "", "").strip() or None,
         "returned_model": final.get("returned_model") if ok else None,
         "params": generator.get("params"),
         "status": "ok" if ok else "error",
@@ -485,26 +506,37 @@ def run(
         throttle = Throttle(generator.get("min_interval_seconds", 0))
         counts = {"ok": 0, "error": 0}
         n_workers = workers or generator.get("max_workers", 1)
-        with ThreadPoolExecutor(max_workers=n_workers) as pool:
-            futures = [
-                pool.submit(generate_one, item, condition, rep, key, generator, call,
-                            config, shash, run_info, throttle, sleep)
-                for item, condition, rep in jobs
-            ]
+        stop = threading.Event()
+        reasons: list[str] = []
+
+        def job(item: dict, condition: str, rep: int) -> dict | None:
+            if stop.is_set():
+                return None  # an earlier fatal error stopped this generator
             try:
-                for i, future in enumerate(as_completed(futures), 1):
-                    record = future.result()
-                    with write_lock:
-                        append_jsonl(path, record)
-                    counts[record["status"]] += 1
-                    if record["status"] == "error":
-                        print(f"  error {record['sample_id']}: {record['attempts'][-1]['error']}")
-                    if i % 10 == 0 or i == len(jobs):
-                        print(f"  [{key}] {i}/{len(jobs)} done ({counts['error']} errors)")
-            except PinError:
-                for future in futures:
-                    future.cancel()
-                raise
+                return generate_one(item, condition, rep, key, generator, call,
+                                    config, shash, run_info, throttle, sleep)
+            except StopGenerator as exc:
+                stop.set()
+                reasons.append(str(exc))
+                return None
+
+        with ThreadPoolExecutor(max_workers=n_workers) as pool:
+            futures = [pool.submit(job, *j) for j in jobs]
+            for i, future in enumerate(as_completed(futures), 1):
+                record = future.result()
+                if record is None:
+                    continue
+                with write_lock:
+                    append_jsonl(path, record)
+                counts[record["status"]] += 1
+                if record["status"] == "error":
+                    print(f"  error {record['sample_id']}: {record['attempts'][-1]['error']}")
+                if i % 10 == 0 or i == len(jobs):
+                    print(f"  [{key}] {i}/{len(jobs)} done ({counts['error']} errors)")
+        if reasons:
+            # Samples not saved stay missing and are generated on the next run.
+            print(f"  [{key}] stopped: {reasons[0]}")
+            counts["stopped"] = reasons[0][:300]
         summary[key] = counts
     return summary
 
@@ -575,7 +607,7 @@ def main(argv: list[str] | None = None) -> int:
         workers=args.workers,
     )
     print(json.dumps(summary))
-    return 1 if any(s.get("error") for s in summary.values()) else 0
+    return 1 if any(s.get("error") or s.get("stopped") for s in summary.values()) else 0
 
 
 if __name__ == "__main__":

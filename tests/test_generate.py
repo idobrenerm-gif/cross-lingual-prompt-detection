@@ -125,6 +125,48 @@ def test_pin_mismatch_stops():
         one(scripted(dict(ok_result(), returned_model="other-model")))
 
 
+DAILY_429 = RuntimeError(
+    "ClientError: 429 RESOURCE_EXHAUSTED. Quota exceeded for metric: "
+    "generate_content_free_tier_requests, limit: 20, description: Generate content requests per day limit"
+)
+
+
+def test_daily_quota_stops_without_retrying():
+    with pytest.raises(g.QuotaExhausted):
+        one(scripted(DAILY_429, ok_result()))
+
+
+def test_per_minute_429_is_retried():
+    rec = one(scripted(RuntimeError("429 RESOURCE_EXHAUSTED: requests per minute"), ok_result()))
+    assert rec["status"] == "ok" and len(rec["attempts"]) == 2
+
+
+def test_run_stops_generator_on_daily_quota(tmp_path):
+    inputs = write_inputs(tmp_path, n=5)
+    calls = []
+
+    def call(messages):
+        calls.append(1)
+        if len(calls) > 2:
+            raise DAILY_429
+        return ok_result()
+
+    summary = g.run(inputs, "t", config=make_config(), output_root=tmp_path,
+                    callers={"fake": call}, sleep=lambda s: None, workers=1)
+    assert summary["fake"]["ok"] == 2 and "daily quota" in summary["fake"]["stopped"]
+    assert len(calls) <= 4  # stopped long before the 10 samples
+    assert len(g.latest_records(tmp_path / "t" / "fake.jsonl")) == 2
+
+
+def test_requested_model_is_azure_deployment(monkeypatch):
+    monkeypatch.setenv("MY_DEPLOYMENT", "my-gpt")
+    config = make_config()
+    gen = dict(config["generators"]["fake"], model=None, deployment_env="MY_DEPLOYMENT")
+    rec = g.generate_one(ITEM, "he_prompt", 0, "fake", gen, scripted(ok_result()), config,
+                         "hash", {}, sleep=lambda s: None)
+    assert rec["requested_model"] == "my-gpt"
+
+
 def test_settings_hash_changes_with_wording_and_params():
     config = make_config()
     gen = config["generators"]["fake"]

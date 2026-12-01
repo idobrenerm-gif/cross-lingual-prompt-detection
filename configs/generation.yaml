@@ -32,7 +32,7 @@ generators:
     expected_model: gpt-5-mini-2025-08-07
     max_workers: 4
     min_interval_seconds: 0
-    timeout_seconds: 180
+    timeout_seconds: 300
     params:
       reasoning_effort: medium
       max_completion_tokens: 8000
@@ -47,7 +47,7 @@ generators:
     # Free tier is rate limited: one request at a time, at most 10 per minute.
     max_workers: 1
     min_interval_seconds: 6
-    timeout_seconds: 180
+    timeout_seconds: 300
     params:
       temperature: 1.0
       thinking_level: high
@@ -62,7 +62,7 @@ generators:
     expected_model: null
     max_workers: 2
     min_interval_seconds: 0
-    timeout_seconds: 180
+    timeout_seconds: 300
     params:
       temperature: 1.0
       max_tokens: 1024
