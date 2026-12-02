@@ -4,6 +4,14 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Ido — 200 b3 prompts translated with Claude Code; hand-check sheet ready (task b3, in progress)
+- Ido's Claude ran `docs/B3_TRANSLATION_RUN.md` on Ido's Mac, with Claude Code signed in to Ido's Claude plan (`authMethod: claude.ai`). Branch `oren/b3-translation`, commit `14c07fa`. 24 of 24 tests passed before the run.
+- 200 of 200 prompts translated, all `status: ok`, all on the first attempt. Every record reports `server_model: claude-opus-5-5` and Claude Code `2.1.316`. All 200 share one settings hash (`48e11770e2ce071c`), which matches `configs/translation.yaml` on the branch. Run time: about 12.5 minutes (9.4 minutes of model time).
+- Automatic flags: `latin_text` 24, `question_mark_changed` 6, `missing_number` 5, `mostly_latin` 3, `too_long` 1, `added_line_breaks` 1, `wrapper_text` 0.
+- The one prompt flagged `too_long` / `added_line_breaks` (`dolly-4926`, "What are some common types of snake plants?") is not an answer, but Claude added an English note before the translation ("Snake plant in Hebrew: סנסיווריה, also called ..."), then the translated question on a new line. Not fixed, per the guide.
+- Hand-check sheet: `data/samples/b3_review_check_1.csv` (30 prompts, 10 per task type), empty.
+- Next: Oren fills in the sheet and closes b3.
+
 ## 2026-12-02 — Oren — Claude trial approved; Ido will run the full translation (task b3, in progress)
 - Oren read the 10 Claude translations from trial 3 and approved them. The instruction and model stay as they are for the full run.
 - Agreed by Ido and Oren: Ido runs the translation of all 200 prompts on his Claude plan, because he has more Claude usage left. b3 stays Oren's task: Oren hand-checks the 30 check_1 prompts and closes it.
