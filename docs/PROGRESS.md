@@ -4,6 +4,11 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Ido — c1 list sampled (pull request 8); gpt-5-mini auto-upgrade off
+- Turned off automatic model version upgrades on Ido's `gpt-5-mini` deployment in Foundry (version upgrade policy `NoAutoUpgrade`, version 2025-08-07). The deployment limits are 100,000 tokens and 100 requests per minute.
+- Branch `ido/c1-prompt-list`, pull request 8: `python -m src.data.translation_sample --stage c1` samples 1,500 prompts (D-035; seed 20261202): 500 per task type, from 5,000 open QA, 1,492 brainstorm and 1,017 short-writing eligible prompts; none of the 200 pilot prompts. Sources: brainstorm 454 Dolly / 46 no_robots, open QA 407 / 93, short writing 104 / 396. 30 prompts are in the hand-check group `check_1`. `translate_prompts.py` takes `--sample`. 54 of 54 tests pass.
+- Next: Ido translates the 1,500 prompts on his Claude plan (about 1.5 hours at the b3 rate), hand check of 30, then c2.
+
 ## 2026-12-02 — Ido — PR 7 merged; c1 decisions (D-035); open questions cleaned up
 - Merged pull request 7 (`ido/b5-pilot`) into `main` after 53 of 53 tests passed.
 - Ido and Oren decided the final prompt list (D-035): 1,500 new prompts, 500 per task type, same filters as the pilot, pilot prompts excluded; classification rejected (D-025).
