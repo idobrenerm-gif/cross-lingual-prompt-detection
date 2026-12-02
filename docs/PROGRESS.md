@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Oren — Claude trial approved; Ido will run the full translation (task b3, in progress)
+- Oren read the 10 Claude translations from trial 3 and approved them. The instruction and model stay as they are for the full run.
+- Agreed by Ido and Oren: Ido runs the translation of all 200 prompts on his Claude plan, because he has more Claude usage left. b3 stays Oren's task: Oren hand-checks the 30 check_1 prompts and closes it.
+- Step-by-step guide for Ido's Claude: `docs/B3_TRANSLATION_RUN.md`.
+- Next: Ido runs the guide and pushes `data/processed/b3_translations.jsonl` and the empty `data/samples/b3_review_check_1.csv` to `oren/b3-translation`; then Oren does the hand check.
+
 ## 2026-12-02 — Oren — Claude translation trial on the 10 trial prompts (task b3, in progress)
 - Oren signed in to Claude Code with the Claude plan (no API key) and approved the instruction. Claude ran the 10 trial prompts with `claude-opus-5-5`. All 10 were translated on the first attempt, in about 51 seconds.
 - By Claude's reading, none of the 10 has a serious problem. Smaller issues: a word left out (row 4), "כאילו אתה אמא" (row 8), and a translated product name with an added word (row 10). Oren has not reviewed them yet. The only automatic flags were 2 `latin_text` flags, for names kept in English.
