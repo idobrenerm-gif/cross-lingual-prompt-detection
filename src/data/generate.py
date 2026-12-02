@@ -69,7 +69,8 @@ SDK_PACKAGES = {
     "gemini": "google-genai",
     "anthropic": "anthropic",
 }
-THINK_BLOCK = re.compile(r"<think>.*?</think>\s*", re.DOTALL)
+# Inline reasoning some open models emit (Qwen: <think>, Gemma: <thought>).
+THINK_BLOCK = re.compile(r"<(think|thought)>.*?</\1>\s*", re.DOTALL)
 
 HEBREW = re.compile(r"[א-ת]")
 LATIN = re.compile(r"[A-Za-z]")

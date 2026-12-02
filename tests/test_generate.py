@@ -311,3 +311,10 @@ def test_access_errors_stop_the_generator():
     assert generate.is_access_error(Exception("Error code: 402 - You need a subscription"))
     assert generate.is_access_error(Exception("Error code: 401 - invalid key"))
     assert not generate.is_access_error(Exception("Error code: 429 - rate limit"))
+
+
+def test_think_block_regex_covers_gemma_thought_tags():
+    from src.data import generate
+
+    raw = "<thought>* plan in English\n* draft</thought>תשובה."
+    assert generate.THINK_BLOCK.sub("", raw).strip() == "תשובה."
