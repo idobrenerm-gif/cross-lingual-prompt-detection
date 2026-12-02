@@ -1,7 +1,7 @@
 ﻿prompt_id,task_type,source_prompt_en,translation_he,verdict,issue_type,comment
 dolly-9978,open_qa,Who was Arseny Bibikov,מי היה ארסני ביביקוב,good,,
 dolly-11086,open_qa,is customer service a great career,האם שירות לקוחות הוא קריירה טובה?,good,,
-dolly-10412,open_qa,What does nationwide do?,מה Nationwide עושה?,issue,name_term,"Oren: ""nationwide"" was not translated at all. (Hebrew: המילה nationwide לא תורגמה בכלל.)"
+dolly-10412,open_qa,What does nationwide do?,מה Nationwide עושה?,good,,"Changed by Oren on 2026-12-02: Nationwide is a company, so keeping the name in English is fine. First comment: ""nationwide"" was not translated at all."
 dolly-4334,open_qa,"In the series A Song of Ice and Fire, who is the founder of House Plowman?","בסדרה ""שיר של אש ושל קרח"", מי מייסד בית פלאומן?",good,,
 dolly-10609,open_qa,What does long hair say about a woman?,מה שיער ארוך אומר על אישה?,good,,
 dolly-12776,open_qa,What are all Marvel movies with Thanos in it?,מהם כל סרטי מארוול שתאנוס מופיע בהם?,good,,

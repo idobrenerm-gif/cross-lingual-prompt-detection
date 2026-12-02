@@ -8,32 +8,33 @@
 ## Result
 | Task type | Good | With an issue |
 |---|---|---|
-| Open QA | 9 | 1 |
+| Open QA | 10 | 0 |
 | Brainstorm | 9 | 1 |
 | Short writing | 9 | 1 |
-| **Total** | **27 of 30** | **3 of 30** |
+| **Total** | **28 of 30** | **2 of 30** |
 
 No translation answered the prompt instead of translating it.
 
 | Row | Prompt id | Issue (Oren) |
 |---|---|---|
-| 3 | `dolly-10412` | "Nationwide" was not translated at all (`מה Nationwide עושה?`) |
 | 13 | `dolly-12407` | "East County" was written as `איסט קאונטי`; it should be `המחוז המזרחי` |
 | 29 | `no_robots-096916c7…` | "Mention" should be `תציין`, not `תזכיר` |
 
 ## Pattern
-- Two of the three issues are about names: one was kept in English and one was transliterated. The instruction asks to keep a name in English when it has no common Hebrew form, so these follow the rule. Oren would have translated them.
+- Row 3 (`dolly-10412`, `מה Nationwide עושה?`) was first marked as an issue. Oren then changed it to good, because Nationwide is a company and the rule keeps such names in English.
+- Row 13 is a place name that was transliterated (`איסט קאונטי`) instead of translated. Claude checked all 200 translations for other place names: in the other three (North America, Mount Desert Island, Redwood National Park), the descriptive part was translated. So this looks like a single case. The instruction was not changed, because a change would mean translating all 200 again for one case. It stays as a known issue.
 - Across all 200 translations, 24 keep some English words (`latin_text` flag). Most are names and terms (for example ASEAN, NBA, Uber, CSS). It is not checked how many of them Oren would have translated.
 - The third issue is a single word choice.
 
 ## Found outside the 30 (not part of the hand check)
-- `dolly-4926` (snake plants): Claude wrote an English note before the translation ("Snake plant in Hebrew: …") and then the correct Hebrew question. It is the only prompt flagged `too_long` or `added_line_breaks`. It was not fixed.
-- `dolly-4116`: `מה הייתה הלאום של מורס` should be `מה היה הלאום` (found by Claude while reading the flagged rows).
+- `dolly-4926` (snake plants): Claude wrote an English note before the translation ("Snake plant in Hebrew: …") and then the correct Hebrew question. It was the only prompt flagged `too_long` or `added_line_breaks`. At Oren's request, this one prompt was translated again on 2026-12-02 with the same settings (`--redo`, on Oren's plan, Claude Code 2.1.322). The new translation is `מהם כמה מהסוגים הנפוצים של סנסיווריה?` and has no flags. The record keeps the old translation and the reason. No other record changed.
+- `dolly-4116`: `מה הייתה הלאום של מורס` should be `מה היה הלאום` (found by Claude while reading the flagged rows). Not changed.
 
 ## Automatic flags on all 200
-`latin_text` 24, `question_mark_changed` 6, `missing_number` 5, `mostly_latin` 3, `too_long` 1, `added_line_breaks` 1. All 6 `question_mark_changed` flags are English prompts without a question mark whose translation has one. All 5 `missing_number` flags are numbers written as Hebrew words, for example `5` as `חמשת` and `1st` as `א'`.
+After the snake-plant prompt was translated again: `latin_text` 23, `question_mark_changed` 6, `missing_number` 5, `mostly_latin` 3. All 6 `question_mark_changed` flags are English prompts without a question mark whose translation has one. All 5 `missing_number` flags are numbers written as Hebrew words, for example `5` as `חמשת` and `1st` as `א'`.
 
 ## Limits
 - 30 of 200 is a small sample. 3 of 30 does not give a precise error rate for all 200.
 - One reviewer, with no second check.
 - Claude Code does not expose temperature or seed, so a new run can give slightly different translations.
+- 199 translations come from Ido's run (Claude Code 2.1.316) and 1 from Oren's re-translation (2.1.322). Each record saves its version.

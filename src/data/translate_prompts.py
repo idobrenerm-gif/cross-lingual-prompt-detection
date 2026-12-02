@@ -201,9 +201,14 @@ def translate_one(prompt: dict, settings: dict, call_model: CallModel) -> dict:
 
 
 def translate_all(
-    prompts: list[dict], settings: dict, call_model: CallModel, output: Path
+    prompts: list[dict], settings: dict, call_model: CallModel, output: Path,
+    redo: dict[str, str] | None = None,
 ) -> list[dict]:
-    """Translate the prompts, keeping successful records already in output."""
+    """Translate the prompts, keeping successful records already in output.
+
+    redo maps prompt ids to a reason. Those prompts are translated again with
+    the same settings, and the new record keeps the old translation and the reason.
+    """
     done: dict[str, dict] = {}
     if output.exists():
         expected = settings_hash(settings)
@@ -216,11 +221,26 @@ def translate_all(
                 raise ValueError(f"{output} was made from other prompts; use a new file")
             done[record["prompt_id"]] = record
 
+    previous: dict[str, dict] = {}
+    for prompt_id in redo or {}:
+        if prompt_id not in done:
+            raise ValueError(f"{prompt_id} is not in {output}, so it cannot be translated again")
+        old = done.pop(prompt_id)
+        previous[prompt_id] = {
+            key: old[key] for key in ("translation_he", "status", "response", "checks", "attempts")
+        }
+
     for number, prompt in enumerate(prompts, start=1):
         prompt_id = prompt["prompt_id"]
         if done.get(prompt_id, {}).get("status") == "ok":
             continue
         record = translate_one(prompt, settings, call_model)
+        if prompt_id in previous:
+            record["redo"] = {
+                "reason": redo[prompt_id],
+                "time_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "previous": previous[prompt_id],
+            }
         done[prompt_id] = record
         write_jsonl([done[p["prompt_id"]] for p in prompts if p["prompt_id"] in done], output)
         flags = ", ".join(record["checks"]["flags"]) if record["checks"] else ""
@@ -343,6 +363,11 @@ def main(argv: list[str] | None = None) -> int:
     translate.add_argument("--group", default="all", choices=["all", "trial"])
     translate.add_argument("--base-url", default="http://127.0.0.1:8080/v1")
     translate.add_argument("--output", required=True, type=Path)
+    translate.add_argument(
+        "--redo", action="append", default=[], metavar="PROMPT_ID",
+        help="translate this prompt again with the same settings (can be repeated)",
+    )
+    translate.add_argument("--redo-reason", help="why --redo is needed; saved in the record")
 
     review = commands.add_parser("review-sheet")
     review.add_argument("--group", required=True, choices=["check_1", "check_2"])
@@ -361,7 +386,10 @@ def main(argv: list[str] | None = None) -> int:
         caller = make_claude_code_caller(settings["model"])
     else:
         caller = make_server_caller(args.base_url)
-    records = translate_all(prompts, settings, caller, args.output)
+    if args.redo and not args.redo_reason:
+        parser.error("--redo needs --redo-reason")
+    redo = {prompt_id: args.redo_reason for prompt_id in args.redo}
+    records = translate_all(prompts, settings, caller, args.output, redo)
 
     failed = [r["prompt_id"] for r in records if r["status"] != "ok"]
     flags = Counter(f for r in records if r["checks"] for f in r["checks"]["flags"])

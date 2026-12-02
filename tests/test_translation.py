@@ -243,6 +243,26 @@ def test_rerun_retries_only_failures():
         assert saved[0] == first[0]
 
 
+def test_redo_translates_one_prompt_again_and_keeps_the_old_one():
+    prompts = [_prompt(1), _prompt(2, "Who wrote Hamlet?")]
+    with tempfile.TemporaryDirectory() as folder:
+        output = Path(folder) / "out.jsonl"
+        first = translate_all(prompts, SETTINGS, lambda m, s: _reply("ישן"), output)
+        calls = []
+
+        def new(messages, sampling):
+            calls.append(messages[-1]["content"])
+            return _reply("חדש")
+
+        again = translate_all(prompts, SETTINGS, new, output, {"dolly-2": "English note"})
+        assert len(calls) == 1 and "Hamlet" in calls[0]
+        assert again[0] == first[0]
+        assert again[1]["translation_he"] == "חדש"
+        assert again[1]["redo"]["reason"] == "English note"
+        assert again[1]["redo"]["previous"]["translation_he"] == "ישן"
+        assert _raises(ValueError, translate_all, prompts, SETTINGS, new, output, {"dolly-9": "x"})
+
+
 def test_output_is_never_mixed():
     with tempfile.TemporaryDirectory() as folder:
         output = Path(folder) / "out.jsonl"
