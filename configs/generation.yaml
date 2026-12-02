@@ -278,3 +278,17 @@ generators:
     timeout_seconds: 300
     params:
       max_tokens: 4096
+
+  nemotron_ultra:
+    enabled: false
+    provider: openai_compatible
+    # NVIDIA family (same as nemotron); compared with Super to pick one of them.
+    base_url: https://integrate.api.nvidia.com/v1
+    api_key_env: NVIDIA_API_KEY
+    model: nvidia/nemotron-3-ultra-550b-a55b
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1.6
+    timeout_seconds: 300
+    params:
+      max_tokens: 4096
