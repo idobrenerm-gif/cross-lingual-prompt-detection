@@ -4,6 +4,10 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Ido — b4 marked done; Gemini disabled as a generator
+- b4 marked done on the board: the generation script was merged in pull request 4. Running it on real data is b5; choosing generators 2 and 3 is b7.
+- On branch `ido/b7-smoke-generators`: `gemini` set to `enabled: false` in `configs/generation.yaml` (Gemini is the LLM judge only, and its free tier allows 20 requests per day); fixed the outdated D-024 comment in `configs/prompt_template.yaml` (confirmed by Oren on 2026-12-01); `test_real_config_loads` now expects only `gpt-5-mini`. 29 of 29 tests pass.
+
 ## 2026-12-02 — Ido — b7 smoke-test code ready; LLM judge is Gemini only
 - Ido decided (for both): the zero/few-shot LLM judge is Gemini only. Generators 2 and 3 wait for the b7 smoke test of Mistral Medium and Qwen (Groq).
 - Branch `ido/b7-smoke-generators`: new `openai_compatible` provider in `src/data/generate.py` (base URL and key variable from the config; removes inline `<think>` blocks and logs that it did), disabled `mistral` and `qwen` entries in `configs/generation.yaml`, `MISTRAL_API_KEY` and `GROQ_API_KEY` in `.env.example`, and `src/utils/list_models.py` to list model ids. 29 of 29 tests pass; a dry run builds the 20 prompts (10 b2 prompts x 2 conditions, D-024 wording).
