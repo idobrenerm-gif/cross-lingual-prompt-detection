@@ -75,7 +75,7 @@ Status: `todo` / `done`.
 | b4 | todo | Ido | 2026-12-01 | Pilot | Write the generation script that logs everything |
 | b5 | todo | Ido | 2026-12-01 | Pilot | Run the pilot and check for a signal |
 | b6 | todo | Both | 2026-12-02 | Pilot | Decide next steps from the pilot |
-| b7 | todo | Ido | 2026-12-02 | Pilot | **Top priority.** Smoke-test Hebrew output of candidate generators (Mistral, Qwen); 20 prompts x 2 conditions, hand-checked; decide generators 2 and 3. Blocks c2 |
+| b7 | todo | Ido | 2026-12-02 | Pilot | Choose generators 2 and 3 for the full data (smoke tests: Mistral paid, Qwen rejected, Gemma 4 pending on 503s). Blocks c2 |
 | c1 | todo | Oren | 2026-12-03 | Building the dataset | Build and translate the final prompt list |
 | c2 | todo | Ido | 2026-12-04 | Building the dataset | Generate all answers with three models |
 | c3 | todo | Ido | 2026-12-05 | Building the dataset | Clean the answers and split train/test |
@@ -96,8 +96,8 @@ Status: `todo` / `done`.
 | e9 | todo | Oren | 2026-12-11 | Interim presentation | Fix after feedback and upload the deck |
 | f1 | todo | Ido | 2026-12-15 | Models and experiments | Fully train DictaBERT |
 | f2 | todo | Ido | 2026-12-18 | Models and experiments | Train AlephBERT and a LoRA model |
-| f3 | todo | Oren | 2026-12-18 | Models and experiments | Test GPT and Claude as judges without training |
-| f4 | todo | Ido | 2026-12-20 | Models and experiments | Compare one joint classifier vs one per model |
+| f3 | todo | Oren | 2026-12-18 | Models and experiments | Test Gemini as an LLM judge without training |
+| f4 | todo | Ido | 2026-12-20 | Models and experiments | Train one joint BERT judge and report a score per generator |
 | f5 | todo | Ido | 2026-12-22 | Models and experiments | Test transfer across generator models |
 | f6 | todo | Oren | 2026-12-24 | Models and experiments | Variations: instruction placement, another source language |
 | f7 | todo | Ido | 2026-12-28 | Models and experiments | Statistical tests and a detectability score per model |

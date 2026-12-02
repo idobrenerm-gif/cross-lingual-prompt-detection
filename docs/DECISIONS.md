@@ -210,3 +210,10 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 - By: both (proposed by Oren, confirmed by Ido on 2026-12-01)
 - Status: Active
 - Decision: The pilot samples 67 open QA, 67 brainstorm and 66 short-writing prompts (as in the b3 sample). The final list (c1) is still open.
+
+## D-030 — Pilot with gpt-5-mini only; Gemini is the only LLM judge
+- Date: 2026-12-02
+- By: both (stated by Ido for both on 2026-12-02)
+- Status: Active
+- Decision: The pilot (b5) runs on `gpt-5-mini` only (`--generators gpt-5-mini`); it does not wait for the second generator. The zero/few-shot LLM judge (f3) is Gemini only. Generators 2 and 3 for the full data (c2) are chosen in b7. Only free routes are used (no pay-as-you-go).
+- Why: The pilot answers "is there a signal?" with one generator. b7 smoke test (2026-12-02): Mistral needs a paid plan; Qwen 3.8 27B (Groq) gave broken Hebrew, made-up facts and one English answer; Gemma 4 31B (AI Studio) gave good Hebrew in the two answers it returned, but the API returned 503 (high demand) for the rest.

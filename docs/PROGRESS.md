@@ -27,6 +27,11 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - Oren asked to run the trial again with a GPU, so both DictaLM models could translate the same 10 prompts. When the GPU T4 x2 accelerator was selected in Chrome, Kaggle asked for identity verification through Persona (smartphone or webcam). Oren chose not to verify.
 - Nothing ran. Checked afterwards: the notebook accelerator is still None, and there is no active session.
 - So 24B cannot run on Oren's Kaggle account. The translator is decided in the joint talk (`docs/MODEL_ROLES_MEETING.md`).
+## 2026-12-02 — Ido — b7 smoke tests; pilot runs on gpt-5-mini only (D-030)
+- Smoke test on Ido's Mac, 10 b2 prompts x 2 conditions (`data/raw/generations/b7_smoke/`, branch `ido/b7-smoke-generators`): Mistral returned 402 (the free plan has no API access; we do not pay). Qwen 3.8 27B on Groq: 20 of 20 calls ok, but the Hebrew is weak (made-up words and facts, one answer fully in English, one refusal). Gemma 4 31B on AI Studio: good, correct Hebrew in 2 answers; it writes English reasoning in `<thought>` tags (the script now removes them); every other call got 503.
+- Code on the branch: the script stops a generator at once on 401/402/403 errors; it removes `<think>`/`<thought>` blocks. 31 of 31 tests pass.
+- Decided (D-030): pilot with `gpt-5-mini` only; Gemini is the only LLM judge. Board updated: b5 (one generator), b7 (now "choose generators 2 and 3"), f3 (Gemini judge), f4 (one joint judge, D-028).
+- Next: b3 translations, then b5; retry Gemma for b7 later.
 
 ## 2026-12-02 — Ido — b4 marked done; Gemini disabled as a generator
 - b4 marked done on the board: the generation script was merged in pull request 4. Running it on real data is b5; choosing generators 2 and 3 is b7.
