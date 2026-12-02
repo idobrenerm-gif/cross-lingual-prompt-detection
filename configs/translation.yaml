@@ -19,6 +19,19 @@ sample:
     check_1: {open_qa: 10, brainstorm: 10, short_writing: 10}
     check_2: {open_qa: 10, brainstorm: 10, short_writing: 10}
 
+# Final prompt list (task c1, D-035): 500 per task type, same eligibility rule
+# as the pilot, and none of the 200 pilot prompts. Own seed, so the pilot
+# sample above stays unchanged.
+c1_sample:
+  seed: 20261202
+  per_task_type:
+    open_qa: 500
+    brainstorm: 500
+    short_writing: 500
+  exclude: data/processed/b3_prompts_en.jsonl
+  review_groups:
+    check_1: {open_qa: 10, brainstorm: 10, short_writing: 10}
+
 # Translators. D-026: Claude translates, through Claude Code on our own plan
 # (not the API). DictaLM 3.0 (24b, 12b) was tried in b3 and is not used.
 models:

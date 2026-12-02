@@ -306,3 +306,21 @@ def test_review_sheet_needs_every_translation():
         output = Path(folder) / "review.csv"
         assert _raises(ValueError, write_review_sheet, [failed], "check_1", output)
         assert not output.exists()
+
+
+def test_c1_sample_excludes_pilot_and_is_balanced():
+    from src.data.translation_sample import CANDIDATES_PATH, is_eligible, load_exclude
+    settings = CONFIG["c1_sample"]
+    candidates = read_jsonl(CANDIDATES_PATH)
+    pilot = load_exclude(settings)
+    sample = sample_prompts(candidates, settings, pilot)
+    assert len(pilot) == 200
+    assert len(sample) == 1500
+    ids = [r["prompt_id"] for r in sample]
+    assert len(set(ids)) == 1500 and not set(ids) & pilot
+    assert {t: sum(r["task_type"] == t for r in sample) for t in settings["per_task_type"]} == {
+        "open_qa": 500, "brainstorm": 500, "short_writing": 500}
+    by_id = {f"{c['source']}-{c['source_id']}": c for c in candidates}
+    assert all(is_eligible(by_id[i]) for i in ids)
+    assert sum(r["review_group"] == "check_1" for r in sample) == 30
+    assert sample_prompts(candidates[::-1], settings, pilot) == sample
