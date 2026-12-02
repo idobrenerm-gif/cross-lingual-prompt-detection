@@ -139,8 +139,10 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def load_config(path: Path = CONFIG_PATH) -> dict:
+def load_config(path: Path = CONFIG_PATH, template: str | None = None) -> dict:
     config = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    if template:  # e.g. configs/prompt_template_500.yaml for the length variation
+        config["template_config"] = template
     template_path = REPO_ROOT / config["template_config"]
     config["template"] = yaml.safe_load(template_path.read_text(encoding="utf-8"))
     return config
@@ -658,6 +660,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--limit", type=int, help="use only the first N prompts")
     p.add_argument("--workers", type=int, help="override max_workers")
     p.add_argument("--dry-run", action="store_true", help="build prompts, call nothing")
+    p.add_argument("--template", help="prompt template file (default: the one in the config)")
     p.add_argument("--conditions", default=",".join(CONDITIONS),
                    help="comma-separated conditions (default: the two main ones; "
                         "ablation: he_prompt_no_lang)")
@@ -674,7 +677,7 @@ def main(argv: list[str] | None = None) -> int:
         inputs=args.inputs,
         run_name=args.run_name,
         generators=args.generators.split(",") if args.generators else None,
-        config=load_config(args.config),
+        config=load_config(args.config, args.template),
         output_root=args.output_root,
         limit=args.limit,
         dry_run=args.dry_run,

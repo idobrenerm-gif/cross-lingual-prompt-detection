@@ -1,0 +1,14 @@
+# Length variation for the b5 long-answer pilot (Ido, 2026-12-02; D-033).
+# Same wording as configs/prompt_template.yaml (D-024), only the length limit is 500
+# characters instead of 280, to test whether longer answers carry a prompt-language signal.
+length_instruction:
+  en: "Keep the answer under 500 characters."
+  he: "שמור על התשובה מתחת ל-500 תווים."
+
+answer_in_hebrew_suffix: "Answer in Hebrew."
+answer_in_hebrew_suffix_he: "ענה בעברית."
+
+templates:
+  he_prompt: "{prompt} {length_he} {suffix_he}"
+  he_prompt_no_lang: "{prompt} {length_he}"
+  en_suffix: "{prompt} {length_en} {suffix}"
