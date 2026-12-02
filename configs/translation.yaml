@@ -19,8 +19,16 @@ sample:
     check_1: {open_qa: 10, brainstorm: 10, short_writing: 10}
     check_2: {open_qa: 10, brainstorm: 10, short_writing: 10}
 
-# Official DictaLM 3.0 GGUF files, pinned by Hugging Face revision.
+# Translators. D-026: Claude translates, through Claude Code on our own plan
+# (not the API). DictaLM 3.0 (24b, 12b) was tried in b3 and is not used.
 models:
+  claude:
+    backend: claude_code
+    # Full model name, not an alias such as "opus", so the version is fixed.
+    # Each reply records the model that Claude Code reports.
+    model: claude-opus-5-5
+    effort: medium
+  # Official DictaLM 3.0 GGUF files, pinned by Hugging Face revision.
   24b:
     repo: dicta-il/DictaLM-3.0-24B-Thinking-GGUF
     revision: b8eaaa52b4b2e40a29bb8a6443236ee84e083cc9
@@ -55,6 +63,8 @@ sampling:
   seed: 20261201
 max_attempts: 3
 
+# Used by every translator. For Claude Code the examples are placed in the
+# system prompt, because it receives a single message.
 # Version 2. In the first trial (12B), the model carried out 3 of the 10
 # prompts instead of translating them; all 3 were instructions. The
 # translation request is now repeated next to every prompt, with examples.

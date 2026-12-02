@@ -129,6 +129,69 @@ def test_examples_are_clean_and_not_in_the_pool():
         assert check_translation(example["en"], example["he"])["flags"] == []
 
 
+def test_claude_gets_one_message_with_the_examples():
+    settings = run_settings(CONFIG, "claude")
+    assert settings["sampling"] == {}
+    messages = build_messages(settings, "Explain {x} briefly.")
+    assert [m["role"] for m in messages] == ["system", "user"]
+    assert "<source>Explain {x} briefly.</source>" in messages[1]["content"]
+    for example in settings["examples"]:
+        assert example["he"] in messages[0]["content"]
+    assert "{prompt}" not in json.dumps(messages)
+
+
+def _use_fake_claude(reply, calls):
+    """Replace subprocess.run in the translation module; return the real one."""
+    import types
+
+    import src.data.translate_prompts as tp
+
+    def fake_run(command, **kwargs):
+        calls.append((command, kwargs))
+        out = "9.9.9 (Claude Code)\n" if command[-1] == "--version" else json.dumps(reply)
+        return types.SimpleNamespace(stdout=out, stderr="", returncode=0)
+
+    real, tp.subprocess.run = tp.subprocess.run, fake_run
+    return real
+
+
+def test_claude_caller_uses_the_plan_and_checks_the_model():
+    import os
+
+    import src.data.translate_prompts as tp
+
+    settings = run_settings(CONFIG, "claude")
+    good = {"type": "result", "subtype": "success", "is_error": False, "result": "מהי בירת צרפת?",
+            "modelUsage": {settings["model"]["model"]: {}}, "usage": {"output_tokens": 7},
+            "session_id": "s1", "duration_ms": 10}
+    bad_replies = [
+        {**good, "modelUsage": {"another-model": {}}},
+        {**good, "is_error": True, "result": "Failed to authenticate"},
+    ]
+    os.environ["ANTHROPIC_API_KEY"] = "test-only"
+    calls = []
+    real = _use_fake_claude(good, calls)
+    try:
+        call = tp.make_claude_code_caller(settings["model"], exe="claude-test")
+        record = translate_one(_prompt(), settings, call)
+        assert record["status"] == "ok" and record["translation_he"] == "מהי בירת צרפת?"
+        assert record["response"]["claude_code_version"] == "9.9.9 (Claude Code)"
+        command, kwargs = calls[-1]
+        assert "ANTHROPIC_API_KEY" not in kwargs["env"]
+        assert command[command.index("--model") + 1] == settings["model"]["model"]
+        assert "<source>What is the capital of France?</source>" in kwargs["input"]
+
+        for bad in bad_replies:
+            _use_fake_claude(bad, calls)
+            call = tp.make_claude_code_caller(settings["model"], exe="claude-test")
+            failed = translate_one(_prompt(), settings, call)
+            assert failed["status"] == "error"
+            assert all(a["error"] for a in failed["attempts"])
+    finally:
+        tp.subprocess.run = real
+        del os.environ["ANTHROPIC_API_KEY"]
+
+
 def test_strip_reasoning():
     assert strip_reasoning("I think...</think>\nשלום") == "שלום"
     assert strip_reasoning("שלום") == "שלום"

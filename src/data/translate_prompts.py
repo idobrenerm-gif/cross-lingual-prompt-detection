@@ -1,13 +1,15 @@
 """Translate the sampled pilot prompts into Hebrew (task b3).
 
-Needs a running llama.cpp server with one of the models in
-configs/translation.yaml. notebooks/02_translate_prompts_gpu.ipynb builds
-and starts it on a Kaggle or Colab GPU.
+The translator is Claude, run through Claude Code on our own plan (D-026):
+`--model claude`. It needs Claude Code installed and signed in
+(`claude auth login`). Any ANTHROPIC_* variable is removed before the call,
+so it never uses an API key. The DictaLM models (`--model 12b` or `24b`) need a
+running llama.cpp server; notebooks/02_translate_prompts_gpu.ipynb starts it.
 
 Usage (from the repo root):
-    python -m src.data.translate_prompts translate --model 24b --group trial \
-        --output data/samples/b3_trial_24b.jsonl
-    python -m src.data.translate_prompts translate --model 24b \
+    python -m src.data.translate_prompts translate --model claude --group trial \
+        --output results/experiment_logs/b3_trial_3_claude/b3_trial_claude.jsonl
+    python -m src.data.translate_prompts translate --model claude \
         --output data/processed/b3_translations.jsonl
     python -m src.data.translate_prompts review-sheet --group check_1 \
         --translations data/processed/b3_translations.jsonl \
@@ -27,8 +29,12 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -41,7 +47,7 @@ NIKUD = re.compile(r"[֑-ׇֽֿׁׂׅׄ]")
 LATIN_WORD = re.compile(r"[A-Za-z][A-Za-z'’.-]*")
 # Cyrillic, Arabic, Japanese kana and Chinese characters.
 OTHER_SCRIPT = re.compile(r"[Ѐ-ӿ؀-ۿ぀-ヿ一-鿿]")
-WRAPPER = re.compile(r"</?source>|</?think>|^\s*(התרגום|תרגום)\b[^\n]{0,20}:", re.IGNORECASE)
+WRAPPER = re.compile(r"</?source>|</?translation>|</?think>|^\s*(התרגום|תרגום)\b[^\n]{0,20}:", re.IGNORECASE)
 
 REVIEW_FIELDS = [
     "prompt_id", "task_type", "source_prompt_en", "translation_he",
@@ -58,13 +64,31 @@ def strip_reasoning(text: str) -> str:
     return text.rsplit("</think>", 1)[-1].strip()
 
 
+# Claude Code options for a clean, repeatable call: no tools, no personal
+# settings, CLAUDE.md, skills, plugins, hooks or MCP servers, and no saved session.
+CLAUDE_CODE_FLAGS = [
+    "--tools", "", "--safe-mode", "--strict-mcp-config", "--no-session-persistence",
+    "--disable-slash-commands", "--output-format", "json",
+]
+
+
+def is_claude(settings: dict) -> bool:
+    return settings["model"].get("backend") == "claude_code"
+
+
 def run_settings(config: dict, model_key: str) -> dict:
     """Everything that can change a translation, saved with every record."""
+    model = config["models"][model_key]
+    if model.get("backend") == "claude_code":
+        # Claude Code does not expose temperature or seed.
+        runtime, sampling = {"claude_code_flags": CLAUDE_CODE_FLAGS}, {}
+    else:
+        runtime, sampling = config["runtime"], config["sampling"]
     return {
         "model_key": model_key,
-        "model": config["models"][model_key],
-        "runtime": config["runtime"],
-        "sampling": config["sampling"],
+        "model": model,
+        "runtime": runtime,
+        "sampling": sampling,
         "max_attempts": config["max_attempts"],
         "system_prompt": config["system_prompt"],
         "examples": config["examples"],
@@ -82,6 +106,19 @@ def build_messages(settings: dict, prompt: str) -> list[dict]:
         # replace() and not format(): prompts may contain curly braces.
         content = settings["user_template"].strip().replace("{prompt}", text)
         return {"role": "user", "content": content}
+
+    if is_claude(settings):
+        # Claude Code takes one message, so the examples go in the system prompt.
+        examples = "\n\n".join(
+            f"<example>\n{user_turn(e['en'])['content']}\n<translation>{e['he']}</translation>\n</example>"
+            for e in settings["examples"]
+        )
+        system = (
+            settings["system_prompt"].strip()
+            + "\n\nExamples of requests and correct answers (the answer is only the text"
+            " inside <translation>; do not write the tag):\n\n" + examples
+        )
+        return [{"role": "system", "content": system}, user_turn(prompt)]
 
     messages = [{"role": "system", "content": settings["system_prompt"].strip()}]
     for example in settings["examples"]:
@@ -135,7 +172,9 @@ def translate_one(prompt: dict, settings: dict, call_model: CallModel) -> dict:
         "attempts": [],
     }
     for attempt in range(settings["max_attempts"]):
-        sampling = {**settings["sampling"], "seed": settings["sampling"]["seed"] + attempt}
+        sampling = dict(settings["sampling"])
+        if "seed" in sampling:
+            sampling["seed"] += attempt
         response, error, translation = None, None, ""
         try:
             response = call_model(messages, sampling)
@@ -148,7 +187,7 @@ def translate_one(prompt: dict, settings: dict, call_model: CallModel) -> dict:
             error = f"{type(exc).__name__}: {exc}"[:300]
 
         record["attempts"].append({
-            "seed": sampling["seed"],
+            "seed": sampling.get("seed"),
             "error": error,
             "time_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         })
@@ -247,6 +286,53 @@ def make_server_caller(base_url: str) -> CallModel:
     return call
 
 
+def make_claude_code_caller(model: dict, exe: str | None = None, timeout: int = 600) -> CallModel:
+    """Translate through Claude Code (`claude -p`) with the plan login."""
+    exe = exe or shutil.which("claude")
+    if not exe:
+        raise RuntimeError("Claude Code was not found; install it and run `claude auth login`")
+    # An empty folder, so Claude Code finds no project files or CLAUDE.md.
+    workdir = Path(tempfile.mkdtemp(prefix="b3_claude_"))
+    # Without ANTHROPIC_* variables Claude Code uses the plan login, never an API key.
+    env = {k: v for k, v in os.environ.items() if not k.startswith("ANTHROPIC_")}
+    version = subprocess.run(
+        [exe, "--version"], capture_output=True, text=True, encoding="utf-8", env=env
+    ).stdout.strip()
+
+    def call(messages: list[dict], sampling: dict) -> dict:
+        system_file = workdir / "system_prompt.txt"
+        system_file.write_text(messages[0]["content"], encoding="utf-8")
+        command = [
+            exe, "-p", "--model", model["model"], "--effort", model["effort"],
+            "--system-prompt-file", str(system_file), *CLAUDE_CODE_FLAGS,
+        ]
+        done = subprocess.run(
+            command, input=messages[1]["content"], capture_output=True, text=True,
+            encoding="utf-8", cwd=workdir, env=env, timeout=timeout,
+        )
+        try:
+            reply = json.loads(done.stdout)
+        except json.JSONDecodeError:
+            raise RuntimeError(f"exit code {done.returncode}: {done.stderr.strip()[-300:]}") from None
+        if reply.get("is_error"):
+            raise RuntimeError(f"Claude Code error: {str(reply.get('result'))[:300]}")
+        served = sorted(reply.get("modelUsage") or {})
+        if not any(name.startswith(model["model"]) for name in served):
+            raise RuntimeError(f"expected {model['model']}, Claude Code used {served}")
+        return {
+            "content": reply.get("result") or "",
+            "reasoning": None,
+            "finish_reason": "stop" if reply.get("subtype") == "success" else reply.get("subtype"),
+            "completion_tokens": (reply.get("usage") or {}).get("output_tokens"),
+            "server_model": ", ".join(served),
+            "claude_code_version": version,
+            "session_id": reply.get("session_id"),
+            "duration_ms": reply.get("duration_ms"),
+        }
+
+    return call
+
+
 def main(argv: list[str] | None = None) -> int:
     config = load_config()
     parser = argparse.ArgumentParser(description="Translate the b3 pilot prompts.")
@@ -271,7 +357,11 @@ def main(argv: list[str] | None = None) -> int:
 
     prompts = select_group(read_jsonl(SAMPLE_PATH), args.group)
     settings = run_settings(config, args.model)
-    records = translate_all(prompts, settings, make_server_caller(args.base_url), args.output)
+    if is_claude(settings):
+        caller = make_claude_code_caller(settings["model"])
+    else:
+        caller = make_server_caller(args.base_url)
+    records = translate_all(prompts, settings, caller, args.output)
 
     failed = [r["prompt_id"] for r in records if r["status"] != "ok"]
     flags = Counter(f for r in records if r["checks"] for f in r["checks"]["flags"])
