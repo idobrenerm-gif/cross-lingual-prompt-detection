@@ -284,7 +284,8 @@ def build_caller(generator: dict) -> CallModel:
                 f"{provider}: set 'model' in the config (list ids with python -m src.utils.list_models)"
             )
         client = OpenAI(
-            base_url=generator["base_url"],
+            # The base URL may contain ${VAR} (e.g. a Cloudflare account id from .env).
+            base_url=os.path.expandvars(generator["base_url"]),
             api_key=os.environ[generator["api_key_env"]].strip(),
             max_retries=0,
             timeout=timeout,

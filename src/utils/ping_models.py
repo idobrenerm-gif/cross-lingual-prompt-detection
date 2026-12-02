@@ -31,7 +31,7 @@ def main() -> int:
     config = yaml.safe_load(CONFIG_PATH.read_text())["generators"]
     for key in args.keys.split(","):
         gen = config[key]
-        client = OpenAI(base_url=gen["base_url"], api_key=os.environ[gen["api_key_env"]].strip(),
+        client = OpenAI(base_url=os.path.expandvars(gen["base_url"]), api_key=os.environ[gen["api_key_env"]].strip(),
                         timeout=args.timeout, max_retries=0)
         extra = {"reasoning_effort": args.effort} if args.effort else {}
         messages = [{"role": "user", "content": QUESTION}]

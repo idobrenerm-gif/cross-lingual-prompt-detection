@@ -30,7 +30,7 @@ def main() -> int:
         if not api_key:
             print(f"{key}: {gen['api_key_env']} is not set, skipped")
             continue
-        client = OpenAI(base_url=gen["base_url"], api_key=api_key, max_retries=0, timeout=30)
+        client = OpenAI(base_url=os.path.expandvars(gen["base_url"]), api_key=api_key, max_retries=0, timeout=30)
         ids = sorted(m.id for m in client.models.list().data)
         wanted = [f.strip().lower() for f in args.filter.split(",") if f.strip()]
         ids = [i for i in ids if not wanted or any(w in i.lower() for w in wanted)]
