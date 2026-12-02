@@ -4,6 +4,16 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Ido — b5 pilot run and first analysis (pull request 7)
+- Ido ran the pilot on his Mac (D-032): 200 b3 prompts x 2 conditions x 2 generators, 800 of 800 answers ok on the first or a retried attempt; `gpt-5-mini` served `gpt-5-mini-2025-08-07`, Nemotron served `private/nvidia/nemotron-3.5-super-120b-a12b`.
+- New `src/evaluation/pilot_analysis.py` (grouped 5-fold CV by prompt id, bootstrap CI over prompts, paired accuracy, Wilcoxon tests, transfer). Results in `results/metrics/b5_pilot.md` on branch `ido/b5-pilot` (pull request 7).
+- Data quality: no Hebrew in 3 of 400 `gpt-5-mini` answers and 0 of 400 Nemotron answers; over 280 characters in 5 and 5.
+- `gpt-5-mini`: no signal. Lengths match (156 vs 153 characters, p = 0.5); AUC 0.51 for artifacts-only, TF-IDF characters and TF-IDF words (all CIs include 0.5).
+- Nemotron: answers to Hebrew prompts are longer (174 vs 150 characters, p < 1e-13). Artifacts-only AUC 0.595 [0.565, 0.627], paired accuracy 0.71; TF-IDF models about 0.53. So the only clear signal is length.
+- Joint and transfer: all AUCs between 0.50 and 0.56.
+- Against the success rule in the proposal deck (AUC at least 0.60 with CI above 0.5, and a gain of at least 0.05 over the artifacts baseline), no model passes yet. TF-IDF on 400 short answers is a weak learner; the fine-tuned BERT judge and the full data (c2) are still to come.
+- Next (b6, both): decide whether to scale up as planned, change the setup (for example longer answers, other task types, or the ablation), or report a mostly null result.
+
 ## 2026-12-02 — Ido — PR for b7 opened; pilot ready on both generators (D-032)
 - Opened pull request 6 (`ido/b7-smoke-generators`, D-031 code). A trial merge of `main` + pull request 5 (b3) + pull request 6 had no conflicts, and 49 of 49 tests passed. Ido merged both on GitHub the same day (5, then 6); 49 of 49 tests pass on `main`.
 - Checked the pilot inputs: `build-inputs` joins the b3 sample and translations into 200 prompts (67 open QA, 67 brainstorm, 66 short writing), 0 skipped; a dry run builds 400 prompts per generator with the D-024 wording.
