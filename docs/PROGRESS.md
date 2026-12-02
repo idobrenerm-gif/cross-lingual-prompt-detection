@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Ido — c1 translated: 1,500 of 1,500 ok (pull request 8)
+- Ido ran the translation on his Claude plan (`--sample data/processed/c1_prompts_en.jsonl`): 1,500 of 1,500 `status: ok` on the first attempt, all `claude-opus-5-5`, Claude Code 2.1.316, settings hash `48e11770e2ce071c` (the same as b3). About 45 minutes of call time.
+- Claude read every prompt flagged `too_long`, `added_line_breaks` or `mostly_latin` (18). 16 are fine (names and terms kept in English, as the rules say). 2 were broken and were translated again with `--redo` and the same settings: `no_robots-ac8d9905…` (Claude's reasoning and two versions in the output) and `no_robots-a4c21bbc…` (a stray `##` line). Both are clean now; the records keep the reason.
+- Automatic flags after the redo: `latin_text` 172, `question_mark_changed` 51, `missing_number` 48, `mostly_latin` 14, `too_long` 2.
+- Committed to `ido/c1-prompt-list`: `data/processed/c1_translations.jsonl` and the empty hand-check sheet `data/samples/c1_review_check_1.csv` (30 prompts, 10 per task type, drawn before translation).
+- Next: Oren fills in the hand-check sheet; c2 generation starts in parallel (Nemotron first, because its free endpoint may close).
+
 ## 2026-12-02 — Ido — Pilot summary written (docs/PILOT_SUMMARY.md; figures in pull request 9)
 - `docs/PILOT_SUMMARY.md` summarizes the whole pilot (b1 to b8) following the lecturer's midterm guide (initial results in captioned tables and figures, failed attempts shown, errors and limits stated): setup, data quality, the main pilot, the H- ablation, the 500-character pilot, per task type, transfer, failed attempts, limits and what carries over to the full data.
 - Three figures (`src/evaluation/pilot_figures.py`, branch `ido/pilot-summary`, pull request 9): AUC per method, AUC across pilot settings, paired length difference. `matplotlib` added to `requirements.txt`. The figure links in the summary work once pull request 9 is merged.
