@@ -8,7 +8,8 @@
 - File: `b3_trial_claude.jsonl`. Each record holds the prompt, full messages, settings, Claude Code's reply details and the automatic checks.
 - Every prompt was translated on the first attempt. The run took about 51 seconds.
 - Automatic flags: `latin_text` on 2 prompts. Both are names that were kept in English (Staples; Delta and Lakehouse).
-- Oren has not reviewed these translations yet. The notes below are Claude's and are not a human check.
+- Oren read the 10 translations next to Claude's notes and approved them on 2026-12-02, without comments on single rows. The instruction stays as it is for the full run, including rows 8 and 10.
+- The notes below are Claude's and are not a human check.
 
 | Row | Prompt | Claude's notes (not a human check) |
 |---|---|---|
