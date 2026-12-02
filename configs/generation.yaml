@@ -102,3 +102,33 @@ generators:
     params:
       max_tokens: 4096
 
+  # Free alternatives after Mistral turned out to need a paid plan (2026-12-02).
+  llama:
+    enabled: false
+    provider: openai_compatible
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    model: llama-3.3-70b-versatile
+    expected_model: null
+    # Groq limits are per model, so this does not share Qwen's daily quota.
+    max_workers: 1
+    min_interval_seconds: 2.5
+    timeout_seconds: 120
+    params:
+      max_tokens: 1024
+
+  gemma:
+    enabled: false
+    provider: openai_compatible
+    # Gemini API's OpenAI-compatible endpoint (same AI Studio key).
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    api_key_env: GEMINI_API_KEY
+    # Fill in the Gemma id listed by src.utils.list_models --filter gemma.
+    model: null
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 2.5
+    timeout_seconds: 120
+    params:
+      max_tokens: 1024
+

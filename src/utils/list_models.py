@@ -1,6 +1,6 @@
 """List the model ids offered by the OpenAI-compatible providers in the config.
 
-Usage: python -m src.utils.list_models [--filter qwen]
+Usage: python -m src.utils.list_models [--filter qwen,llama]
 Prints ids only; never prints keys.
 """
 from __future__ import annotations
@@ -17,7 +17,7 @@ from src.data.generate import CONFIG_PATH
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--filter", default="", help="substring to keep (case-insensitive)")
+    parser.add_argument("--filter", default="", help="comma-separated substrings to keep (case-insensitive)")
     args = parser.parse_args()
     load_dotenv()
     config = yaml.safe_load(CONFIG_PATH.read_text())
@@ -32,7 +32,8 @@ def main() -> int:
             continue
         client = OpenAI(base_url=gen["base_url"], api_key=api_key, max_retries=0, timeout=30)
         ids = sorted(m.id for m in client.models.list().data)
-        ids = [i for i in ids if args.filter.lower() in i.lower()]
+        wanted = [f.strip().lower() for f in args.filter.split(",") if f.strip()]
+        ids = [i for i in ids if not wanted or any(w in i.lower() for w in wanted)]
         print(f"{gen['base_url']}:")
         for i in ids:
             print(f"  {i}")
