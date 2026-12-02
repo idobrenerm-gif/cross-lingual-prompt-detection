@@ -1,6 +1,8 @@
 """Send one short Hebrew question to OpenAI-compatible generators and print the latency.
 
 Usage: python -m src.utils.ping_models glm,minimax [--stream] [--timeout 300] [--effort low]
+       python -m src.utils.ping_models nemotron --models a/b,c/d   (raw model ids, sent through
+       the base URL and key of the given config entry)
 Prints the model, seconds, finish reason and the start of the answer; never prints keys.
 --stream also prints the time to the first streamed chunk, which shows whether the
 server is queueing (no first chunk) or just thinking for a long time.
@@ -26,11 +28,15 @@ def main() -> int:
     parser.add_argument("--stream", action="store_true")
     parser.add_argument("--timeout", type=float, default=120)
     parser.add_argument("--effort", help="reasoning_effort to send (e.g. low)")
+    parser.add_argument("--models", help="comma-separated raw model ids to try via the first key")
     args = parser.parse_args()
     load_dotenv(REPO_ROOT / ".env")
     config = yaml.safe_load(CONFIG_PATH.read_text())["generators"]
-    for key in args.keys.split(","):
-        gen = config[key]
+    targets = [(k, config[k]) for k in args.keys.split(",")]
+    if args.models:
+        base = targets[0][1]
+        targets = [(m, {**base, "model": m}) for m in args.models.split(",")]
+    for key, gen in targets:
         client = OpenAI(base_url=os.path.expandvars(gen["base_url"]), api_key=os.environ[gen["api_key_env"]].strip(),
                         timeout=args.timeout, max_retries=0)
         extra = {"reasoning_effort": args.effort} if args.effort else {}
