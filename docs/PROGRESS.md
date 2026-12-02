@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Ido — PR for b7 opened; pilot ready on both generators (D-032)
+- Opened pull request 6 (`ido/b7-smoke-generators`, D-031 code). A trial merge of `main` + pull request 5 (b3) + pull request 6 had no conflicts, and 49 of 49 tests passed. Both pull requests wait to be merged on GitHub.
+- Checked the pilot inputs: `build-inputs` joins the b3 sample and translations into 200 prompts (67 open QA, 67 brainstorm, 66 short writing), 0 skipped; a dry run builds 400 prompts per generator with the D-024 wording.
+- Ido decided to run the pilot on both generators (D-032, Oren to confirm). Command: `python -m src.data.generate run --inputs data/processed/b5_pilot_inputs.jsonl --run-name b5_pilot --generators gpt-5-mini,nemotron`.
+- Next: merge pull requests 5 and 6, run b5, analyse.
+
 ## 2026-12-02 — Oren — b3 pull request opened (task b3)
 - Merged `main` into `oren/b3-translation` (no conflicts; GitHub had reported a conflict because the branches had two merge bases). 46 of 46 tests pass on the result.
 - Opened pull request 5 (https://github.com/idobrenerm-gif/hebrew-prompt-language-detection/pull/5) from Oren's GitHub account. It adds 18 files: the sample, the translations, the code, the hand check and the trial logs.

@@ -225,3 +225,10 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 - Decision: The full dataset uses two generators: `gpt-5-mini` (Azure, pinned `gpt-5-mini-2025-08-07`) and Nemotron 3.5 Super (NVIDIA build.nvidia.com free trial endpoint, requested as `nvidia/nemotron-3.5-super-vl-120b-a12b`; the API serves `private/nvidia/nemotron-3.5-super-120b-a12b`, which is pinned in `configs/generation.yaml`). There is no third generator; the cross-generator test (D-006, f5) trains on one generator and tests on the other.
 - Why: b7 smoke test on 2026-12-02 (10 prompts x 2 conditions per model, outputs in `data/raw/generations/b7_smoke/` on branch `ido/b7-smoke-generators`). Of 20 free candidates, Nemotron 3.5 Super gave natural, correct Hebrew, similar answer lengths in both conditions (mean 150 vs 135 characters), no answer over 280 characters, 20 of 20 calls ok in 2-24 s. Rejected: Qwen 3.8 27B, Granite 4.0 Micro, Laguna XS (broken Hebrew); Mistral Small 3.1, Llama 3.3 70B, Nemotron 3 Ultra (large length gaps between conditions); Step 5 (errors, unstable); MiniMax M3.1 (garbled words); Gemma 4 (Google, the judge's family; 503s on AI Studio); GLM-5.3, Mistral Large 4, Kimi (queue or 503 on NVIDIA); Mistral, DeepSeek, Grok and several Cloudflare models (paid only); GitHub Models (retired on 2026-07-30).
 - Risks: NVIDIA free endpoints can be retired without notice and the trial terms allow evaluation use only; generate all Nemotron data early and keep the raw records.
+
+## D-032 — Pilot with both generators
+- Date: 2026-12-02
+- By: Ido (Oren to confirm; see `docs/OPEN_QUESTIONS.md`)
+- Status: Active. Updates the pilot part of D-030 (gpt-5-mini only); the rest of D-030 stays
+- Decision: The pilot (b5) runs the 200 b3 prompts on both generators of D-031: `gpt-5-mini` and Nemotron 3.5 Super (`--generators gpt-5-mini,nemotron`, run name `b5_pilot`), 800 answers in total.
+- Why: Nemotron is free; its NVIDIA trial endpoint can be retired without notice, so generating its answers early lowers the risk; the pilot can already show whether the signal differs between generators and give a first look at transfer (f5).
