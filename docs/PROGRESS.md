@@ -4,6 +4,14 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Ido — b5 follow-up: ablation and first DictaBERT run (pull request 7)
+- Ablation H- (Hebrew prompt without "ענה בעברית", D-022 form), 200 prompts x 2 generators, 400 of 400 ok; run with the new `--conditions he_prompt_no_lang` option. Compared with the pilot's English-prompt answers (`results/metrics/b5_ablation.md`).
+  - `gpt-5-mini`: still no signal (all AUCs 0.49-0.51); answers stay in Hebrew (2 of 200 without Hebrew).
+  - Nemotron: 46 of 200 answers to the Hebrew prompt were in English when the prompt did not say "answer in Hebrew" (22 of them brainstorm). This drives the higher AUC (artifacts-only 0.666). With `--hebrew-only` (152 prompts left), the result is back to the pilot level: artifacts-only 0.598, TF-IDF 0.50, i.e. length only (`results/metrics/b5_ablation_hebrew_only.md`).
+- DictaBERT judge (`src/training/bert_cv.py`, `dicta-il/dictabert`, 3 epochs, 5 folds grouped by prompt id, on Ido's Mac with MPS, about 25 minutes): `gpt-5-mini` 0.513 [0.489, 0.536], Nemotron 0.557 [0.526, 0.591], joint 0.548 [0.526, 0.569] (`results/metrics/b5_bert.md`). For Nemotron the BERT score correlates with answer length (Spearman -0.39), so it mostly learns length; it does not beat the artifacts-only baseline (0.595).
+- Reading: on 200 prompts, no method finds a prompt-language signal in `gpt-5-mini` answers; for Nemotron the only signal is length (and, without the language instruction, the choice of answer language). None passes the success rule of the proposal deck.
+- Next (b6, both): decide how to continue (open question).
+
 ## 2026-12-02 — Ido — b5 pilot run and first analysis (pull request 7)
 - Ido ran the pilot on his Mac (D-032): 200 b3 prompts x 2 conditions x 2 generators, 800 of 800 answers ok on the first or a retried attempt; `gpt-5-mini` served `gpt-5-mini-2025-08-07`, Nemotron served `private/nvidia/nemotron-3.5-super-120b-a12b`.
 - New `src/evaluation/pilot_analysis.py` (grouped 5-fold CV by prompt id, bootstrap CI over prompts, paired accuracy, Wilcoxon tests, transfer). Results in `results/metrics/b5_pilot.md` on branch `ido/b5-pilot` (pull request 7).
