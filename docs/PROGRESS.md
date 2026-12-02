@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Oren — b3 pull request opened (task b3)
+- Merged `main` into `oren/b3-translation` (no conflicts; GitHub had reported a conflict because the branches had two merge bases). 46 of 46 tests pass on the result.
+- Opened pull request 5 (https://github.com/idobrenerm-gif/hebrew-prompt-language-detection/pull/5) from Oren's GitHub account. It adds 18 files: the sample, the translations, the code, the hand check and the trial logs.
+- While the description was typed, GitHub keyboard shortcuts opened the Copilot page by mistake. Checked: no Copilot chat, pull request, issue or branch was created. The description was then filled in directly.
+- Next: Ido approves the merge; then mark b3 done on the board.
+
 ## 2026-12-02 — Ido — b7 done: Nemotron 3.5 Super is generator 2 (D-031)
 - Smoke-tested 20 free candidate generators (10 b2 prompts x 2 conditions, D-024 wording) on NVIDIA build.nvidia.com, Cloudflare Workers AI, Groq and AI Studio; outputs and code on branch `ido/b7-smoke-generators` (OpenAI-compatible provider, `src/utils/list_models.py`, `src/utils/ping_models.py`). Summary of results and rejections in D-031.
 - Ido and Oren decided together: two generators, `gpt-5-mini` and Nemotron 3.5 Super; no third generator (D-031). `nemotron` is enabled and pinned in the branch config (4 workers).
