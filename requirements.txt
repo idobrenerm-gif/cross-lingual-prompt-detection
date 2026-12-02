@@ -14,5 +14,9 @@ numpy
 scipy
 scikit-learn
 
+# Fine-tuned judges (BERT); on a Mac torch uses the MPS backend
+torch
+transformers
+
 # Tests
 pytest

@@ -318,3 +318,15 @@ def test_think_block_regex_covers_gemma_thought_tags():
 
     raw = "<thought>* plan in English\n* draft</thought>תשובה."
     assert generate.THINK_BLOCK.sub("", raw).strip() == "תשובה."
+
+
+def test_run_rejects_unknown_condition(tmp_path):
+    import pytest
+
+    from src.data import generate
+
+    inputs = tmp_path / "in.jsonl"
+    inputs.write_text('{"prompt_id": "p1", "task_type": "open_qa", "prompt_en": "Hi?", "prompt_he": "היי?"}\n')
+    with pytest.raises(SystemExit):
+        generate.run(inputs=inputs, run_name="x", output_root=tmp_path, dry_run=True,
+                     conditions=("no_such_condition",))

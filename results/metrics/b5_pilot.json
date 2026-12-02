@@ -1,6 +1,7 @@
 {
   "run_dir": "data/raw/generations/b5_pilot",
   "positive_label": "en_suffix",
+  "negative_label": "he_prompt",
   "folds": 5,
   "bootstrap": 2000,
   "seed": 20261202,

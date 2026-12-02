@@ -16,6 +16,10 @@ Reads the generation records of one run (one JSONL file per generator) and repor
 Usage:
   python -m src.evaluation.pilot_analysis --run-dir data/raw/generations/b5_pilot \
       --out results/metrics/b5_pilot
+  # Ablation: Hebrew prompt without "ענה בעברית" (D-022 form) vs the English prompt.
+  python -m src.evaluation.pilot_analysis \
+      --run-dir data/raw/generations/b5_pilot data/raw/generations/b5_ablation \
+      --negative he_prompt_no_lang --out results/metrics/b5_ablation
 """
 from __future__ import annotations
 
@@ -34,7 +38,8 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 POSITIVE = "en_suffix"  # label 1: cross-lingual prompt (English + "Answer in Hebrew")
-CONDITIONS = ("he_prompt", "en_suffix")
+NEGATIVE = "he_prompt"  # label 0; set to "he_prompt_no_lang" for the ablation
+CONDITIONS = (NEGATIVE, POSITIVE)
 SEED = 20261202
 N_FOLDS = 5
 N_BOOT = 2000
@@ -47,11 +52,19 @@ MARKDOWN = re.compile(r"\*\*|^#+\s|^\s*[-*•]\s", re.MULTILINE)
 NUMBERED = re.compile(r"^\s*\d+[.)]\s", re.MULTILINE)
 
 
-def load_run(run_dir: Path) -> dict[str, list[dict]]:
-    runs = {}
-    for path in sorted(run_dir.glob("*.jsonl")):
-        rows = [json.loads(line) for line in path.open(encoding="utf-8")]
-        runs[path.stem] = rows
+def set_negative(condition: str) -> None:
+    global NEGATIVE, CONDITIONS
+    NEGATIVE = condition
+    CONDITIONS = (NEGATIVE, POSITIVE)
+
+
+def load_run(run_dirs: list[Path]) -> dict[str, list[dict]]:
+    """Records per generator, from one or more run directories (e.g. pilot + ablation)."""
+    runs: dict[str, list[dict]] = {}
+    for run_dir in run_dirs:
+        for path in sorted(Path(run_dir).glob("*.jsonl")):
+            rows = [json.loads(line) for line in path.open(encoding="utf-8")]
+            runs.setdefault(path.stem, []).extend(rows)
     return runs
 
 
@@ -138,7 +151,7 @@ def auc_with_ci(rows: list[dict], scores: np.ndarray) -> dict:
     by_prompt: dict[str, dict] = {}
     for r, s in zip(rows, scores):
         by_prompt.setdefault(r["prompt_id"], {})[r["condition"]] = s
-    pairs = [(v[POSITIVE], v["he_prompt"]) for v in by_prompt.values()]
+    pairs = [(v[POSITIVE], v[NEGATIVE]) for v in by_prompt.values()]
     paired_acc = float(np.mean([e > h for e, h in pairs]) + 0.5 * np.mean([e == h for e, h in pairs]))
     return {"auc": round(float(auc), 3), "ci95": [round(float(lo), 3), round(float(hi), 3)],
             "paired_accuracy": round(paired_acc, 3), "n_answers": len(rows), "n_prompts": len(uniq)}
@@ -174,7 +187,7 @@ def paired_tests(rows: list[dict]) -> dict:
     pairs = [v for v in by_prompt.values() if len(v) == 2]
     out = {}
     for i, name in enumerate(ARTIFACT_NAMES):
-        h = np.array([p["he_prompt"][i] for p in pairs])
+        h = np.array([p[NEGATIVE][i] for p in pairs])
         e = np.array([p[POSITIVE][i] for p in pairs])
         d = e - h
         if np.allclose(d, 0):
@@ -201,13 +214,17 @@ def transfer(runs: dict[str, list[dict]], name: str) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--run-dir", type=Path, required=True)
+    parser.add_argument("--run-dir", type=Path, nargs="+", required=True)
+    parser.add_argument("--negative", default="he_prompt",
+                        help="label-0 condition (he_prompt, or he_prompt_no_lang for the ablation)")
     parser.add_argument("--out", type=Path, required=True, help="output prefix (.json and .md)")
     args = parser.parse_args()
 
+    set_negative(args.negative)
     raw = load_run(args.run_dir)
     runs = {g: ok_rows(rows) for g, rows in raw.items()}
-    report = {"run_dir": str(args.run_dir), "positive_label": POSITIVE, "folds": N_FOLDS,
+    report = {"run_dir": " + ".join(str(d) for d in args.run_dir), "positive_label": POSITIVE,
+              "negative_label": NEGATIVE, "folds": N_FOLDS,
               "bootstrap": N_BOOT, "seed": SEED, "generators": {}}
     names = list(models())
     for gen, rows in runs.items():
@@ -243,7 +260,8 @@ def fmt(m: dict) -> str:
 
 def to_markdown(rep: dict) -> str:
     out = [f"# Pilot analysis ({rep['run_dir']})", "",
-           f"Label 1 = `{rep['positive_label']}` (English prompt + \"Answer in Hebrew\"). "
+           f"Label 1 = `{rep['positive_label']}` (English prompt + \"Answer in Hebrew\"), "
+           f"label 0 = `{rep.get('negative_label', 'he_prompt')}`. "
            f"{rep['folds']}-fold cross-validation grouped by prompt id; AUC with a {rep['bootstrap']}-sample "
            "bootstrap 95% CI over prompts; paired accuracy = share of prompts where the English-prompt "
            "answer gets the higher score.", ""]
@@ -254,8 +272,8 @@ def to_markdown(rep: dict) -> str:
         for c, q in g["quality"].items():
             out.append(f"| {c} | {q['samples']} | {q['ok']} | {q['no_hebrew']} | {q['over_280']} | {q['with_latin']} | "
                        f"{q['emoji']} | {q['multi_line']} | {q['markdown']} | {q['chars_mean']} | {q['chars_median']} | {q['retried']} |")
-        out += ["", "### Paired differences (English-prompt minus Hebrew-prompt answer, Wilcoxon signed-rank)", "",
-                "| feature | mean he_prompt | mean en_suffix | mean diff | p |", "|---|---|---|---|---|"]
+        out += ["", f"### Paired differences ({POSITIVE} minus {NEGATIVE} answer, Wilcoxon signed-rank)", "",
+                f"| feature | mean {NEGATIVE} | mean {POSITIVE} | mean diff | p |", "|---|---|---|---|---|"]
         for f, t in g["paired_tests"].items():
             out.append(f"| {f} | {t['mean_he']} | {t['mean_en']} | {t['mean_diff_en_minus_he']} | {t['wilcoxon_p']:.2g} |")
         out += ["", "### Classifiers (AUC [95% CI] | paired accuracy)", "", "| model | result |", "|---|---|"]

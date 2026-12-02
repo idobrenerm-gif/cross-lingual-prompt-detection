@@ -1,6 +1,6 @@
 # Pilot analysis (data/raw/generations/b5_pilot)
 
-Label 1 = `en_suffix` (English prompt + "Answer in Hebrew"). 5-fold cross-validation grouped by prompt id; AUC with a 2000-sample bootstrap 95% CI over prompts; paired accuracy = share of prompts where the English-prompt answer gets the higher score.
+Label 1 = `en_suffix` (English prompt + "Answer in Hebrew"), label 0 = `he_prompt`. 5-fold cross-validation grouped by prompt id; AUC with a 2000-sample bootstrap 95% CI over prompts; paired accuracy = share of prompts where the English-prompt answer gets the higher score.
 
 ## gpt-5-mini
 
@@ -11,7 +11,7 @@ Label 1 = `en_suffix` (English prompt + "Answer in Hebrew"). 5-fold cross-valida
 | he_prompt | 200 | 200 | 2 | 3 | 63 | 8 | 36 | 5 | 155.8 | 160.0 | 0 |
 | en_suffix | 200 | 200 | 1 | 2 | 54 | 6 | 32 | 5 | 153.3 | 158.0 | 0 |
 
-### Paired differences (English-prompt minus Hebrew-prompt answer, Wilcoxon signed-rank)
+### Paired differences (en_suffix minus he_prompt answer, Wilcoxon signed-rank)
 
 | feature | mean he_prompt | mean en_suffix | mean diff | p |
 |---|---|---|---|---|
@@ -53,7 +53,7 @@ Label 1 = `en_suffix` (English prompt + "Answer in Hebrew"). 5-fold cross-valida
 | he_prompt | 200 | 200 | 0 | 4 | 39 | 17 | 67 | 16 | 173.7 | 169.0 | 3 |
 | en_suffix | 200 | 200 | 0 | 1 | 31 | 15 | 61 | 7 | 150.0 | 146.5 | 4 |
 
-### Paired differences (English-prompt minus Hebrew-prompt answer, Wilcoxon signed-rank)
+### Paired differences (en_suffix minus he_prompt answer, Wilcoxon signed-rank)
 
 | feature | mean he_prompt | mean en_suffix | mean diff | p |
 |---|---|---|---|---|
