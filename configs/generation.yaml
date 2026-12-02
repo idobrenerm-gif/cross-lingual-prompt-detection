@@ -292,3 +292,31 @@ generators:
     timeout_seconds: 300
     params:
       max_tokens: 4096
+
+  granite_cf:
+    enabled: false
+    provider: openai_compatible
+    # IBM family; small model (Granite 4.0 H Micro). Cloudflare free neurons.
+    base_url: https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1
+    api_key_env: CLOUDFLARE_API_TOKEN
+    model: "@cf/ibm-granite/granite-4.0-h-micro"
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1
+    timeout_seconds: 120
+    params:
+      max_tokens: 1024
+
+  llama33_cf:
+    enabled: false
+    provider: openai_compatible
+    # Meta family; about 185 free calls/day at our size (test set only).
+    base_url: https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1
+    api_key_env: CLOUDFLARE_API_TOKEN
+    model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1
+    timeout_seconds: 120
+    params:
+      max_tokens: 1024
