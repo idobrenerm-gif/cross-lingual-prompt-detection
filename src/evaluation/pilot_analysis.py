@@ -68,9 +68,19 @@ def load_run(run_dirs: list[Path]) -> dict[str, list[dict]]:
     return runs
 
 
+HEBREW_ONLY = False  # set by --hebrew-only: drop prompts with a non-Hebrew answer
+
+
+def is_hebrew_answer(r: dict) -> bool:
+    c = r.get("checks") or {}
+    return not c.get("no_hebrew", False) and c.get("hebrew_letters", 0) >= c.get("latin_letters", 0)
+
+
 def ok_rows(rows: list[dict]) -> list[dict]:
-    """Keep answered samples whose prompt has an ok answer in both conditions."""
-    good = [r for r in rows if r["status"] == "ok" and r["condition"] in CONDITIONS]
+    """Keep answered samples whose prompt has an ok answer in both conditions
+    (and, with --hebrew-only, whose two answers are both mainly in Hebrew)."""
+    good = [r for r in rows if r["status"] == "ok" and r["condition"] in CONDITIONS
+            and (not HEBREW_ONLY or is_hebrew_answer(r))]
     by_prompt: dict[str, set] = {}
     for r in good:
         by_prompt.setdefault(r["prompt_id"], set()).add(r["condition"])
@@ -215,16 +225,20 @@ def transfer(runs: dict[str, list[dict]], name: str) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-dir", type=Path, nargs="+", required=True)
+    parser.add_argument("--hebrew-only", action="store_true",
+                        help="drop prompts where either answer is not mainly in Hebrew")
     parser.add_argument("--negative", default="he_prompt",
                         help="label-0 condition (he_prompt, or he_prompt_no_lang for the ablation)")
     parser.add_argument("--out", type=Path, required=True, help="output prefix (.json and .md)")
     args = parser.parse_args()
 
     set_negative(args.negative)
+    global HEBREW_ONLY
+    HEBREW_ONLY = args.hebrew_only
     raw = load_run(args.run_dir)
     runs = {g: ok_rows(rows) for g, rows in raw.items()}
     report = {"run_dir": " + ".join(str(d) for d in args.run_dir), "positive_label": POSITIVE,
-              "negative_label": NEGATIVE, "folds": N_FOLDS,
+              "negative_label": NEGATIVE, "hebrew_only": HEBREW_ONLY, "folds": N_FOLDS,
               "bootstrap": N_BOOT, "seed": SEED, "generators": {}}
     names = list(models())
     for gen, rows in runs.items():
@@ -261,7 +275,8 @@ def fmt(m: dict) -> str:
 def to_markdown(rep: dict) -> str:
     out = [f"# Pilot analysis ({rep['run_dir']})", "",
            f"Label 1 = `{rep['positive_label']}` (English prompt + \"Answer in Hebrew\"), "
-           f"label 0 = `{rep.get('negative_label', 'he_prompt')}`. "
+           f"label 0 = `{rep.get('negative_label', 'he_prompt')}`"
+           f"{' (prompts with a non-Hebrew answer dropped)' if rep.get('hebrew_only') else ''}. "
            f"{rep['folds']}-fold cross-validation grouped by prompt id; AUC with a {rep['bootstrap']}-sample "
            "bootstrap 95% CI over prompts; paired accuracy = share of prompts where the English-prompt "
            "answer gets the higher score.", ""]

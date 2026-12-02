@@ -1,0 +1,449 @@
+{
+  "run_dir": "data/raw/generations/b5_pilot + data/raw/generations/b5_ablation",
+  "positive_label": "en_suffix",
+  "negative_label": "he_prompt_no_lang",
+  "hebrew_only": false,
+  "folds": 5,
+  "bootstrap": 2000,
+  "seed": 20261202,
+  "generators": {
+    "gpt-5-mini": {
+      "quality": {
+        "he_prompt_no_lang": {
+          "samples": 200,
+          "ok": 200,
+          "no_hebrew": 2,
+          "over_280": 1,
+          "with_latin": 64,
+          "emoji": 8,
+          "multi_line": 34,
+          "markdown": 5,
+          "chars_mean": 155.3,
+          "chars_median": 154.5,
+          "retried": 0
+        },
+        "en_suffix": {
+          "samples": 200,
+          "ok": 200,
+          "no_hebrew": 1,
+          "over_280": 2,
+          "with_latin": 54,
+          "emoji": 6,
+          "multi_line": 32,
+          "markdown": 5,
+          "chars_mean": 153.3,
+          "chars_median": 158.0,
+          "retried": 0
+        }
+      },
+      "paired_tests": {
+        "chars": {
+          "mean_he": 155.32,
+          "mean_en": 153.305,
+          "mean_diff_en_minus_he": -2.015,
+          "wilcoxon_p": 0.8835768675753443
+        },
+        "words": {
+          "mean_he": 26.03,
+          "mean_en": 25.7,
+          "mean_diff_en_minus_he": -0.33,
+          "wilcoxon_p": 0.9697724611836012
+        },
+        "latin_ratio": {
+          "mean_he": 0.0572,
+          "mean_en": 0.0475,
+          "mean_diff_en_minus_he": -0.0098,
+          "wilcoxon_p": 0.3044226186100991
+        },
+        "hebrew_ratio": {
+          "mean_he": 0.6981,
+          "mean_en": 0.7119,
+          "mean_diff_en_minus_he": 0.0138,
+          "wilcoxon_p": 0.012350815982168036
+        },
+        "digit_ratio": {
+          "mean_he": 0.011,
+          "mean_en": 0.0098,
+          "mean_diff_en_minus_he": -0.0013,
+          "wilcoxon_p": 0.2847931131518915
+        },
+        "emoji": {
+          "mean_he": 0.04,
+          "mean_en": 0.03,
+          "mean_diff_en_minus_he": -0.01,
+          "wilcoxon_p": 0.7840857667546417
+        },
+        "line_breaks": {
+          "mean_he": 0.77,
+          "mean_en": 0.725,
+          "mean_diff_en_minus_he": -0.045,
+          "wilcoxon_p": 0.9850480193302554
+        },
+        "markdown": {
+          "mean_he": 0.025,
+          "mean_en": 0.025,
+          "mean_diff_en_minus_he": 0.0,
+          "wilcoxon_p": 1.0
+        },
+        "numbered_list": {
+          "mean_he": 0.055,
+          "mean_en": 0.03,
+          "mean_diff_en_minus_he": -0.025,
+          "wilcoxon_p": 0.4954095148086439
+        },
+        "comma_ratio": {
+          "mean_he": 0.0208,
+          "mean_en": 0.0214,
+          "mean_diff_en_minus_he": 0.0007,
+          "wilcoxon_p": 0.42941656868727496
+        },
+        "final_punct": {
+          "mean_he": 0.84,
+          "mean_en": 0.83,
+          "mean_diff_en_minus_he": -0.01,
+          "wilcoxon_p": 0.7972812696628787
+        },
+        "over_280": {
+          "mean_he": 0.005,
+          "mean_en": 0.01,
+          "mean_diff_en_minus_he": 0.005,
+          "wilcoxon_p": 0.888365699321041
+        }
+      },
+      "classifiers": {
+        "artifacts_lr": {
+          "auc": 0.514,
+          "ci95": [
+            0.481,
+            0.549
+          ],
+          "paired_accuracy": 0.507,
+          "n_answers": 400,
+          "n_prompts": 200
+        },
+        "tfidf_char_lr": {
+          "auc": 0.489,
+          "ci95": [
+            0.448,
+            0.53
+          ],
+          "paired_accuracy": 0.445,
+          "n_answers": 400,
+          "n_prompts": 200
+        },
+        "tfidf_word_lr": {
+          "auc": 0.5,
+          "ci95": [
+            0.451,
+            0.548
+          ],
+          "paired_accuracy": 0.49,
+          "n_answers": 400,
+          "n_prompts": 200
+        }
+      },
+      "best_text_model": "tfidf_word_lr",
+      "by_task_type": {
+        "brainstorm": {
+          "auc": 0.5,
+          "ci95": [
+            0.43,
+            0.569
+          ],
+          "paired_accuracy": 0.522,
+          "n_answers": 134,
+          "n_prompts": 67
+        },
+        "open_qa": {
+          "auc": 0.467,
+          "ci95": [
+            0.394,
+            0.539
+          ],
+          "paired_accuracy": 0.47,
+          "n_answers": 134,
+          "n_prompts": 67
+        },
+        "short_writing": {
+          "auc": 0.52,
+          "ci95": [
+            0.429,
+            0.611
+          ],
+          "paired_accuracy": 0.477,
+          "n_answers": 132,
+          "n_prompts": 66
+        }
+      }
+    },
+    "nemotron": {
+      "quality": {
+        "he_prompt_no_lang": {
+          "samples": 200,
+          "ok": 200,
+          "no_hebrew": 46,
+          "over_280": 7,
+          "with_latin": 76,
+          "emoji": 20,
+          "multi_line": 66,
+          "markdown": 17,
+          "chars_mean": 175.7,
+          "chars_median": 174.5,
+          "retried": 5
+        },
+        "en_suffix": {
+          "samples": 200,
+          "ok": 200,
+          "no_hebrew": 0,
+          "over_280": 1,
+          "with_latin": 31,
+          "emoji": 15,
+          "multi_line": 61,
+          "markdown": 7,
+          "chars_mean": 150.0,
+          "chars_median": 146.5,
+          "retried": 4
+        }
+      },
+      "paired_tests": {
+        "chars": {
+          "mean_he": 175.725,
+          "mean_en": 149.965,
+          "mean_diff_en_minus_he": -25.76,
+          "wilcoxon_p": 2.7633507575508635e-13
+        },
+        "words": {
+          "mean_he": 29.59,
+          "mean_en": 25.93,
+          "mean_diff_en_minus_he": -3.66,
+          "wilcoxon_p": 4.795840058182678e-09
+        },
+        "latin_ratio": {
+          "mean_he": 0.1924,
+          "mean_en": 0.0227,
+          "mean_diff_en_minus_he": -0.1697,
+          "wilcoxon_p": 2.2637841452156656e-07
+        },
+        "hebrew_ratio": {
+          "mean_he": 0.5566,
+          "mean_en": 0.7357,
+          "mean_diff_en_minus_he": 0.1791,
+          "wilcoxon_p": 1.4420080228034617e-13
+        },
+        "digit_ratio": {
+          "mean_he": 0.0137,
+          "mean_en": 0.0126,
+          "mean_diff_en_minus_he": -0.001,
+          "wilcoxon_p": 0.597285176908961
+        },
+        "emoji": {
+          "mean_he": 0.1,
+          "mean_en": 0.075,
+          "mean_diff_en_minus_he": -0.025,
+          "wilcoxon_p": 0.4954095148086439
+        },
+        "line_breaks": {
+          "mean_he": 1.815,
+          "mean_en": 1.46,
+          "mean_diff_en_minus_he": -0.355,
+          "wilcoxon_p": 0.5939598673500859
+        },
+        "markdown": {
+          "mean_he": 0.085,
+          "mean_en": 0.035,
+          "mean_diff_en_minus_he": -0.05,
+          "wilcoxon_p": 0.1829254760169361
+        },
+        "numbered_list": {
+          "mean_he": 0.12,
+          "mean_en": 0.115,
+          "mean_diff_en_minus_he": -0.005,
+          "wilcoxon_p": 0.8954934093679695
+        },
+        "comma_ratio": {
+          "mean_he": 0.0191,
+          "mean_en": 0.0175,
+          "mean_diff_en_minus_he": -0.0015,
+          "wilcoxon_p": 0.12427915430391841
+        },
+        "final_punct": {
+          "mean_he": 0.75,
+          "mean_en": 0.765,
+          "mean_diff_en_minus_he": 0.015,
+          "wilcoxon_p": 0.7109944301495615
+        },
+        "over_280": {
+          "mean_he": 0.035,
+          "mean_en": 0.005,
+          "mean_diff_en_minus_he": -0.03,
+          "wilcoxon_p": 0.41107944106200434
+        }
+      },
+      "classifiers": {
+        "artifacts_lr": {
+          "auc": 0.666,
+          "ci95": [
+            0.63,
+            0.703
+          ],
+          "paired_accuracy": 0.732,
+          "n_answers": 400,
+          "n_prompts": 200
+        },
+        "tfidf_char_lr": {
+          "auc": 0.593,
+          "ci95": [
+            0.549,
+            0.635
+          ],
+          "paired_accuracy": 0.57,
+          "n_answers": 400,
+          "n_prompts": 200
+        },
+        "tfidf_word_lr": {
+          "auc": 0.566,
+          "ci95": [
+            0.522,
+            0.612
+          ],
+          "paired_accuracy": 0.557,
+          "n_answers": 400,
+          "n_prompts": 200
+        }
+      },
+      "best_text_model": "tfidf_char_lr",
+      "by_task_type": {
+        "brainstorm": {
+          "auc": 0.645,
+          "ci95": [
+            0.576,
+            0.715
+          ],
+          "paired_accuracy": 0.642,
+          "n_answers": 134,
+          "n_prompts": 67
+        },
+        "open_qa": {
+          "auc": 0.573,
+          "ci95": [
+            0.492,
+            0.65
+          ],
+          "paired_accuracy": 0.537,
+          "n_answers": 134,
+          "n_prompts": 67
+        },
+        "short_writing": {
+          "auc": 0.566,
+          "ci95": [
+            0.484,
+            0.652
+          ],
+          "paired_accuracy": 0.53,
+          "n_answers": 132,
+          "n_prompts": 66
+        }
+      }
+    }
+  },
+  "transfer": {
+    "artifacts_lr": {
+      "gpt-5-mini->nemotron": {
+        "auc": 0.629,
+        "ci95": [
+          0.586,
+          0.669
+        ],
+        "paired_accuracy": 0.722,
+        "n_answers": 400,
+        "n_prompts": 200
+      },
+      "nemotron->gpt-5-mini": {
+        "auc": 0.511,
+        "ci95": [
+          0.484,
+          0.539
+        ],
+        "paired_accuracy": 0.547,
+        "n_answers": 400,
+        "n_prompts": 200
+      }
+    },
+    "tfidf_char_lr": {
+      "gpt-5-mini->nemotron": {
+        "auc": 0.62,
+        "ci95": [
+          0.569,
+          0.669
+        ],
+        "paired_accuracy": 0.605,
+        "n_answers": 400,
+        "n_prompts": 200
+      },
+      "nemotron->gpt-5-mini": {
+        "auc": 0.512,
+        "ci95": [
+          0.479,
+          0.545
+        ],
+        "paired_accuracy": 0.52,
+        "n_answers": 400,
+        "n_prompts": 200
+      }
+    },
+    "tfidf_word_lr": {
+      "gpt-5-mini->nemotron": {
+        "auc": 0.492,
+        "ci95": [
+          0.45,
+          0.538
+        ],
+        "paired_accuracy": 0.52,
+        "n_answers": 400,
+        "n_prompts": 200
+      },
+      "nemotron->gpt-5-mini": {
+        "auc": 0.491,
+        "ci95": [
+          0.451,
+          0.528
+        ],
+        "paired_accuracy": 0.547,
+        "n_answers": 400,
+        "n_prompts": 200
+      }
+    }
+  },
+  "joint": {
+    "artifacts_lr": {
+      "auc": 0.586,
+      "ci95": [
+        0.561,
+        0.611
+      ],
+      "paired_accuracy": 0.732,
+      "n_answers": 800,
+      "n_prompts": 200
+    },
+    "tfidf_char_lr": {
+      "auc": 0.547,
+      "ci95": [
+        0.516,
+        0.577
+      ],
+      "paired_accuracy": 0.58,
+      "n_answers": 800,
+      "n_prompts": 200
+    },
+    "tfidf_word_lr": {
+      "auc": 0.555,
+      "ci95": [
+        0.522,
+        0.589
+      ],
+      "paired_accuracy": 0.57,
+      "n_answers": 800,
+      "n_prompts": 200
+    }
+  }
+}
