@@ -320,3 +320,20 @@ generators:
     timeout_seconds: 120
     params:
       max_tokens: 1024
+
+  # GitHub Models (free, rate-limited per model: about 150 requests/day for "low"
+  # tier models, 50/day for "high"). Enough for a smoke test or a held-out test set.
+  # The model id is set per run with ping_models --models, or fill it in here.
+  gh_models:
+    enabled: false
+    provider: openai_compatible
+    base_url: https://models.github.ai/inference
+    api_key_env: GITHUB_MODELS_TOKEN
+    model: null
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 5
+    timeout_seconds: 120
+    params:
+      max_tokens: 1024
+

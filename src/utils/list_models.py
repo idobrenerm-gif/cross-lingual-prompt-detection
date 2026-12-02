@@ -35,6 +35,19 @@ def cloudflare_text_models(base_url: str, api_key: str) -> list[str]:
         page += 1
 
 
+def github_models(api_key: str) -> list[str]:
+    """GitHub Models lists its catalog at /catalog/models (stdlib only)."""
+    import json
+    import urllib.request
+
+    req = urllib.request.Request("https://models.github.ai/catalog/models",
+                                 headers={"Authorization": f"Bearer {api_key}",
+                                          "Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        catalog = json.load(resp)
+    return sorted(f"{m['id']}  [{m.get('rate_limit_tier', '?')}]" for m in catalog)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--filter", default="", help="comma-separated substrings to keep (case-insensitive)")
@@ -52,7 +65,9 @@ def main() -> int:
             continue
         client = OpenAI(base_url=os.path.expandvars(gen["base_url"]), api_key=api_key, max_retries=0, timeout=30)
         try:
-            if "api.cloudflare.com" in gen["base_url"]:
+            if "models.github.ai" in gen["base_url"]:
+                ids = github_models(api_key)
+            elif "api.cloudflare.com" in gen["base_url"]:
                 ids = cloudflare_text_models(os.path.expandvars(gen["base_url"]), api_key)
             else:
                 ids = sorted(m.id for m in client.models.list().data)
