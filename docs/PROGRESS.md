@@ -4,6 +4,14 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Oren — b3 translations final: 28 of 30 good; one prompt translated again (task b3)
+- Oren changed row 3 (Nationwide) to good: it is a company, so keeping the name in English follows the rule. Final hand check: 28 of 30 good. The 2 issues: a transliterated place name (East County, row 13) and a word choice (row 29).
+- Name rule not changed. In the other three place names in the 200, the descriptive part was translated, so East County looks like a single case, and a change would mean translating all 200 again. It is recorded as a known issue.
+- `dolly-4926` (English note before the translation) was translated again on Oren's plan with the same settings, using a new `--redo` option that keeps the old translation and the reason in the record. The new translation has no flags. No other record changed. 25 of 25 tests pass.
+- Not changed: the gender error in `dolly-4116`.
+- Files on `oren/b3-translation`: `data/processed/b3_translations.jsonl`, `data/samples/b3_review_check_1.csv`, `results/metrics/b3_translation_review.md`.
+- Next: open the b3 pull request and mark b3 done on the board. b5 can use the translations.
+
 ## 2026-12-02 — Oren — Hand check of 30 b3 translations: 27 good, 3 with issues (task b3, in progress)
 - Oren checked the 30 `check_1` translations from Ido's run: 27 good and 3 with issues, one per task type. None answered the prompt. Two issues are about names: one kept in English (Nationwide) and one transliterated (East County), which the instruction allows. The third is a word choice.
 - Outside the 30: one prompt has an English note before the translation (`dolly-4926`), and one has a gender error (`dolly-4116`). Neither was fixed.
