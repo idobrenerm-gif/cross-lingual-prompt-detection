@@ -15,6 +15,24 @@ from openai import OpenAI
 from src.data.generate import CONFIG_PATH
 
 
+def cloudflare_text_models(base_url: str, api_key: str) -> list[str]:
+    """Cloudflare has no /models endpoint; use its model search API instead."""
+    import httpx
+
+    account_url = base_url.split("/ai/")[0]
+    names, page = [], 1
+    while True:
+        resp = httpx.get(f"{account_url}/ai/models/search",
+                         params={"task": "Text Generation", "per_page": 100, "page": page},
+                         headers={"Authorization": f"Bearer {api_key}"}, timeout=30)
+        resp.raise_for_status()
+        batch = resp.json().get("result", [])
+        names += [m["name"] for m in batch]
+        if len(batch) < 100:
+            return sorted(names)
+        page += 1
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--filter", default="", help="comma-separated substrings to keep (case-insensitive)")
@@ -32,7 +50,10 @@ def main() -> int:
             continue
         client = OpenAI(base_url=os.path.expandvars(gen["base_url"]), api_key=api_key, max_retries=0, timeout=30)
         try:
-            ids = sorted(m.id for m in client.models.list().data)
+            if "api.cloudflare.com" in gen["base_url"]:
+                ids = cloudflare_text_models(os.path.expandvars(gen["base_url"]), api_key)
+            else:
+                ids = sorted(m.id for m in client.models.list().data)
         except Exception as exc:  # some providers (e.g. Cloudflare) have no /models endpoint
             print(f"{gen['base_url']}: cannot list models ({type(exc).__name__}: {str(exc)[:80]})")
             continue
