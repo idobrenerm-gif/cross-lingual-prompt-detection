@@ -66,3 +66,37 @@ generators:
     params:
       temperature: 1.0
       max_tokens: 1024
+
+  # Candidate generators for task b7 (smoke test of Hebrew quality, D-026/D-027).
+  # Disabled by default; run them with --generators mistral,qwen.
+  # Model ids: check with python -m src.utils.list_models, then pin
+  # expected_model to the version the API reports in the smoke run.
+  mistral:
+    enabled: false
+    provider: openai_compatible
+    base_url: https://api.mistral.ai/v1
+    api_key_env: MISTRAL_API_KEY
+    model: mistral-medium-latest
+    expected_model: null
+    # Free tier: 1 request per second.
+    max_workers: 1
+    min_interval_seconds: 1.2
+    timeout_seconds: 120
+    params:
+      max_tokens: 1024
+
+  qwen:
+    enabled: false
+    provider: openai_compatible
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    # Fill in the Qwen id listed by src.utils.list_models (Groq names change).
+    model: null
+    expected_model: null
+    # Free tier: 30 requests per minute, 1,000 per day.
+    max_workers: 1
+    min_interval_seconds: 2.5
+    timeout_seconds: 120
+    params:
+      max_tokens: 4096
+

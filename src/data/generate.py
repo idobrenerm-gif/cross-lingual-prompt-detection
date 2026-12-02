@@ -63,7 +63,13 @@ CONDITIONS = ("he_prompt", "en_suffix")
 ABLATION_CONDITIONS = ("he_prompt_no_lang",)
 FINAL_PUNCTUATION = (".", "?", "!")
 NORMAL_FINISH = {"stop", "STOP", "end_turn"}
-SDK_PACKAGES = {"azure_openai": "openai", "gemini": "google-genai", "anthropic": "anthropic"}
+SDK_PACKAGES = {
+    "azure_openai": "openai",
+    "openai_compatible": "openai",
+    "gemini": "google-genai",
+    "anthropic": "anthropic",
+}
+THINK_BLOCK = re.compile(r"<think>.*?</think>\s*", re.DOTALL)
 
 HEBREW = re.compile(r"[א-ת]")
 LATIN = re.compile(r"[A-Za-z]")
@@ -184,7 +190,7 @@ def sample_id(prompt_id: str, condition: str, generator: str, replicate: int) ->
 
 def generator_settings(generator: dict) -> dict:
     """The settings that define a generator's output (no worker or rate limits)."""
-    keys = ("provider", "model", "deployment_env", "expected_model", "params")
+    keys = ("provider", "model", "base_url", "deployment_env", "expected_model", "params")
     return {k: generator.get(k) for k in keys}
 
 
@@ -250,6 +256,43 @@ def build_caller(generator: dict) -> CallModel:
                     "response_id": resp.id,
                     "system_fingerprint": resp.system_fingerprint,
                     "refusal": choice.message.refusal,
+                },
+            }
+
+        return call
+
+    if provider == "openai_compatible":
+        # Any OpenAI-compatible chat API (e.g. Mistral, Groq): base URL and the
+        # name of the key variable come from the config.
+        from openai import OpenAI
+
+        model = generator.get("model")
+        if not model:
+            raise ValueError(
+                f"{provider}: set 'model' in the config (list ids with python -m src.utils.list_models)"
+            )
+        client = OpenAI(
+            base_url=generator["base_url"],
+            api_key=os.environ[generator["api_key_env"]].strip(),
+            max_retries=0,
+            timeout=timeout,
+        )
+
+        def call(messages: list[dict]) -> dict:
+            resp = client.chat.completions.create(model=model, messages=messages, **params)
+            choice = resp.choices[0]
+            raw = choice.message.content or ""
+            # Some open reasoning models put their reasoning inline; keep the answer only.
+            text = THINK_BLOCK.sub("", raw).strip()
+            return {
+                "text": text,
+                "finish_reason": choice.finish_reason,
+                "returned_model": resp.model,
+                "usage": resp.usage.model_dump(mode="json") if resp.usage else {},
+                "provider_meta": {
+                    "base_url": generator["base_url"],
+                    "response_id": resp.id,
+                    "think_block_removed": text != raw.strip(),
                 },
             }
 

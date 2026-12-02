@@ -273,3 +273,33 @@ def test_template_file_matches_d024():
     assert g.build_prompt(item, "en_suffix", t).endswith("Answer in Hebrew.")
     assert "ענה" not in g.build_prompt(item, "he_prompt_no_lang", t)
 
+
+
+def test_openai_compatible_caller_strips_think_block(monkeypatch):
+    """The OpenAI-compatible provider (b7: Mistral, Groq) keeps only the answer."""
+    import types
+
+    import openai
+
+    from src.data import generate
+
+    class FakeCompletions:
+        def create(self, model, messages, **params):
+            msg = types.SimpleNamespace(content="<think>reasoning</think>\nתשובה קצרה.")
+            choice = types.SimpleNamespace(message=msg, finish_reason="stop")
+            return types.SimpleNamespace(choices=[choice], model="served-model-1", id="r1", usage=None)
+
+    class FakeClient:
+        def __init__(self, **kwargs):
+            self.chat = types.SimpleNamespace(completions=FakeCompletions())
+
+    monkeypatch.setattr(openai, "OpenAI", FakeClient)
+    monkeypatch.setenv("FAKE_KEY", "x")
+    call = generate.build_caller({
+        "provider": "openai_compatible", "base_url": "https://example.invalid/v1",
+        "api_key_env": "FAKE_KEY", "model": "some-model", "params": {"max_tokens": 10},
+    })
+    out = call([{"role": "user", "content": "שאלה"}])
+    assert out["text"] == "תשובה קצרה."
+    assert out["returned_model"] == "served-model-1"
+    assert out["provider_meta"]["think_block_removed"] is True
