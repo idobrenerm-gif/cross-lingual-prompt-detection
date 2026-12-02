@@ -303,3 +303,11 @@ def test_openai_compatible_caller_strips_think_block(monkeypatch):
     assert out["text"] == "תשובה קצרה."
     assert out["returned_model"] == "served-model-1"
     assert out["provider_meta"]["think_block_removed"] is True
+
+
+def test_access_errors_stop_the_generator():
+    from src.data import generate
+
+    assert generate.is_access_error(Exception("Error code: 402 - You need a subscription"))
+    assert generate.is_access_error(Exception("Error code: 401 - invalid key"))
+    assert not generate.is_access_error(Exception("Error code: 429 - rate limit"))

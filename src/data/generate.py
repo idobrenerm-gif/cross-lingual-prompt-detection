@@ -95,6 +95,17 @@ class QuotaExhausted(StopGenerator):
 DAILY_QUOTA = re.compile(r"per\s*day", re.IGNORECASE)
 
 
+class AccessDenied(StopGenerator):
+    """The account has no access (bad key, no subscription); retrying cannot help."""
+
+
+ACCESS_DENIED = re.compile(r"Error code: (401|402|403)\b")
+
+
+def is_access_error(exc: Exception) -> bool:
+    return bool(ACCESS_DENIED.search(str(exc)))
+
+
 def is_daily_quota_error(exc: Exception) -> bool:
     text = str(exc)
     return ("429" in text or "RESOURCE_EXHAUSTED" in text) and bool(DAILY_QUOTA.search(text))
@@ -426,6 +437,8 @@ def generate_one(
             message = _mask_secrets(f"{type(exc).__name__}: {exc}")
             if is_daily_quota_error(exc):
                 raise QuotaExhausted(f"{generator_key}: daily quota used up: {message[:300]}") from None
+            if is_access_error(exc):
+                raise AccessDenied(f"{generator_key}: no access: {message[:300]}") from None
             error = message[:500]
         attempts.append({
             "attempt": n,
