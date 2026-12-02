@@ -1,0 +1,131 @@
+"""Sample the 200 pilot prompts to translate into Hebrew (task b3).
+
+Usage (from the repo root):
+    python -m src.data.translation_sample
+
+Reads the b1 candidate pool, drops flagged and time-sensitive prompts, and
+draws a fixed-seed sample per task type (see configs/translation.yaml).
+Review groups are assigned here, before any translation exists, so the
+hand-checked prompts cannot be picked by how their translations look.
+
+Writes:
+- data/processed/b3_prompts_en.jsonl        the sampled English prompts
+- results/metrics/b3_sample_counts.json     pool and sample counts
+"""
+
+from __future__ import annotations
+
+import json
+import random
+import re
+from collections import Counter
+from pathlib import Path
+
+import yaml
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+CONFIG_PATH = REPO_ROOT / "configs" / "translation.yaml"
+CANDIDATES_PATH = REPO_ROOT / "data" / "processed" / "prompt_candidates.jsonl"
+SAMPLE_PATH = REPO_ROOT / "data" / "processed" / "b3_prompts_en.jsonl"
+COUNTS_PATH = REPO_ROOT / "results" / "metrics" / "b3_sample_counts.json"
+
+# Simple on purpose: it catches explicit time words only, not facts that
+# happen to change over time.
+TIME_SENSITIVE = re.compile(
+    r"\b(current(ly)?|today|right now|latest|this year|recent(ly)?|nowadays)\b",
+    re.IGNORECASE,
+)
+
+KEPT_FIELDS = ("source", "source_id", "split", "category", "task_type")
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    with path.open(encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def write_jsonl(records: list[dict], path: Path) -> None:
+    """Write through a temp file, so an interrupted run keeps the old file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    with tmp.open("w", encoding="utf-8", newline="\n") as f:
+        for record in records:
+            f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    tmp.replace(path)
+
+
+def load_config(path: Path = CONFIG_PATH) -> dict:
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def is_eligible(candidate: dict) -> bool:
+    return not candidate["flag_any"] and not TIME_SENSITIVE.search(candidate["prompt"])
+
+
+def sample_prompts(candidates: list[dict], settings: dict) -> list[dict]:
+    """Draw the sample. The result does not depend on the candidates' order."""
+    sample = []
+    for task_type, size in settings["per_task_type"].items():
+        pool = sorted(
+            (c for c in candidates if c["task_type"] == task_type and is_eligible(c)),
+            key=lambda c: (c["source"], c["source_id"]),
+        )
+        if len(pool) < size:
+            raise ValueError(f"{task_type}: need {size} prompts, only {len(pool)} eligible")
+        # One generator per task type: changing one size leaves the others as is.
+        rng = random.Random(f"{settings['seed']}-{task_type}")
+        drawn = rng.sample(pool, size)
+
+        # The draw order is random, so consecutive slices are random groups.
+        groups = [
+            name
+            for name, sizes in settings["review_groups"].items()
+            for _ in range(sizes[task_type])
+        ]
+        if len(groups) > size:
+            raise ValueError(f"{task_type}: review groups need more than {size} prompts")
+        groups += [None] * (size - len(groups))
+
+        for candidate, group in zip(drawn, groups):
+            record = {"prompt_id": f"{candidate['source']}-{candidate['source_id']}"}
+            record.update({field: candidate[field] for field in KEPT_FIELDS})
+            record["source_prompt_en"] = candidate["prompt"]
+            record["review_group"] = group
+            sample.append(record)
+    return sample
+
+
+def count_summary(candidates: list[dict], sample: list[dict], settings: dict) -> dict:
+    unflagged = [c for c in candidates if not c["flag_any"]]
+    eligible = [c for c in candidates if is_eligible(c)]
+    return {
+        "seed": settings["seed"],
+        "candidates": len(candidates),
+        "unflagged": len(unflagged),
+        "time_sensitive_dropped": len(unflagged) - len(eligible),
+        "eligible_per_task_type": dict(sorted(Counter(c["task_type"] for c in eligible).items())),
+        "sampled": len(sample),
+        "sampled_per_task_type_and_source": dict(
+            sorted(Counter(f"{r['task_type']}/{r['source']}" for r in sample).items())
+        ),
+        "review_groups": dict(
+            sorted(Counter(r["review_group"] or "none" for r in sample).items())
+        ),
+    }
+
+
+def main() -> None:
+    settings = load_config()["sample"]
+    candidates = read_jsonl(CANDIDATES_PATH)
+    sample = sample_prompts(candidates, settings)
+    write_jsonl(sample, SAMPLE_PATH)
+
+    summary = count_summary(candidates, sample, settings)
+    COUNTS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(summary, indent=2)
+    COUNTS_PATH.write_text(text + "\n", encoding="utf-8", newline="\n")
+    print(text)
+
+
+if __name__ == "__main__":
+    main()
