@@ -42,9 +42,14 @@ def github_models(api_key: str) -> list[str]:
 
     req = urllib.request.Request("https://models.github.ai/catalog/models",
                                  headers={"Authorization": f"Bearer {api_key}",
-                                          "Accept": "application/vnd.github+json"})
+                                          "Accept": "application/vnd.github+json",
+                                          "X-GitHub-Api-Version": "2022-11-28"})
     with urllib.request.urlopen(req, timeout=30) as resp:
-        catalog = json.load(resp)
+        body = resp.read()
+    try:
+        catalog = json.loads(body)
+    except ValueError:
+        raise RuntimeError(f"catalog is not JSON (status {resp.status}, {len(body)} bytes): {body[:120]!r}")
     return sorted(f"{m['id']}  [{m.get('rate_limit_tier', '?')}]" for m in catalog)
 
 
