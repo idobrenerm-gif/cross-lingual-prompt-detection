@@ -133,3 +133,32 @@ generators:
     params:
       max_tokens: 1024
 
+  # NVIDIA build.nvidia.com free trial endpoints (research report, 2026-12-02).
+  # Free, no card; rate limit about 40 requests per minute (not in official docs).
+  # Free endpoints can be retired without notice: generate in one go and keep
+  # the raw records. Both are reasoning models, so leave room for hidden tokens.
+  glm:
+    enabled: false
+    provider: openai_compatible
+    base_url: https://integrate.api.nvidia.com/v1
+    api_key_env: NVIDIA_API_KEY
+    model: z-ai/glm-5.3-flash
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1.6
+    timeout_seconds: 180
+    params:
+      max_tokens: 4096
+
+  minimax:
+    enabled: false
+    provider: openai_compatible
+    base_url: https://integrate.api.nvidia.com/v1
+    api_key_env: NVIDIA_API_KEY
+    model: minimaxai/minimax-m3.1-flash
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1.6
+    timeout_seconds: 180
+    params:
+      max_tokens: 4096
