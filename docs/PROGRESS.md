@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Ido — Long-answer pilot (500 characters, D-033; pull request 7)
+- 100 balanced prompts x 2 conditions x 2 generators, 400 of 400 ok, no truncation; 3 Nemotron answers over 500 characters. Results: `results/metrics/b5_long.md`, `results/metrics/b5_long_bert.md` (DictaBERT, max length 256, batch 8; `bert_cv.py` now frees GPU memory between folds after an MPS out-of-memory error).
+- `gpt-5-mini` did not use the extra room: mean 193 (Hebrew prompt) vs 182 (English prompt) characters, up from about 155 at 280; small length gap (p = 0.03). AUC: artifacts 0.50, TF-IDF characters 0.56 [0.50, 0.62], TF-IDF words 0.54, DictaBERT 0.51 [0.47, 0.54].
+- Nemotron: 275 vs 228 characters (p < 1e-7). AUC: artifacts 0.62 [0.57, 0.66], TF-IDF characters 0.57, DictaBERT 0.54 [0.50, 0.58].
+- Transfer: TF-IDF words trained on Nemotron and tested on `gpt-5-mini` reached 0.59 [0.53, 0.67]; with 100 prompts and many comparisons this may be chance; to be checked on the full data.
+- Reading: longer limits do not create a clear text signal beyond length; the picture is the same as in the 280-character pilot.
+
 ## 2026-12-02 — Ido — b5 follow-up: ablation and first DictaBERT run (pull request 7)
 - Ablation H- (Hebrew prompt without "ענה בעברית", D-022 form), 200 prompts x 2 generators, 400 of 400 ok; run with the new `--conditions he_prompt_no_lang` option. Compared with the pilot's English-prompt answers (`results/metrics/b5_ablation.md`).
   - `gpt-5-mini`: still no signal (all AUCs 0.49-0.51); answers stay in Hebrew (2 of 200 without Hebrew).
