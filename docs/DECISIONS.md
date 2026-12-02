@@ -239,3 +239,10 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 - Status: Active (pilot only); the main setup of D-022/D-024 (280 characters) is unchanged
 - Decision: Before b6, run a long-answer pilot: the first 100 prompts of the b5 pilot input, balanced by task type (34 open QA, 33 brainstorm, 33 short writing; `data/processed/b5_long_inputs.jsonl`), both generators, both main conditions, with the D-024 wording except that the length limit is 500 characters (`configs/prompt_template_500.yaml`, run name `b5_long`). Analysed with the same pilot analysis and DictaBERT grouped CV.
 - Why: in the b5 pilot (about 150-character answers) no method found a signal for `gpt-5-mini`, and for Nemotron only length. Longer answers leave more room for structure and wording, where a trace of the prompt language is most likely. The lecturer suggests short (tweet-like) answers, so a long setting would be reported as a variation, not as a replacement.
+
+## D-034 — b6: scale up to the full data with the main setup; Russian later
+- Date: 2026-12-02
+- By: both (stated by Ido as a joint decision of Ido and Oren on 2026-12-02)
+- Status: Active
+- Decision: After the pilots (b5, ablation, long answers; `docs/PROGRESS.md`), go ahead with the full dataset (c1, c2) in the main setup: D-024 wording, 280 characters, two generators (D-031). If time allows, add a Russian-prompt variation afterwards (English prompts translated into Russian with the b3 rules, a 30-prompt hand check by Russian-speaking friends, run on a subset). Arabic is not planned (no checker available).
+- Why: the pilots show no text signal for `gpt-5-mini` and a length signal for Nemotron on 200 prompts; the full data narrows the confidence intervals (about ±0.04 to about ±0.015), gives the BERT judge enough training data, and is required for the interim presentation. Longer answers did not change the picture. Nemotron stays: changing a generator because of its result would bias the study; the length signal is reported and analysed (length-controlled analysis to be added).

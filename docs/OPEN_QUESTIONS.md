@@ -7,7 +7,6 @@ Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 
 ## Open
 - [2026-12-02, Ido] Oren to confirm D-033 (long-answer pilot with a 500-character limit, 100 prompts, both generators). — owner: Oren
-- [2026-12-02, Ido] b6: after the pilot (no signal for `gpt-5-mini`, only a length signal for Nemotron; `results/metrics/b5_pilot.md`), scale up as planned (c1/c2), change the setup first, or both? Update (Ido, 2026-12-02): the ablation and the first DictaBERT run give the same picture (`docs/PROGRESS.md`). — owner: both
 - [2026-12-02, Ido] Oren to confirm D-032 (the pilot runs on both generators, not on `gpt-5-mini` only as in D-030). — owner: Oren
 - [2026-12-01, Ido] Oren to confirm D-025 (classification as a fourth task type). If it is confirmed: re-run b1 with classification, and decide how the pilot sample (67/67/66 from b3) adds classification prompts (e.g. 50 per type). — owner: Oren
 - [2026-12-01, Oren's Claude] Ask the lecturer about D-024? Item 2.2 of `docs/LECTURER_SPEC.md` asks for the "generate response in Hebrew" suffix only in the English form. D-024 adds "ענה בעברית" to the main Hebrew form too, and the form without it runs only on a subset (the ablation). D-024 is active; the question is whether the lecturer accepts this change, or wants the form without it on all prompts. — owner: both
@@ -32,6 +31,7 @@ Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 - [2026-11-30, Ido] Which LICENSE for the repo (required by the submission guide; e.g. MIT)? — owner: both
 
 ## Resolved
+- [2026-12-02, Ido] b6: after the pilot (no signal for `gpt-5-mini`, only a length signal for Nemotron; `results/metrics/b5_pilot.md`), scale up as planned (c1/c2), change the setup first, or both? Update (Ido, 2026-12-02): the ablation and the first DictaBERT run give the same picture (`docs/PROGRESS.md`). — Resolved on 2026-12-02: D-034.
 - [2026-12-02, Oren] Ido: run the full b3 translation (200 prompts) on your Claude plan, following `docs/B3_TRANSLATION_RUN.md`, and tell Oren when the hand-check sheet is ready. — Done by Ido on 2026-12-02: 200 of 200 translated, sheet ready.
 - [2026-11-27, Ido] Which generators exactly (e.g. GPT, Claude, Gemini; which pinned versions), and which ones are held out for the cross-generator test? Options compared for the joint session (2026-12-01, Ido): `docs/MO... — Resolved on 2026-12-02: D-031 (generators), D-026 (Claude translates, not a generator).
 - [2026-11-30, Ido] Claude is not covered by any free or student route (Claude in Microsoft Foundry is unavailable on Azure for Students). Pay for Anthropic credits, or replace the third generator with a model paid from... — Resolved on 2026-12-02: D-031 (generators), D-026 (Claude translates, not a generator).

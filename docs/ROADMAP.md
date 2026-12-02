@@ -74,7 +74,7 @@ Status: `todo` / `done`.
 | b3 | todo | Oren | 2026-12-01 | Pilot | Translate 200 prompts and hand-check 30 |
 | b4 | todo | Ido | 2026-12-01 | Pilot | Write the generation script that logs everything |
 | b5 | done | Ido | 2026-12-01 | Pilot | Run the pilot and check for a signal |
-| b6 | todo | Both | 2026-12-02 | Pilot | Decide next steps from the pilot |
+| b6 | done | Both | 2026-12-02 | Pilot | Decide next steps from the pilot |
 | b7 | done | Ido | 2026-12-02 | Pilot | Choose the second generator (smoke tests of 20 free models; Nemotron 3.5 Super chosen, D-031) |
 | b8 | done | Ido | 2026-12-02 | Pilot | Smoke-test more free candidates (NVIDIA, Cloudflare; folded into b7) |
 | c1 | todo | Oren | 2026-12-03 | Building the dataset | Build and translate the final prompt list |
