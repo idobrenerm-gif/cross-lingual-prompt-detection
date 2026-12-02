@@ -252,14 +252,17 @@ generators:
       max_tokens: 4096
 
   nemotron:
-    enabled: false
+    # Generator 2 (D-031).
+    enabled: true
     provider: openai_compatible
-    # NVIDIA family; Nemotron Hebrew translation score is weak.
+    # NVIDIA family. Weak leaderboard translation score, but the best Hebrew in the b7 smoke test.
     base_url: https://integrate.api.nvidia.com/v1
     api_key_env: NVIDIA_API_KEY
     model: nvidia/nemotron-3.5-super-vl-120b-a12b
-    expected_model: null
-    max_workers: 1
+    # The API serves this internal id (seen in the b7 smoke test, 2026-12-02).
+    expected_model: private/nvidia/nemotron-3.5-super-120b-a12b
+    # 4 parallel calls stay under the ~40 requests/minute trial limit.
+    max_workers: 4
     min_interval_seconds: 1.6
     timeout_seconds: 300
     params:
