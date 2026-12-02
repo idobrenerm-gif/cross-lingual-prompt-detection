@@ -16,17 +16,19 @@ from src.data.generate import CONFIG_PATH
 
 
 def cloudflare_text_models(base_url: str, api_key: str) -> list[str]:
-    """Cloudflare has no /models endpoint; use its model search API instead."""
-    import httpx
+    """Cloudflare has no /models endpoint; use its model search API instead (stdlib only)."""
+    import json
+    import urllib.parse
+    import urllib.request
 
     account_url = base_url.split("/ai/")[0]
     names, page = [], 1
     while True:
-        resp = httpx.get(f"{account_url}/ai/models/search",
-                         params={"task": "Text Generation", "per_page": 100, "page": page},
-                         headers={"Authorization": f"Bearer {api_key}"}, timeout=30)
-        resp.raise_for_status()
-        batch = resp.json().get("result", [])
+        query = urllib.parse.urlencode({"task": "Text Generation", "per_page": 100, "page": page})
+        req = urllib.request.Request(f"{account_url}/ai/models/search?{query}",
+                                     headers={"Authorization": f"Bearer {api_key}"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            batch = json.load(resp).get("result", [])
         names += [m["name"] for m in batch]
         if len(batch) < 100:
             return sorted(names)
