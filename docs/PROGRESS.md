@@ -4,6 +4,11 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Oren — c1 translation hand check: rows 1-10 done
+- Hand check of the c1 translations (D-035), same process as b3 (`results/metrics/b3_translation_review.md`): Oren reads only the English and the Hebrew of each row, without the automatic flags or Claude's notes, and writes "good" or a comment; Claude copies it into `data/samples/c1_review_check_1.csv`.
+- Rows 1-10 (all open QA): 10 of 10 good.
+- Next: rows 11-30 (brainstorm, short writing), then the summary in `results/metrics/c1_translation_review.md`.
+
 ## 2026-12-02 — Ido (with Oren) — c1 done; c2 batch 1 checked; full c2 run overnight
 - Ido and Oren worked on this together; Oren agrees with everything in this session's entries (c1 settings D-035, the pilot summary, the merges and the c2 plan), as stated by Ido.
 - Merged pull request 8 (`ido/c1-prompt-list`: c1 sampling code, 1,500 prompts and translations) and pull request 9 (pilot figures) into `main`. c1 marked done on the board and in this file's roadmap mirror; b3 and b4, done on the board earlier, are now marked done here too.
