@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Ido — b7 smoke-test code ready; LLM judge is Gemini only
+- Ido decided (for both): the zero/few-shot LLM judge is Gemini only. Generators 2 and 3 wait for the b7 smoke test of Mistral Medium and Qwen (Groq).
+- Branch `ido/b7-smoke-generators`: new `openai_compatible` provider in `src/data/generate.py` (base URL and key variable from the config; removes inline `<think>` blocks and logs that it did), disabled `mistral` and `qwen` entries in `configs/generation.yaml`, `MISTRAL_API_KEY` and `GROQ_API_KEY` in `.env.example`, and `src/utils/list_models.py` to list model ids. 29 of 29 tests pass; a dry run builds the 20 prompts (10 b2 prompts x 2 conditions, D-024 wording).
+- Not run: the cloud session cannot reach the Mistral or Groq APIs and has no keys. Ido runs the smoke test on his Mac.
+- Next: run b7, read the 40 answers, decide generators 2 and 3 (DECISIONS.md).
+
 ## 2026-12-01 — Ido — Model roles partly decided (D-026 to D-029)
 - Ido (for both): one model per role (D-026); Claude translates through Claude Code and is not a generator; open generators allowed if their Hebrew is good (D-027, updates D-017); one joint BERT judge (D-028); pilot balance 67/67/66 confirmed (D-029). Dates on the board do not change.
 - Still open: the generators besides `gpt-5-mini`, and the LLM judges. Gemini can be used where no API is needed (Oren has Google AI Pro); its free API tier is too small for generation.
