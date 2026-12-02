@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Oren — Claude Code translation ready, not run yet (task b3, in progress)
+- Following D-026, `src/data/translate_prompts.py --model claude` translates through Claude Code (`claude -p`) on Oren's plan, using `claude-opus-5-5` at medium effort. Branch `oren/b3-translation`.
+- Each call runs in an empty folder, with no tools, personal settings, CLAUDE.md, plugins, hooks, MCP servers or saved session. Any ANTHROPIC_* variable is removed first, so an API key is never used. Each record saves the full system prompt and message, the model name and Claude Code version reported back, and the session id. The run stops with an error if Claude Code reports a different model. Claude Code does not expose temperature or seed, so repeated runs can give different translations.
+- The instruction is the same as version 2 (DictaLM trial 2). Claude Code takes one message, so the three example translations are in the system prompt.
+- Checked: 24 of 24 tests pass (with a fake Claude Code; no real call). The settings of the DictaLM trials still match their saved records. A test call reached Claude Code, but the sign-in had expired, so no prompt was translated.
+- Next: Oren signs in to Claude Code (`claude auth login`) and approves the prompt; then run the 10 trial prompts, Oren reviews them, and only then translate all 200.
+
 ## 2026-12-02 — Oren — No Kaggle GPU for the 24B trial (task b3, in progress)
 - Oren asked to run the trial again with a GPU, so both DictaLM models could translate the same 10 prompts. When the GPU T4 x2 accelerator was selected in Chrome, Kaggle asked for identity verification through Persona (smartphone or webcam). Oren chose not to verify.
 - Nothing ran. Checked afterwards: the notebook accelerator is still None, and there is no active session.
