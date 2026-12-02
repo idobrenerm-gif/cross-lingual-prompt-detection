@@ -3,8 +3,8 @@
 Each source prompt is sent in two main conditions (D-017, wording from D-024):
 - he_prompt: the Hebrew translation + the Hebrew length instruction + "ענה בעברית."
 - en_suffix: the English prompt + the English length instruction + "Answer in Hebrew."
-The ablation he_prompt_no_lang (the D-022 Hebrew form, without "ענה בעברית.") can be
-built with build_prompt, but is not part of the default run.
+The ablation he_prompt_no_lang (the D-022 Hebrew form, without "ענה בעברית.") is not
+part of the default run; generate it with --conditions he_prompt_no_lang.
 
 Every answer is saved as one JSONL record with what is needed to reproduce it:
 prompt id, condition, the exact prompt text and messages, the generator, the
@@ -139,8 +139,10 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def load_config(path: Path = CONFIG_PATH) -> dict:
+def load_config(path: Path = CONFIG_PATH, template: str | None = None) -> dict:
     config = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    if template:  # e.g. configs/prompt_template_500.yaml for the length variation
+        config["template_config"] = template
     template_path = REPO_ROOT / config["template_config"]
     config["template"] = yaml.safe_load(template_path.read_text(encoding="utf-8"))
     return config
@@ -521,8 +523,12 @@ def run(
     workers: int | None = None,
     callers: dict[str, CallModel] | None = None,
     sleep: Callable[[float], None] = time.sleep,
+    conditions: tuple[str, ...] = CONDITIONS,
 ) -> dict[str, dict]:
     config = config or load_config()
+    unknown = set(conditions) - set(CONDITIONS) - set(ABLATION_CONDITIONS)
+    if unknown:
+        raise SystemExit(f"unknown condition(s): {', '.join(sorted(unknown))}")
     items = read_jsonl(inputs)
     validate_inputs(items)
     if limit:
@@ -548,11 +554,11 @@ def run(
         jobs = [
             (item, condition, rep)
             for item in items
-            for condition in CONDITIONS
+            for condition in conditions
             for rep in range(config["replicates"])
             if done.get(sample_id(item["prompt_id"], condition, key, rep), {}).get("status") != "ok"
         ]
-        total = len(items) * len(CONDITIONS) * config["replicates"]
+        total = len(items) * len(conditions) * config["replicates"]
         print(f"[{key}] {total} samples, {total - len(jobs)} already ok, {len(jobs)} to generate")
 
         if dry_run:
@@ -654,6 +660,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--limit", type=int, help="use only the first N prompts")
     p.add_argument("--workers", type=int, help="override max_workers")
     p.add_argument("--dry-run", action="store_true", help="build prompts, call nothing")
+    p.add_argument("--template", help="prompt template file (default: the one in the config)")
+    p.add_argument("--conditions", default=",".join(CONDITIONS),
+                   help="comma-separated conditions (default: the two main ones; "
+                        "ablation: he_prompt_no_lang)")
 
     args = parser.parse_args(argv)
     if args.command == "build-inputs":
@@ -667,11 +677,12 @@ def main(argv: list[str] | None = None) -> int:
         inputs=args.inputs,
         run_name=args.run_name,
         generators=args.generators.split(",") if args.generators else None,
-        config=load_config(args.config),
+        config=load_config(args.config, args.template),
         output_root=args.output_root,
         limit=args.limit,
         dry_run=args.dry_run,
         workers=args.workers,
+        conditions=tuple(c.strip() for c in args.conditions.split(",") if c.strip()),
     )
     print(json.dumps(summary))
     return 1 if any(s.get("error") or s.get("stopped") for s in summary.values()) else 0
