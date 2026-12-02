@@ -68,13 +68,15 @@ Status: `todo` / `done`.
 | a2 | todo | Ido | 2026-11-30 | Getting started | Run the updated proposal deck through the lecturer's bot |
 | a3 | done | Oren | 2026-11-30 | Getting started | Confirm registration and submission date on Moodle |
 | a4 | done | Ido | 2026-11-29 | Getting started | Set up API keys and prepare the repo for code |
-| a5 | todo | Oren | 2026-12-02 | Getting started | Set up your own API keys (Oren) |
+| a5 | done | Oren | 2026-12-02 | Getting started | Set up your own API keys (Oren) |
 | b1 | done | Ido | 2026-11-30 | Pilot | Choose the prompt sources |
 | b2 | done | Ido | 2026-11-30 | Pilot | Hand-test the "answer in Hebrew" wording |
 | b3 | todo | Oren | 2026-12-01 | Pilot | Translate 200 prompts and hand-check 30 |
 | b4 | todo | Ido | 2026-12-01 | Pilot | Write the generation script that logs everything |
 | b5 | todo | Ido | 2026-12-01 | Pilot | Run the pilot and check for a signal |
 | b6 | todo | Both | 2026-12-02 | Pilot | Decide next steps from the pilot |
+| b7 | todo | Ido | 2026-12-02 | Pilot | Choose generators 2 and 3 for the full data (smoke tests: Mistral paid, Qwen rejected, Gemma 4 pending on 503s). Blocks c2 |
+| b8 | todo | Ido | 2026-12-02 | Pilot | Re-run the Gemma 4 smoke test (`--generators gemma`, run-name `b7_smoke`, on branch `ido/b7-smoke-generators`) |
 | c1 | todo | Oren | 2026-12-03 | Building the dataset | Build and translate the final prompt list |
 | c2 | todo | Ido | 2026-12-04 | Building the dataset | Generate all answers with three models |
 | c3 | todo | Ido | 2026-12-05 | Building the dataset | Clean the answers and split train/test |
@@ -95,8 +97,8 @@ Status: `todo` / `done`.
 | e9 | todo | Oren | 2026-12-11 | Interim presentation | Fix after feedback and upload the deck |
 | f1 | todo | Ido | 2026-12-15 | Models and experiments | Fully train DictaBERT |
 | f2 | todo | Ido | 2026-12-18 | Models and experiments | Train AlephBERT and a LoRA model |
-| f3 | todo | Oren | 2026-12-18 | Models and experiments | Test GPT and Claude as judges without training |
-| f4 | todo | Ido | 2026-12-20 | Models and experiments | Compare one joint classifier vs one per model |
+| f3 | todo | Oren | 2026-12-18 | Models and experiments | Test Gemini as an LLM judge without training |
+| f4 | todo | Ido | 2026-12-20 | Models and experiments | Train one joint BERT judge and report a score per generator |
 | f5 | todo | Ido | 2026-12-22 | Models and experiments | Test transfer across generator models |
 | f6 | todo | Oren | 2026-12-24 | Models and experiments | Variations: instruction placement, another source language |
 | f7 | todo | Ido | 2026-12-28 | Models and experiments | Statistical tests and a detectability score per model |
@@ -117,4 +119,4 @@ Status: `todo` / `done`.
 | h6 | todo | Both | 2027-01-25 | Repository submission | Final check: secrets, contributions, bot |
 | h7 | todo | Both | 2027-01-27 | Repository submission | Submit |
 
-<!-- status-sync: last synced 2026-12-01 -->
+<!-- status-sync: last synced 2026-12-02 -->

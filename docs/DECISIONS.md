@@ -145,3 +145,75 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 - Decision: The repo follows the folder layout of the lecturer's GitHub submission guide from now on (`src/` with `data/`, `models/`, `training/`, `evaluation/`, `utils/`; `notebooks/`; `data/` with `raw/`, `processed/`, `samples/`; `configs/`; `results/`; `visuals/`; `tests/`; root `requirements.txt`, `environment.yml`, `.env.example`). API keys live only in a local, git-ignored `.env`; `.env.example` documents the variable names with empty values, and a test enforces this.
 - Why: The submission guide requires this structure and forbids committed secrets; setting it up now avoids restructuring before submission (h1) and covers part of the final secrets check (h6).
 
+## D-021 — Prompt sources and filters
+- Date: 2026-12-01
+- By: both (proposed by Ido on 2026-11-30 in task b1, confirmed by Oren on 2026-12-01)
+- Status: Active, except the kept task types: Superseded by D-025 (proposed by Ido, waiting for Oren)
+- Decision: Source prompts come from no_robots and Dolly. Kept task types: open QA, brainstorm, short writing. Prompts have at most 300 characters and their human reference answers at most 500 characters. The other b1 filters are in `src/data/prompt_sources.py`. Dropping flagged or time-sensitive prompts from the final list, and the task balance, are still open.
+- Why: Covers several task types with short answers and no reasoning, as the lecturer's specification asks (D-017).
+
+## D-022 — Fixed prompt wording
+- Date: 2026-12-01
+- By: both (proposed by Ido on 2026-11-30 in task b2, confirmed by Oren on 2026-12-01)
+- Status: Superseded by D-024
+- Decision: The English condition ends with `Keep the answer under 280 characters. Answer in Hebrew.` The Hebrew condition ends with the Hebrew length instruction only (`שמור על התשובה מתחת ל-280 תווים.`). Source of the wording: `configs/prompt_template.yaml`.
+- Why: The length instruction is in both conditions, so it is not a label cue. In the b2 hand test all 40 answers were in Hebrew, under 280 characters and without a preamble.
+
+## D-023 — Each team member creates and pays for their own API keys
+- Date: 2026-12-01
+- By: both (proposed by Ido on 2026-11-30, confirmed by Oren on 2026-12-01)
+- Status: Active
+- Decision: Ido and Oren each create their own API keys and cover their own usage. Keys are not shared. Whether to pay for Claude is not part of this decision and stays open.
+- Why: There is no course AI budget.
+
+## D-024 — Symmetric prompt wording: the Hebrew condition also says "answer in Hebrew"
+- Date: 2026-12-01
+- By: both (proposed by Ido, confirmed by Oren on 2026-12-01)
+- Status: Active. Supersedes D-022
+- Decision: Main conditions, as in the proposal deck (`slides/proposal.pdf`, Task slide):
+  - English condition E: `{English prompt} Keep the answer under 280 characters. Answer in Hebrew.` (unchanged from D-022)
+  - Hebrew condition H: `{Hebrew translation} שמור על התשובה מתחת ל-280 תווים. ענה בעברית.`
+  - Ablation H⁻ (the D-022 Hebrew form): `{Hebrew translation} שמור על התשובה מתחת ל-280 תווים.` It is run on a subset to measure the effect of the extra Hebrew instruction.
+  Source of the wording: `configs/prompt_template.yaml` (in `main` since pull request 4).
+- Why: In D-022 only the English condition carried a language instruction, so the classifier could learn the effect of the instruction itself rather than the prompt language. With the instruction in both conditions, the prompt language is the only planned difference. The old form stays as an ablation so the effect can be reported.
+
+## D-025 — Add classification as a fourth task type
+- Date: 2026-12-01
+- By: Ido (Oren to confirm; see `docs/OPEN_QUESTIONS.md`)
+- Status: Proposed. Supersedes the kept task types of D-021 once Oren confirms; the rest of D-021 stays
+- Decision: Kept task types: open QA, brainstorm, short writing and classification (as in the proposal deck, Data and appendix slides). Sources and the other filters stay as in D-021.
+- Why: The deck lists four task types to cover more of the lecturer's "task type" variation. The b1 code dropped classification because many reference answers are one or two words; the 280-character answers in our conditions are still short sentences, but this needs checking. b1 (`src/data/prompt_sources.py`) must be re-run to count the classification prompts, and the pilot sample (67/67/66 from b3) does not include them yet.
+
+## D-026 — One model per role; Claude translates, not generates
+- Date: 2026-12-01
+- By: both (stated by Ido for both on 2026-12-01)
+- Status: Active
+- Decision: The translator, each generator and each LLM judge are different models; no model has two roles. Claude is not a generator (no Anthropic API access). Claude translates the Hebrew-condition prompts, run through Claude Code (e.g. with subagents) on our own plan, not through the API; the exact Claude model and the translation instruction are saved with every translation. DictaLM 3.0 is not the translator (weak results in the b3 trials).
+- Why: A model that both translates and generates (or judges) could leave a shared trace that the classifier or judge picks up. Claude has no free API route, while the prompt count is small enough for Claude Code.
+
+## D-027 — Open models are allowed as generators (updates D-017)
+- Date: 2026-12-01
+- By: both (stated by Ido for both on 2026-12-01)
+- Status: Active. Updates the word "commercial" in D-017
+- Decision: Generators may be open-weight models, not only commercial ones, if their Hebrew output is good enough in a hand-checked smoke run. `gpt-5-mini` (Azure) stays a generator. The other generators are still open.
+- Why: The lecturer's text does not require commercial models (`docs/LECTURER_SPEC.md`), and the free routes for commercial non-OpenAI models are limited.
+
+## D-028 — One joint BERT judge for all generators
+- Date: 2026-12-01
+- By: both (stated by Ido for both on 2026-12-01)
+- Status: Active
+- Decision: The fine-tuned BERT judge is trained once, jointly on all generators (the lecturer's question 3.1). The per-generator detectability number is the joint judge's score on each generator's test subset. Training one judge per generator is not part of the plan; task f4 changes accordingly on the board.
+- Why: The lecturer asks for one of the two options, not a comparison; a joint judge needs less data per generator.
+
+## D-029 — Pilot task balance
+- Date: 2026-12-01
+- By: both (proposed by Oren, confirmed by Ido on 2026-12-01)
+- Status: Active
+- Decision: The pilot samples 67 open QA, 67 brainstorm and 66 short-writing prompts (as in the b3 sample). The final list (c1) is still open.
+
+## D-030 — Pilot with gpt-5-mini only; Gemini is the only LLM judge
+- Date: 2026-12-02
+- By: both (stated by Ido for both on 2026-12-02)
+- Status: Active
+- Decision: The pilot (b5) runs on `gpt-5-mini` only (`--generators gpt-5-mini`); it does not wait for the second generator. The zero/few-shot LLM judge (f3) is Gemini only. Generators 2 and 3 for the full data (c2) are chosen in b7. Only free routes are used (no pay-as-you-go).
+- Why: The pilot answers "is there a signal?" with one generator. b7 smoke test (2026-12-02): Mistral needs a paid plan; Qwen 3.8 27B (Groq) gave broken Hebrew, made-up facts and one English answer; Gemma 4 31B (AI Studio) gave good Hebrew in the two answers it returned, but the API returned 503 (high demand) for the rest.

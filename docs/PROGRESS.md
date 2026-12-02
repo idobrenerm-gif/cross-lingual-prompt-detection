@@ -4,6 +4,188 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Oren — b3 translations final: 28 of 30 good; one prompt translated again (task b3)
+- Oren changed row 3 (Nationwide) to good: it is a company, so keeping the name in English follows the rule. Final hand check: 28 of 30 good. The 2 issues: a transliterated place name (East County, row 13) and a word choice (row 29).
+- Name rule not changed. In the other three place names in the 200, the descriptive part was translated, so East County looks like a single case, and a change would mean translating all 200 again. It is recorded as a known issue.
+- `dolly-4926` (English note before the translation) was translated again on Oren's plan with the same settings, using a new `--redo` option that keeps the old translation and the reason in the record. The new translation has no flags. No other record changed. 25 of 25 tests pass.
+- Not changed: the gender error in `dolly-4116`.
+- Files on `oren/b3-translation`: `data/processed/b3_translations.jsonl`, `data/samples/b3_review_check_1.csv`, `results/metrics/b3_translation_review.md`.
+- Next: open the b3 pull request and mark b3 done on the board. b5 can use the translations.
+
+## 2026-12-02 — Oren — Hand check of 30 b3 translations: 27 good, 3 with issues (task b3, in progress)
+- Oren checked the 30 `check_1` translations from Ido's run: 27 good and 3 with issues, one per task type. None answered the prompt. Two issues are about names: one kept in English (Nationwide) and one transliterated (East County), which the instruction allows. The third is a word choice.
+- Outside the 30: one prompt has an English note before the translation (`dolly-4926`), and one has a gender error (`dolly-4116`). Neither was fixed.
+- Sheet and summary on `oren/b3-translation`: `data/samples/b3_review_check_1.csv` and `results/metrics/b3_translation_review.md`. Oren wrote the verdicts in chat, and Claude copied them into the sheet.
+- Open (Oren): accept the translations as they are, or change the name rule and translate all 200 again (then check the 30 `check_2` prompts). Also decide what to do with `dolly-4926`. Then open the b3 pull request and mark b3 done.
+
+## 2026-12-02 — Ido — 200 b3 prompts translated with Claude Code; hand-check sheet ready (task b3, in progress)
+- Ido's Claude ran `docs/B3_TRANSLATION_RUN.md` on Ido's Mac, with Claude Code signed in to Ido's Claude plan (`authMethod: claude.ai`). Branch `oren/b3-translation`, commit `14c07fa`. 24 of 24 tests passed before the run.
+- 200 of 200 prompts translated, all `status: ok`, all on the first attempt. Every record reports `server_model: claude-opus-5-5` and Claude Code `2.1.316`. All 200 share one settings hash (`48e11770e2ce071c`), which matches `configs/translation.yaml` on the branch. Run time: about 12.5 minutes (9.4 minutes of model time).
+- Automatic flags: `latin_text` 24, `question_mark_changed` 6, `missing_number` 5, `mostly_latin` 3, `too_long` 1, `added_line_breaks` 1, `wrapper_text` 0.
+- The one prompt flagged `too_long` / `added_line_breaks` (`dolly-4926`, "What are some common types of snake plants?") is not an answer, but Claude added an English note before the translation ("Snake plant in Hebrew: סנסיווריה, also called ..."), then the translated question on a new line. Not fixed, per the guide.
+- Hand-check sheet: `data/samples/b3_review_check_1.csv` (30 prompts, 10 per task type), empty.
+- Next: Oren fills in the sheet and closes b3.
+
+## 2026-12-02 — Oren — Claude trial approved; Ido will run the full translation (task b3, in progress)
+- Oren read the 10 Claude translations from trial 3 and approved them. The instruction and model stay as they are for the full run.
+- Agreed by Ido and Oren: Ido runs the translation of all 200 prompts on his Claude plan, because he has more Claude usage left. b3 stays Oren's task: Oren hand-checks the 30 check_1 prompts and closes it.
+- Step-by-step guide for Ido's Claude: `docs/B3_TRANSLATION_RUN.md`.
+- Next: Ido runs the guide and pushes `data/processed/b3_translations.jsonl` and the empty `data/samples/b3_review_check_1.csv` to `oren/b3-translation`; then Oren does the hand check.
+
+## 2026-12-02 — Oren — Claude translation trial on the 10 trial prompts (task b3, in progress)
+- Oren signed in to Claude Code with the Claude plan (no API key) and approved the instruction. Claude ran the 10 trial prompts with `claude-opus-5-5`. All 10 were translated on the first attempt, in about 51 seconds.
+- By Claude's reading, none of the 10 has a serious problem. Smaller issues: a word left out (row 4), "כאילו אתה אמא" (row 8), and a translated product name with an added word (row 10). Oren has not reviewed them yet. The only automatic flags were 2 `latin_text` flags, for names kept in English.
+- Files and notes: `results/experiment_logs/b3_trial_3_claude/` on branch `oren/b3-translation`. These outputs are not used as translations.
+- Next: Oren reviews the 10. If they are good, translate all 200, then Oren hand-checks the 30 check_1 prompts.
+
+## 2026-12-02 — Oren — Claude Code translation ready, not run yet (task b3, in progress)
+- Following D-026, `src/data/translate_prompts.py --model claude` translates through Claude Code (`claude -p`) on Oren's plan, using `claude-opus-5-5` at medium effort. Branch `oren/b3-translation`.
+- Each call runs in an empty folder, with no tools, personal settings, CLAUDE.md, plugins, hooks, MCP servers or saved session. Any ANTHROPIC_* variable is removed first, so an API key is never used. Each record saves the full system prompt and message, the model name and Claude Code version reported back, and the session id. The run stops with an error if Claude Code reports a different model. Claude Code does not expose temperature or seed, so repeated runs can give different translations.
+- The instruction is the same as version 2 (DictaLM trial 2). Claude Code takes one message, so the three example translations are in the system prompt.
+- Checked: 24 of 24 tests pass (with a fake Claude Code; no real call). The settings of the DictaLM trials still match their saved records. A test call reached Claude Code, but the sign-in had expired, so no prompt was translated.
+- Next: Oren signs in to Claude Code (`claude auth login`) and approves the prompt; then run the 10 trial prompts, Oren reviews them, and only then translate all 200.
+
+## 2026-12-02 — Oren — No Kaggle GPU for the 24B trial (task b3, in progress)
+- Oren asked to run the trial again with a GPU, so both DictaLM models could translate the same 10 prompts. When the GPU T4 x2 accelerator was selected in Chrome, Kaggle asked for identity verification through Persona (smartphone or webcam). Oren chose not to verify.
+- Nothing ran. Checked afterwards: the notebook accelerator is still None, and there is no active session.
+- So 24B cannot run on Oren's Kaggle account. The translator is decided in the joint talk (`docs/MODEL_ROLES_MEETING.md`).
+## 2026-12-02 — Ido — b7 smoke tests; pilot runs on gpt-5-mini only (D-030)
+- Smoke test on Ido's Mac, 10 b2 prompts x 2 conditions (`data/raw/generations/b7_smoke/`, branch `ido/b7-smoke-generators`): Mistral returned 402 (the free plan has no API access; we do not pay). Qwen 3.8 27B on Groq: 20 of 20 calls ok, but the Hebrew is weak (made-up words and facts, one answer fully in English, one refusal). Gemma 4 31B on AI Studio: good, correct Hebrew in 2 answers; it writes English reasoning in `<thought>` tags (the script now removes them); every other call got 503.
+- Code on the branch: the script stops a generator at once on 401/402/403 errors; it removes `<think>`/`<thought>` blocks. 31 of 31 tests pass.
+- Decided (D-030): pilot with `gpt-5-mini` only; Gemini is the only LLM judge. Board updated: b5 (one generator), b7 (now "choose generators 2 and 3"), f3 (Gemini judge), f4 (one joint judge, D-028).
+- Next: b3 translations, then b5; retry Gemma for b7 later.
+
+## 2026-12-02 — Ido — b4 marked done; Gemini disabled as a generator
+- b4 marked done on the board: the generation script was merged in pull request 4. Running it on real data is b5; choosing generators 2 and 3 is b7.
+- On branch `ido/b7-smoke-generators`: `gemini` set to `enabled: false` in `configs/generation.yaml` (Gemini is the LLM judge only, and its free tier allows 20 requests per day); fixed the outdated D-024 comment in `configs/prompt_template.yaml` (confirmed by Oren on 2026-12-01); `test_real_config_loads` now expects only `gpt-5-mini`. 29 of 29 tests pass.
+
+## 2026-12-02 — Ido — b7 smoke-test code ready; LLM judge is Gemini only
+- Ido decided (for both): the zero/few-shot LLM judge is Gemini only. Generators 2 and 3 wait for the b7 smoke test of Mistral Medium and Qwen (Groq).
+- Branch `ido/b7-smoke-generators`: new `openai_compatible` provider in `src/data/generate.py` (base URL and key variable from the config; removes inline `<think>` blocks and logs that it did), disabled `mistral` and `qwen` entries in `configs/generation.yaml`, `MISTRAL_API_KEY` and `GROQ_API_KEY` in `.env.example`, and `src/utils/list_models.py` to list model ids. 29 of 29 tests pass; a dry run builds the 20 prompts (10 b2 prompts x 2 conditions, D-024 wording).
+- Not run: the cloud session cannot reach the Mistral or Groq APIs and has no keys. Ido runs the smoke test on his Mac.
+- Next: run b7, read the 40 answers, decide generators 2 and 3 (DECISIONS.md).
+
+## 2026-12-01 — Ido — Model roles partly decided (D-026 to D-029)
+- Ido (for both): one model per role (D-026); Claude translates through Claude Code and is not a generator; open generators allowed if their Hebrew is good (D-027, updates D-017); one joint BERT judge (D-028); pilot balance 67/67/66 confirmed (D-029). Dates on the board do not change.
+- Still open: the generators besides `gpt-5-mini`, and the LLM judges. Gemini can be used where no API is needed (Oren has Google AI Pro); its free API tier is too small for generation.
+- Board: task f4 ("compare one joint classifier vs one per model") needs to change after D-028; not changed here.
+
+## 2026-12-01 — Oren — b1, b2 and b4 merged into main; D-024 confirmed
+- Ido approved the merges (confirmed by Oren). Merged b1 (pull request 2), b2 (3) and b4 (4), in this order. Claude opened pull requests 3 and 4 and merged all three from Oren's GitHub account, at Oren's request.
+- b4 had a new commit with the D-024 wording, so Claude asked Oren before merging it. Oren confirmed D-024, and it is now active. D-025 (classification) is still open.
+- Checked: `main` has exactly the same files as the version tested before the merge, and 28 of 28 tests pass on it (no API calls). A temporary copy of `main` with `oren/b3-translation` had no conflicts, and 43 of 43 tests passed.
+- The b4 smoke run used the D-022 wording, so the D-024 wording has not been run on real models yet.
+- A comment in `configs/prompt_template.yaml` still says that D-024 is waiting for Oren. It is out of date and should be fixed in the next code change.
+- No branches were deleted. b3 was not merged, and the board was not changed. Ido decides whether b4 is done on the board.
+- Next: the joint decision on model roles (`docs/MODEL_ROLES_MEETING.md`), D-025, and whether to ask the lecturer about D-024.
+
+## 2026-12-01 — Ido — Proposal deck updated after five review rounds; D-024 and D-025 proposed
+- Replaced `slides/proposal.pptx` and `slides/proposal.pdf` with the revised deck (5 content slides, a summary slide, appendices A–E; 19 slides). The PPTX is image-based (one picture per slide, speaker notes kept); an editable version can be exported from the deck's source in Claude.
+- Main changes in the deck: symmetric prompt templates (E, H, ablation H⁻), four task types, an artifacts-only baseline, a success rule (AUC at least 0.60 with the CI lower bound above 0.5, and a gain over the artifacts baseline of at least 0.05 with Holm correction across generators), a paired simulation of CI width and power for 225 prompts, a DictaBERT training recipe, a rights matrix for the sources, related work, risks and a budget slide.
+- Proposed D-024 (Hebrew condition also says "ענה בעברית") and D-025 (classification as a fourth task type); both wait for Oren. D-024 is implemented on `ido/b4-generation`.
+- Not changed: the choice of generators is still open (the deck says the other two generators are still being chosen).
+- Next: Oren confirms D-024 and D-025; re-run b1 if D-025 is confirmed.
+
+## 2026-12-01 — Oren — Both model summaries connected for the joint decision (nothing decided)
+- `docs/MODEL_ROLES_MEETING.md` is now the starting point for the talk. It includes the proposal from `docs/MODEL_OPTIONS.md` and shows where the two documents agree and differ. Ido's file was not changed.
+- Corrected the summary to match `docs/LECTURER_SPEC.md`: the lecturer does not say "commercial" (D-017 does) or ask for three generators, and leaves open whether to train one judge on all generators or one per generator.
+- Branches: `ido/prompt-sources` (b1, open pull request), `ido/b2-wording`, `ido/b4-generation` and `oren/b3-translation` are not in `main`. Trial merges of the b3 and b4 branches with `main`, and with each other, had no conflicts. The combined code was not tested. No branch was merged or deleted.
+- Next: Ido and Oren decide the model roles and the merge order. b3 is still in progress.
+
+## 2026-12-01 — Oren — Summary ready for the joint decision on model roles
+- Oren reports that Ido and Oren worked in parallel, each with their own Claude, and reached similar conclusions. They will make the final choice together, with one Claude. Ido's latest conclusions are not in the repo yet.
+- Added `docs/MODEL_ROLES_MEETING.md`: the requirements, findings, options, decisions to make and where the work is. Nothing in it is decided.
+- All of Oren's b3 work so far is pushed: the code, the 200 English prompts and both 12B trials are on `oren/b3-translation`. The 200 translations and the 30-prompt hand check are not done.
+- Next: Ido adds conclusions to the summary; then Ido and Oren decide and record the decisions. b3 continues after that.
+
+## 2026-12-01 — Ido — Generator options compared for the joint decision (nothing decided)
+- Wrote `docs/MODEL_OPTIONS.md`: what the lecturer asks for generators, the smoke-run findings, and the candidates for the second and third generator (Claude, Gemini Flash / Flash-Lite, Gemma 3 27B on AI Studio, Qwen3 8B on Ollama, non-OpenAI models sold by Azure), with cost and limits.
+- Ido's proposal for the session: pilot (b5) on `gpt-5-mini` only; check Azure quota for non-OpenAI models; otherwise Gemma 3 27B as the second generator; Qwen3 8B via Ollama as an optional third.
+- Next: Ido and Oren decide the generators, the judge setup (f4) and what to pay for, in one session, and log the decisions.
+
+## 2026-12-01 — Ido — Lecturer's specification saved verbatim; summary corrected
+- Found the lecturer's specification in Ido's mail: an email of 2026-11-12 (the repo had dated it 2026-11-27, the day we adopted it as D-017). Saved its full text in `docs/LECTURER_SPEC.md` and linked it from `README.md` and `docs/PROJECT.md`; that file wins where the summary differs.
+- Corrected `docs/PROJECT.md` to match it: the lecturer names "ChatGPT, Anthropic, etc." (not Google), asks for a detectability number per model, and leaves joint vs per-generator training as a question ("join ... or per generated model?") rather than asking to compare both. Our plan to compare both is now an open question (`docs/OPEN_QUESTIONS.md`).
+- Not changed: D-017 (decisions are append-only; its date refers to when we adopted the spec), and the "What the lecturer checks" table in `docs/ROADMAP.md`, which still lists the joint vs per-model check (f4) until we decide.
+
+## 2026-12-01 — Oren — Model roles and script access checked (nothing decided)
+- Oren asked about using GPT as the generator, Claude as the translator and Gemini as the judge. GPT alone does not meet the requirement for several generators (D-017, D-006). Logged in `docs/OPEN_QUESTIONS.md`.
+- Checked the official Anthropic and Google pages on using their plans from scripts. Google AI Pro and Ultra plans may include monthly credits for the Gemini API, which may help with the Gemini quota problem. Details, sources and what was not checked are in `docs/OPEN_QUESTIONS.md`.
+- No billing was set up, no model was called, and no code or data changed.
+- Next: Oren and Ido decide the roles and the Gemini route.
+
+## 2026-12-01 — Oren — Claude's role and LLM judges discussed (tasks b3 and f3, nothing decided)
+- Oren's position: if using Claude as a generator needs the paid API, leave it out as a generator. Oren also asked about an advanced Gemini model as a judge. Both are logged in `docs/OPEN_QUESTIONS.md` and wait for Ido.
+- No code or data changed.
+
+## 2026-12-01 — Oren — Trial 2 notes agreed, Claude considered as translator (task b3, in progress)
+- Oren agreed with Claude's notes on the second 12B trial (3 of 10 translations have serious problems). Oren saw the notes before answering, so this is not an independent review.
+- Oren asked whether Claude can translate the prompts. This is technically possible, but it depends on Claude's role in the project, so it is logged as an open question. Nothing was translated with Claude.
+- Checked: Claude Code 2.1.322 is installed on Oren's computer and has a non-interactive mode with a model option. Not checked: a real call, usage limits, or whether the model version can be fixed.
+- Next: Oren and Ido decide Claude's role and the translation model.
+
+## 2026-12-01 — Oren — Second 12B translation trial (task b3, in progress)
+- The same 10 prompts ran again on a Kaggle CPU session with instruction version 2. Claude downloaded the output from Kaggle at Oren's request. Files and notes: `results/experiment_logs/b3_trial_2_12b/` on branch `oren/b3-translation`. These outputs are not used as translations.
+- Better than trial 1: the problems in rows 1-3 are fixed, and rows 5 and 8 are no longer answered. By Claude's reading, serious problems remain in 3 of 10: a technical term translated word for word (row 6), a wrong instruction form and meaning (row 8), and an instruction that was replaced by the start of a review (row 10). Oren has not reviewed trial 2 yet.
+- The automatic flags did not identify these problems, so they cannot replace reading the translations.
+- Claude's recommendation: do not translate all 200 with 12B and this setup. The next model is an open question (see `docs/OPEN_QUESTIONS.md`).
+- Next: Oren reviews trial 2; Oren and Ido choose how to continue. b5 is still waiting for b3.
+
+## 2026-12-01 — Ido — Generation script and smoke run (task b4); Gemini free tier too small
+- Branch `ido/b4-generation` (based on `ido/b2-wording`, which holds `configs/prompt_template.yaml`); PR to `main` still to open.
+- `src/data/generate.py` (`python -m src.data.generate`): builds both conditions from the D-022 wording (adds "." to prompts without final punctuation), sends one fresh single-message chat per sample, and appends one JSONL record per answer to `data/raw/generations/<run-name>/<generator>.jsonl`. Each record holds the prompt id, task type, condition (= label), exact prompt text and messages, generator, requested model (Azure: the deployment name) and the version the API served, sampling settings, answer, finish reason, token usage (incl. reasoning tokens), every attempt with its error and latency, simple text checks (length, Hebrew and Latin letters, over 280, emoji), a settings hash, SDK version and the code commit.
+- Robustness (b2 notes): empty answers, token-limit or safety stops and API errors are retried (3 attempts, waits of 10/30/90 s) and every failed attempt is kept. Re-running the same command resumes and retries only failed or missing samples. Files made with other settings (model, sampling or wording) are never mixed. A generator stops at once if the API serves a model version other than the pinned one, or on a daily-quota error. Per-generator rate limits; `--dry-run` builds the prompts without calling anything; `--limit N` uses the first N prompts.
+- `build-inputs` joins the b3 English sample with the b3 translations (only `status: ok`). Until b3 is done, `data/samples/b4_smoke_inputs.jsonl` holds the 10 b2 prompts (Hebrew translated by Claude in b2).
+- `configs/generation.yaml`, pilot settings (Ido; Oren to confirm, see `docs/OPEN_QUESTIONS.md`): `gpt-5-mini` (Azure, pinned to `gpt-5-mini-2025-08-07`) and `gemini-4-hydrogen` (AI Studio, the b2 model); one answer per prompt, condition and generator; synchronous calls (batch APIs left for c2). Each model keeps its default sampling, pinned explicitly: `gpt-5-mini` rejects temperature and top_p, so only `reasoning_effort: medium` is set; Gemini uses temperature 1.0 (Google's recommendation for Gemini 3 models), thinking level high and a fixed seed. A disabled Claude entry is ready.
+- Smoke run on Ido's Mac (10 b2 prompts x 2 conditions x 2 models; output committed in `data/raw/generations/smoke/`):
+  - `gpt-5-mini`: 20 of 20 ok on the first attempt, served `gpt-5-mini-2025-08-07`, all in Hebrew, 60 to 243 characters, 4 to 14 s per call, about 400 reasoning tokens per short answer.
+  - Gemini: 1 of 20 ok (157 s). The others failed with `503 UNAVAILABLE` (high demand), one read timeout, and then `429 RESOURCE_EXHAUSTED`: the free tier allows only **20 requests per day** for `gemini-4-hydrogen`. The pilot needs 400 Gemini requests (200 prompts x 2), so the free tier cannot run it. The first version spent all 3 attempts per sample after the quota was used up; the script now stops the generator instead, and the timeout is 300 s.
+- Checked: 23 of 23 tests pass in `tests/test_generate.py` and `tests/test_secrets.py` (fake models, no API calls).
+- Next: decide the Gemini route (open question); then b5 runs the pilot on the b3 translations.
+
+## 2026-12-01 — Oren — Own API access and environment (task a5, key check passed)
+- Local environment: Python 3.13.2 in `.venv` (`environment.yml` says 3.11, which is not installed on Oren's computer). Installed `requirements.txt` from `oren/b3-translation`; 21 of 21 tests pass with pytest on that branch.
+- Azure for Students: Italy North is not allowed on Oren's subscription, so the Foundry project is in Poland Central (App Insights off in the creation form). Two university tag policies are set to `DoNotEnforce`; the project was created without adding tags.
+- Deployed `gpt-5-mini` version `2025-08-07` (Global Standard, 100K of 500K TPM, default guardrails). Turned off automatic version upgrades and confirmed the saved setting.
+- Budget on the subscription: USD 50 with an annual reset, and email alerts on actual cost at USD 25 and USD 50. No automatic actions.
+- Confirmed that each of us creates and pays for our own keys (D-023). Added a question for Ido about automatic upgrades on his deployment. Updated `docs/SETUP.md`.
+- Key check on Oren's computer (`python -m src.utils.check_api_keys`): Azure OpenAI OK (`gpt-5-mini-2025-08-07` answered), Google Gemini OK (28 models visible; this lists models and does not generate text), Anthropic SKIPPED (no key).
+- An earlier run failed: the Azure and Gemini keys were missing, and a link had been pasted as the Anthropic key, so the check sent the link to Anthropic. No API key was sent to the wrong provider. Before running the check, make sure each value is in the right field and unused fields are empty.
+- Next: Ido checks the upgrade policy on his deployment (see `docs/OPEN_QUESTIONS.md`); Oren marks a5 done on the board.
+
+## 2026-12-01 — Oren — First 12B translation trial, instruction changed (task b3, in progress)
+- Oren ran the 10-prompt trial with the 12B model on a Kaggle CPU session. The build, the download, the model server and the pipeline all worked. Speed: about 1.6 output tokens per second.
+- The model answered 3 of the 10 prompts instead of translating them. All 3 were instructions, and the `too_long` flag marked all 3. Oren also marked unnatural word order, a wrong tense, a space after a prefix, and added meaning. Oren has not commented on one prompt (row 4).
+- Likely cause: the request to translate was only in the system prompt. Instruction version 2 repeats it next to every prompt, adds three example translations (written by Claude, not from the prompt pool, Oren still has to check them) and makes the rules more specific. Temperature changed from 0.6 to 0.2. The changes were made together, so we cannot tell how much each one helps.
+- Trial output, Oren's comments and the findings: `results/experiment_logs/b3_trial_1_12b/` on branch `oren/b3-translation`. These outputs are not used as translations.
+- Checked: 22 of 22 tests pass, including a new test that the examples are not in the prompt pool. Not checked yet: whether version 2 fixes the problem. Trial 2 uses the same 10 prompts, so it can look better than the full run.
+- Next: Oren checks the three examples and runs trial 2 (12B, CPU). 24B has not run yet, so the model is still not chosen.
+
+## 2026-12-01 — Oren — CPU option for the translation trial (task b3, in progress)
+- Oren waited almost 4 hours for Kaggle and no cell ran. Other users report the same on Kaggle's forum (e.g. product-feedback/760923, with reports up to 30 November): T4 x2 sessions stay queued for hours, while two users report that CPU notebooks run right away. We found no official explanation or expected fix time.
+- The notebook now has a `DEVICE` setting. `"cpu"` (the default) needs no GPU and runs only the 12B model; `"gpu"` works as before, with both models. 24B is blocked on the CPU because its long reasoning could pass the 15-minute limit per request. The run log now also records the device and the number of CPU cores. The sample, models, instruction and sampling settings did not change. Branch `oren/b3-translation`.
+- A CPU trial tests the pipeline, the instruction and the 12B translations. It does not compare the two candidates, so the model question stays open.
+- Checked: the settings and machine checks with fake hardware, a dry run of the display and save cells, no undefined names, and 21 of 21 tests pass. Not checked yet: the real CPU build, memory, speed and the translations.
+- Next: Oren runs the 12B trial on a Kaggle CPU session. 24B still needs a GPU.
+
+## 2026-12-01 — Oren — Translation notebook also runs on Kaggle (task b3, in progress)
+- When Oren tried to select a T4, Colab answered "No backend with GPU available", so the notebook was never run there. Moving the trial to Kaggle.
+- Renamed the notebook to `notebooks/02_translate_prompts_gpu.ipynb` (was `02_translate_prompts_colab.ipynb`). It detects Kaggle or Colab. On Kaggle it needs the GPU T4 x2 accelerator with Internet on, and keeps only the results in `/kaggle/working`; the models and the build stay outside it. The run log now also records the platform. The sample, models, instruction and sampling settings did not change. Branch `oren/b3-translation`.
+- Kaggle's docs (read on 2026-12-01): T4 x2 is offered, sessions last up to 12 hours, the GPU quota is 30 hours per week or sometimes more, and up to 20 GB is saved from `/kaggle/working`. Third-party sources say GPU use needs phone verification; not confirmed in the official docs we read.
+- Checked: notebook structure and syntax, no undefined names, a dry run of the display and save cells with fake results (Kaggle and Colab, trial and full), and 21 of 21 tests pass. Not checked yet: the build, the model servers and the translations on a real GPU.
+- Next: Oren runs the trial on Kaggle.
+
+## 2026-12-01 — Oren — Translation pipeline ready, nothing translated yet (task b3, in progress)
+- Branch `oren/b3-translation`, based on `ido/b2-wording`, so its PR depends on the b1 and b2 work reaching `main`.
+- Sampled 200 prompts with a fixed seed (`src/data/translation_sample.py`): 67 open QA, 67 brainstorm, 66 short writing. Pool: 7,509 prompts (7,615 unflagged minus 106 that match a simple time-word filter). By source: Dolly 134, no_robots 66; 60 of the 67 brainstorm prompts are from Dolly. Output: `data/processed/b3_prompts_en.jsonl`; counts: `results/metrics/b3_sample_counts.json`.
+- Review groups were drawn at random before any translation, with no overlap: 10 trial prompts, 30 for the hand check (10 per task type), and 30 more for a new check if the instruction changes and all 200 are translated again.
+- `configs/translation.yaml` pins two DictaLM 3.0 candidates (24B Thinking Q4_K_M, Nemotron 12B Instruct Q6_K), the llama.cpp commit, the sampling settings and the instruction. The model is not chosen yet (see `docs/OPEN_QUESTIONS.md`). Temperature, top_p and top_k follow the 24B generation config; its frequency penalty is not used.
+- `src/data/translate_prompts.py` saves the source, translation, full messages, model and settings, raw response and every attempt. It can resume, and it refuses to mix settings in one file. Automatic checks (e.g. leftover Latin text, missing numbers, unusual length) only flag a translation. The hand-check sheet leaves these flags out and is filled in by Oren. The length and language instructions are not translated here; b4 adds them.
+- `notebooks/02_translate_prompts_colab.ipynb` builds llama.cpp from the official source and runs the models on a Colab GPU, without API keys.
+- Checked: the sample is identical when drawn again; 21 of 21 tests pass (called directly, because pytest is not installed on Oren's computer); the notebook's structure and code syntax are valid; both pinned model links respond. Not checked yet: the Colab run itself (build, GPU memory, speed), the real server call, and translation quality.
+- Confirmed the b1 sources and filters (D-021) and the b2 wording (D-022).
+- Next: Oren runs the trial; we choose the model and fix the instruction; translate all 200; Oren hand-checks 30; summarize the issues. b5 needs these translations, so it is waiting for b3.
+
 ## 2026-11-30 — Ido — "Answer in Hebrew" wording hand-tested (task b2)
 - Ran prompts by hand (Claude driving Ido's browser) in the Azure AI Foundry playground (`gpt-5-mini`, no system prompt, tools off) and Google AI Studio (`gemini-4-hydrogen`, grounding off), one fresh chat per prompt. Branch `ido/b2-wording` (based on `ido/prompt-sources`).
 - 10 unflagged prompts from the b1 pool (4 open QA, 3 brainstorm, 3 short writing, fixed seed); Hebrew versions translated by Claude for this pilot only (not the b3 translation).

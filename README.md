@@ -4,6 +4,7 @@ Can you tell whether a Hebrew text from an LLM was generated from a cross-lingua
 ## Documentation
 This repo is the single source of truth for the project. See:
 - [`docs/PROJECT.md`](docs/PROJECT.md): task, data, methods, research question
+- [`docs/LECTURER_SPEC.md`](docs/LECTURER_SPEC.md): the lecturer's project specification, verbatim
 - [`docs/DECISIONS.md`](docs/DECISIONS.md): decision log
 - [`docs/PROGRESS.md`](docs/PROGRESS.md): progress log
 - [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md): open questions
