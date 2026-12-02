@@ -264,3 +264,17 @@ generators:
     timeout_seconds: 300
     params:
       max_tokens: 4096
+
+  step5:
+    enabled: false
+    provider: openai_compatible
+    # StepFun family; NVIDIA free endpoint. Id to confirm with list_models --filter step.
+    base_url: https://integrate.api.nvidia.com/v1
+    api_key_env: NVIDIA_API_KEY
+    model: stepfun-ai/step-5-preview
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1.6
+    timeout_seconds: 300
+    params:
+      max_tokens: 4096
