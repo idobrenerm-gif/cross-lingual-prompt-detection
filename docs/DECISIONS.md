@@ -232,3 +232,10 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 - Status: Active. Updates the pilot part of D-030 (gpt-5-mini only); the rest of D-030 stays
 - Decision: The pilot (b5) runs the 200 b3 prompts on both generators of D-031: `gpt-5-mini` and Nemotron 3.5 Super (`--generators gpt-5-mini,nemotron`, run name `b5_pilot`), 800 answers in total.
 - Why: Nemotron is free; its NVIDIA trial endpoint can be retired without notice, so generating its answers early lowers the risk; the pilot can already show whether the signal differs between generators and give a first look at transfer (f5).
+
+## D-033 — Long-answer pilot (500 characters)
+- Date: 2026-12-02
+- By: Ido (Oren to confirm; see `docs/OPEN_QUESTIONS.md`)
+- Status: Active (pilot only); the main setup of D-022/D-024 (280 characters) is unchanged
+- Decision: Before b6, run a long-answer pilot: the first 100 prompts of the b5 pilot input, balanced by task type (34 open QA, 33 brainstorm, 33 short writing; `data/processed/b5_long_inputs.jsonl`), both generators, both main conditions, with the D-024 wording except that the length limit is 500 characters (`configs/prompt_template_500.yaml`, run name `b5_long`). Analysed with the same pilot analysis and DictaBERT grouped CV.
+- Why: in the b5 pilot (about 150-character answers) no method found a signal for `gpt-5-mini`, and for Nemotron only length. Longer answers leave more room for structure and wording, where a trace of the prompt language is most likely. The lecturer suggests short (tweet-like) answers, so a long setting would be reported as a variation, not as a replacement.

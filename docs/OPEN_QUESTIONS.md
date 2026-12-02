@@ -6,6 +6,7 @@ Questions for the lecturer are also collected on the roadmap board ("Questions f
 Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 
 ## Open
+- [2026-12-02, Ido] Oren to confirm D-033 (long-answer pilot with a 500-character limit, 100 prompts, both generators). — owner: Oren
 - [2026-12-02, Ido] b6: after the pilot (no signal for `gpt-5-mini`, only a length signal for Nemotron; `results/metrics/b5_pilot.md`), scale up as planned (c1/c2), change the setup first, or both? Update (Ido, 2026-12-02): the ablation and the first DictaBERT run give the same picture (`docs/PROGRESS.md`). — owner: both
 - [2026-12-02, Ido] Oren to confirm D-032 (the pilot runs on both generators, not on `gpt-5-mini` only as in D-030). — owner: Oren
 - [2026-12-01, Ido] Oren to confirm D-025 (classification as a fourth task type). If it is confirmed: re-run b1 with classification, and decide how the pilot sample (67/67/66 from b3) adds classification prompts (e.g. 50 per type). — owner: Oren
