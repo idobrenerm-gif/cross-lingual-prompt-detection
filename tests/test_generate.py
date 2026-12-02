@@ -262,7 +262,7 @@ def test_real_config_loads():
     config = g.load_config()
     assert config["template"]["answer_in_hebrew_suffix"] == "Answer in Hebrew."
     enabled = [k for k, v in config["generators"].items() if v.get("enabled")]
-    assert enabled == ["gpt-5-mini", "gemini"]
+    assert enabled == ["gpt-5-mini", "nemotron"]  # D-031
 
 
 def test_template_file_matches_d024():
@@ -273,3 +273,48 @@ def test_template_file_matches_d024():
     assert g.build_prompt(item, "en_suffix", t).endswith("Answer in Hebrew.")
     assert "ענה" not in g.build_prompt(item, "he_prompt_no_lang", t)
 
+
+
+def test_openai_compatible_caller_strips_think_block(monkeypatch):
+    """The OpenAI-compatible provider (b7: Mistral, Groq) keeps only the answer."""
+    import types
+
+    import openai
+
+    from src.data import generate
+
+    class FakeCompletions:
+        def create(self, model, messages, **params):
+            msg = types.SimpleNamespace(content="<think>reasoning</think>\nתשובה קצרה.")
+            choice = types.SimpleNamespace(message=msg, finish_reason="stop")
+            return types.SimpleNamespace(choices=[choice], model="served-model-1", id="r1", usage=None)
+
+    class FakeClient:
+        def __init__(self, **kwargs):
+            self.chat = types.SimpleNamespace(completions=FakeCompletions())
+
+    monkeypatch.setattr(openai, "OpenAI", FakeClient)
+    monkeypatch.setenv("FAKE_KEY", "x")
+    call = generate.build_caller({
+        "provider": "openai_compatible", "base_url": "https://example.invalid/v1",
+        "api_key_env": "FAKE_KEY", "model": "some-model", "params": {"max_tokens": 10},
+    })
+    out = call([{"role": "user", "content": "שאלה"}])
+    assert out["text"] == "תשובה קצרה."
+    assert out["returned_model"] == "served-model-1"
+    assert out["provider_meta"]["think_block_removed"] is True
+
+
+def test_access_errors_stop_the_generator():
+    from src.data import generate
+
+    assert generate.is_access_error(Exception("Error code: 402 - You need a subscription"))
+    assert generate.is_access_error(Exception("Error code: 401 - invalid key"))
+    assert not generate.is_access_error(Exception("Error code: 429 - rate limit"))
+
+
+def test_think_block_regex_covers_gemma_thought_tags():
+    from src.data import generate
+
+    raw = "<thought>* plan in English\n* draft</thought>תשובה."
+    assert generate.THINK_BLOCK.sub("", raw).strip() == "תשובה."

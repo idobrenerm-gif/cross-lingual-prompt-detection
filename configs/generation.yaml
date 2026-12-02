@@ -37,8 +37,10 @@ generators:
       reasoning_effort: medium
       max_completion_tokens: 8000
 
+  # Disabled on 2026-12-02 (Ido): Gemini is the LLM judge only, not a generator.
+  # Its free API tier (20 requests per day) also cannot run the pilot.
   gemini:
-    enabled: true
+    enabled: false
     provider: gemini
     # Same model as the b2 hand test (AI Studio). The API reports the exact
     # version it served (model_version), which is saved with each sample.
@@ -66,3 +68,274 @@ generators:
     params:
       temperature: 1.0
       max_tokens: 1024
+
+  # Candidate generators for task b7 (smoke test of Hebrew quality, D-026/D-027).
+  # Disabled by default; run them with --generators mistral,qwen.
+  # Model ids: check with python -m src.utils.list_models, then pin
+  # expected_model to the version the API reports in the smoke run.
+  mistral:
+    enabled: false
+    provider: openai_compatible
+    base_url: https://api.mistral.ai/v1
+    api_key_env: MISTRAL_API_KEY
+    model: mistral-medium-latest
+    expected_model: null
+    # Free tier: 1 request per second.
+    max_workers: 1
+    min_interval_seconds: 1.2
+    timeout_seconds: 120
+    params:
+      max_tokens: 1024
+
+  qwen:
+    enabled: false
+    provider: openai_compatible
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    # Id listed by src.utils.list_models on 2026-12-02.
+    model: qwen/qwen3.8-27b
+    expected_model: null
+    # Free tier: 30 requests per minute, 1,000 per day.
+    max_workers: 1
+    min_interval_seconds: 2.5
+    timeout_seconds: 120
+    params:
+      max_tokens: 4096
+
+  # Free alternatives after Mistral turned out to need a paid plan (2026-12-02).
+  # Llama 3.3 70B was not in Groq's model list on 2026-12-02; kept for reference.
+  llama:
+    enabled: false
+    provider: openai_compatible
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    model: llama-3.3-70b-versatile
+    expected_model: null
+    # Groq limits are per model, so this does not share Qwen's daily quota.
+    max_workers: 1
+    min_interval_seconds: 2.5
+    timeout_seconds: 120
+    params:
+      max_tokens: 1024
+
+  gemma:
+    enabled: false
+    provider: openai_compatible
+    # Gemini API's OpenAI-compatible endpoint (same AI Studio key).
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    api_key_env: GEMINI_API_KEY
+    # Dense 31B model, listed by src.utils.list_models on 2026-12-02.
+    model: gemma-4-31b-it
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 2.5
+    timeout_seconds: 120
+    params:
+      max_tokens: 1024
+
+  # NVIDIA build.nvidia.com free trial endpoints (research report, 2026-12-02).
+  # Free, no card; rate limit about 40 requests per minute (not in official docs).
+  # Free endpoints can be retired without notice: generate in one go and keep
+  # the raw records. Both are reasoning models, so leave room for hidden tokens.
+  glm:
+    enabled: false
+    provider: openai_compatible
+    base_url: https://integrate.api.nvidia.com/v1
+    api_key_env: NVIDIA_API_KEY
+    model: z-ai/glm-5.3-flash
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1.6
+    timeout_seconds: 180
+    params:
+      max_tokens: 4096
+
+  minimax:
+    enabled: false
+    provider: openai_compatible
+    base_url: https://integrate.api.nvidia.com/v1
+    api_key_env: NVIDIA_API_KEY
+    model: minimaxai/minimax-m3.1-flash
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1.6
+    timeout_seconds: 180
+    params:
+      max_tokens: 4096
+
+  # More free candidates from the research report (2026-12-02).
+  mistral_large:
+    enabled: false
+    provider: openai_compatible
+    base_url: https://integrate.api.nvidia.com/v1
+    api_key_env: NVIDIA_API_KEY
+    # Check the id with: python -m src.utils.list_models --filter mistral-large
+    model: mistralai/mistral-large-4-1t-a52b
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1.6
+    timeout_seconds: 300
+    params:
+      max_tokens: 2048
+
+  mistral_small_cf:
+    enabled: false
+    provider: openai_compatible
+    # Cloudflare Workers AI, OpenAI-compatible endpoint. Free: 10,000 neurons per day
+    # (about 630 calls of our size per account), resets at 00:00 UTC; no card.
+    base_url: https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1
+    api_key_env: CLOUDFLARE_API_TOKEN
+    model: "@cf/mistralai/mistral-small-3.1-24b-instruct"
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1
+    timeout_seconds: 120
+    params:
+      max_tokens: 1024
+
+  # Extra free candidates for a wider smoke test (2026-12-02). Same keys as above.
+
+  glm47_cf:
+    enabled: false
+    provider: openai_compatible
+    # Zhipu family (same as glm); reasoning model.
+    base_url: https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1
+    api_key_env: CLOUDFLARE_API_TOKEN
+    model: "@cf/zai-org/glm-4.7-flash"
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1
+    timeout_seconds: 120
+    params:
+      max_tokens: 4096
+
+  gemma_cf:
+    enabled: false
+    provider: openai_compatible
+    # Google family (same as the Gemini judge).
+    base_url: https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1
+    api_key_env: CLOUDFLARE_API_TOKEN
+    model: "@cf/google/gemma-4-26b-a4b-it"
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1
+    timeout_seconds: 120
+    params:
+      max_tokens: 1024
+
+  llama4_cf:
+    enabled: false
+    provider: openai_compatible
+    # Meta family; Llama Hebrew scores are weak on the leaderboard.
+    base_url: https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1
+    api_key_env: CLOUDFLARE_API_TOKEN
+    model: "@cf/meta/llama-4-scout-17b-16e-instruct"
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1
+    timeout_seconds: 120
+    params:
+      max_tokens: 1024
+
+  kimi:
+    enabled: false
+    provider: openai_compatible
+    # Moonshot family; Kimi Hebrew scores are weak on the leaderboard.
+    base_url: https://integrate.api.nvidia.com/v1
+    api_key_env: NVIDIA_API_KEY
+    model: moonshotai/kimi-k3.1-pro
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1.6
+    timeout_seconds: 300
+    params:
+      max_tokens: 4096
+
+  nemotron:
+    # Generator 2 (D-031).
+    enabled: true
+    provider: openai_compatible
+    # NVIDIA family. Weak leaderboard translation score, but the best Hebrew in the b7 smoke test.
+    base_url: https://integrate.api.nvidia.com/v1
+    api_key_env: NVIDIA_API_KEY
+    model: nvidia/nemotron-3.5-super-vl-120b-a12b
+    # The API serves this internal id (seen in the b7 smoke test, 2026-12-02).
+    expected_model: private/nvidia/nemotron-3.5-super-120b-a12b
+    # 4 parallel calls stay under the ~40 requests/minute trial limit.
+    max_workers: 4
+    min_interval_seconds: 1.6
+    timeout_seconds: 300
+    params:
+      max_tokens: 4096
+
+  step5:
+    enabled: false
+    provider: openai_compatible
+    # StepFun family; NVIDIA free endpoint. Id to confirm with list_models --filter step.
+    base_url: https://integrate.api.nvidia.com/v1
+    api_key_env: NVIDIA_API_KEY
+    model: stepfun-ai/step-5-preview
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1.6
+    timeout_seconds: 300
+    params:
+      max_tokens: 4096
+
+  nemotron_ultra:
+    enabled: false
+    provider: openai_compatible
+    # NVIDIA family (same as nemotron); compared with Super to pick one of them.
+    base_url: https://integrate.api.nvidia.com/v1
+    api_key_env: NVIDIA_API_KEY
+    model: nvidia/nemotron-3-ultra-550b-a55b
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1.6
+    timeout_seconds: 300
+    params:
+      max_tokens: 4096
+
+  granite_cf:
+    enabled: false
+    provider: openai_compatible
+    # IBM family; small model (Granite 4.0 H Micro). Cloudflare free neurons.
+    base_url: https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1
+    api_key_env: CLOUDFLARE_API_TOKEN
+    model: "@cf/ibm-granite/granite-4.0-h-micro"
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1
+    timeout_seconds: 120
+    params:
+      max_tokens: 1024
+
+  llama33_cf:
+    enabled: false
+    provider: openai_compatible
+    # Meta family; about 185 free calls/day at our size (test set only).
+    base_url: https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1
+    api_key_env: CLOUDFLARE_API_TOKEN
+    model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1
+    timeout_seconds: 120
+    params:
+      max_tokens: 1024
+
+  # GitHub Models: RETIRED on 2026-07-30 (the API now answers "OK" to every call).
+  # Kept only as a record of the b7 check on 2026-12-02; do not use.
+  gh_models:
+    enabled: false
+    provider: openai_compatible
+    base_url: https://models.github.ai/inference
+    api_key_env: GITHUB_MODELS_TOKEN
+    model: null
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 5
+    timeout_seconds: 120
+    params:
+      max_tokens: 1024
+
