@@ -103,6 +103,7 @@ generators:
       max_tokens: 4096
 
   # Free alternatives after Mistral turned out to need a paid plan (2026-12-02).
+  # Llama 3.3 70B was not in Groq's model list on 2026-12-02; kept for reference.
   llama:
     enabled: false
     provider: openai_compatible
@@ -123,8 +124,8 @@ generators:
     # Gemini API's OpenAI-compatible endpoint (same AI Studio key).
     base_url: https://generativelanguage.googleapis.com/v1beta/openai/
     api_key_env: GEMINI_API_KEY
-    # Fill in the Gemma id listed by src.utils.list_models --filter gemma.
-    model: null
+    # Dense 31B model, listed by src.utils.list_models on 2026-12-02.
+    model: gemma-4-31b-it
     expected_model: null
     max_workers: 1
     min_interval_seconds: 2.5
