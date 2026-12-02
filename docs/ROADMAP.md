@@ -76,6 +76,7 @@ Status: `todo` / `done`.
 | b5 | todo | Ido | 2026-12-01 | Pilot | Run the pilot and check for a signal |
 | b6 | todo | Both | 2026-12-02 | Pilot | Decide next steps from the pilot |
 | b7 | todo | Ido | 2026-12-02 | Pilot | Choose generators 2 and 3 for the full data (smoke tests: Mistral paid, Qwen rejected, Gemma 4 pending on 503s). Blocks c2 |
+| b8 | todo | Ido | 2026-12-02 | Pilot | Re-run the Gemma 4 smoke test (`--generators gemma`, run-name `b7_smoke`, on branch `ido/b7-smoke-generators`) |
 | c1 | todo | Oren | 2026-12-03 | Building the dataset | Build and translate the final prompt list |
 | c2 | todo | Ido | 2026-12-04 | Building the dataset | Generate all answers with three models |
 | c3 | todo | Ido | 2026-12-05 | Building the dataset | Clean the answers and split train/test |
