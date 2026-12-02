@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Oren — Claude translation trial on the 10 trial prompts (task b3, in progress)
+- Oren signed in to Claude Code with the Claude plan (no API key) and approved the instruction. Claude ran the 10 trial prompts with `claude-opus-5-5`. All 10 were translated on the first attempt, in about 51 seconds.
+- By Claude's reading, none of the 10 has a serious problem. Smaller issues: a word left out (row 4), "כאילו אתה אמא" (row 8), and a translated product name with an added word (row 10). Oren has not reviewed them yet. The only automatic flags were 2 `latin_text` flags, for names kept in English.
+- Files and notes: `results/experiment_logs/b3_trial_3_claude/` on branch `oren/b3-translation`. These outputs are not used as translations.
+- Next: Oren reviews the 10. If they are good, translate all 200, then Oren hand-checks the 30 check_1 prompts.
+
 ## 2026-12-02 — Oren — Claude Code translation ready, not run yet (task b3, in progress)
 - Following D-026, `src/data/translate_prompts.py --model claude` translates through Claude Code (`claude -p`) on Oren's plan, using `claude-opus-5-5` at medium effort. Branch `oren/b3-translation`.
 - Each call runs in an empty folder, with no tools, personal settings, CLAUDE.md, plugins, hooks, MCP servers or saved session. Any ANTHROPIC_* variable is removed first, so an API key is never used. Each record saves the full system prompt and message, the model name and Claude Code version reported back, and the session id. The run stops with an error if Claude Code reports a different model. Claude Code does not expose temperature or seed, so repeated runs can give different translations.
