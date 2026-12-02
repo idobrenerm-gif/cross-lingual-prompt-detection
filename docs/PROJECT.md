@@ -33,7 +33,7 @@ Test several models (the lecturer's examples: ChatGPT, Anthropic, "etc.") and me
    - English + "generate the response in Hebrew" suffix.
    - Wording (D-024): the Hebrew prompt also ends with "ענה בעברית", so both conditions carry a language instruction; the Hebrew prompt without it is an ablation.
 3. **Variations** (lecturer's list): task type, placement of the "answer in Hebrew" instruction, original prompt + translation, source languages beyond English.
-4. **Generators**: several models (lecturer: "ChatGPT, Anthropic, etc."); which ones is still open; every sample records prompt id, condition, model (pinned version), prompt text, output and sampling settings.
+4. **Generators** (D-031): `gpt-5-mini` (Azure) and Nemotron 3.5 Super (NVIDIA free endpoint); no third generator. Translator: Claude (D-026); LLM judge: Gemini (D-030). Every sample records prompt id, condition, model (pinned version), prompt text, output and sampling settings.
 
 ## Methods
 The lecturer specifies a judge model: a pretrained BERT fine-tuned as a binary classifier, trained either jointly on all generators or per generator; the lecturer leaves this as a question ("join for chatGPT and antropic? or per generated model"), he does not ask to compare the two. Whether we compare both is open (see `docs/OPEN_QUESTIONS.md`). To meet the course requirement of comparing trained and off-the-shelf methods (D-005), the full comparison is:

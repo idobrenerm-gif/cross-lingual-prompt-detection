@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Ido — b7 done: Nemotron 3.5 Super is generator 2 (D-031)
+- Smoke-tested 20 free candidate generators (10 b2 prompts x 2 conditions, D-024 wording) on NVIDIA build.nvidia.com, Cloudflare Workers AI, Groq and AI Studio; outputs and code on branch `ido/b7-smoke-generators` (OpenAI-compatible provider, `src/utils/list_models.py`, `src/utils/ping_models.py`). Summary of results and rejections in D-031.
+- Ido and Oren decided together: two generators, `gpt-5-mini` and Nemotron 3.5 Super; no third generator (D-031). `nemotron` is enabled and pinned in the branch config (4 workers).
+- New keys in `.env.example` (each of us opens our own; free, no card): `NVIDIA_API_KEY` (needs SMS verification), `CLOUDFLARE_ACCOUNT_ID` / `CLOUDFLARE_API_TOKEN`, `GROQ_API_KEY`, `MISTRAL_API_KEY`, `GITHUB_MODELS_TOKEN` (the last three are no longer needed).
+- Board: b7 and b8 done; c2 now says two models. f5 (transfer across generators) is now gpt-5-mini <-> Nemotron.
+- Next: merge `ido/b7-smoke-generators` (PR), then b5 pilot with `gpt-5-mini`, then c2.
+
 ## 2026-12-02 — Oren — b3 translations final: 28 of 30 good; one prompt translated again (task b3)
 - Oren changed row 3 (Nationwide) to good: it is a company, so keeping the name in English follows the rule. Final hand check: 28 of 30 good. The 2 issues: a transliterated place name (East County, row 13) and a word choice (row 29).
 - Name rule not changed. In the other three place names in the 200, the descriptive part was translated, so East County looks like a single case, and a change would mean translating all 200 again. It is recorded as a known issue.
