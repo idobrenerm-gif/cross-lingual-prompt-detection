@@ -13,6 +13,7 @@ Usage:
   pip install torch transformers
   python -m src.training.bert_cv --run-dir data/raw/generations/b5_pilot \
       --out results/metrics/b5_bert
+  # Long answers (500 characters): use --max-length 256 --batch-size 8 on a 16 GB Mac.
   # Ablation pairing:
   python -m src.training.bert_cv \
       --run-dir data/raw/generations/b5_pilot data/raw/generations/b5_ablation \
@@ -21,6 +22,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import random
 import time
@@ -88,7 +90,13 @@ def fine_tune_and_score(train_texts, train_y, test_texts, args, device) -> np.nd
             batch = encode(test_texts[start:start + args.batch_size * 2]).to(device)
             probs = torch.softmax(model(**batch).logits.float(), dim=-1)[:, 1]
             scores.extend(probs.cpu().numpy().tolist())
-    del model
+    # Free GPU memory before the next fold (MPS otherwise runs out on long answers).
+    del model, optim, sched
+    gc.collect()
+    if device.type == "mps":
+        torch.mps.empty_cache()
+    elif device.type == "cuda":
+        torch.cuda.empty_cache()
     return np.array(scores)
 
 
