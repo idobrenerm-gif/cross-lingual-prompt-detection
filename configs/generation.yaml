@@ -193,3 +193,74 @@ generators:
     params:
       max_tokens: 1024
 
+  # Extra free candidates for a wider smoke test (2026-12-02). Same keys as above.
+
+  glm47_cf:
+    enabled: false
+    provider: openai_compatible
+    # Zhipu family (same as glm); reasoning model.
+    base_url: https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1
+    api_key_env: CLOUDFLARE_API_TOKEN
+    model: "@cf/zai-org/glm-4.7-flash"
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1
+    timeout_seconds: 120
+    params:
+      max_tokens: 4096
+
+  gemma_cf:
+    enabled: false
+    provider: openai_compatible
+    # Google family (same as the Gemini judge).
+    base_url: https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1
+    api_key_env: CLOUDFLARE_API_TOKEN
+    model: "@cf/google/gemma-4-26b-a4b-it"
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1
+    timeout_seconds: 120
+    params:
+      max_tokens: 1024
+
+  llama4_cf:
+    enabled: false
+    provider: openai_compatible
+    # Meta family; Llama Hebrew scores are weak on the leaderboard.
+    base_url: https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1
+    api_key_env: CLOUDFLARE_API_TOKEN
+    model: "@cf/meta/llama-4-scout-17b-16e-instruct"
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1
+    timeout_seconds: 120
+    params:
+      max_tokens: 1024
+
+  kimi:
+    enabled: false
+    provider: openai_compatible
+    # Moonshot family; Kimi Hebrew scores are weak on the leaderboard.
+    base_url: https://integrate.api.nvidia.com/v1
+    api_key_env: NVIDIA_API_KEY
+    model: moonshotai/kimi-k3.1-pro
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1.6
+    timeout_seconds: 300
+    params:
+      max_tokens: 4096
+
+  nemotron:
+    enabled: false
+    provider: openai_compatible
+    # NVIDIA family; Nemotron Hebrew translation score is weak.
+    base_url: https://integrate.api.nvidia.com/v1
+    api_key_env: NVIDIA_API_KEY
+    model: nvidia/nemotron-3.5-super-vl-120b-a12b
+    expected_model: null
+    max_workers: 1
+    min_interval_seconds: 1.6
+    timeout_seconds: 300
+    params:
+      max_tokens: 4096
