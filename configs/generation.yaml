@@ -37,8 +37,10 @@ generators:
       reasoning_effort: medium
       max_completion_tokens: 8000
 
+  # Disabled on 2026-12-02 (Ido): Gemini is the LLM judge only, not a generator.
+  # Its free API tier (20 requests per day) also cannot run the pilot.
   gemini:
-    enabled: true
+    enabled: false
     provider: gemini
     # Same model as the b2 hand test (AI Studio). The API reports the exact
     # version it served (model_version), which is saved with each sample.

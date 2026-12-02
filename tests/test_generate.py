@@ -262,7 +262,7 @@ def test_real_config_loads():
     config = g.load_config()
     assert config["template"]["answer_in_hebrew_suffix"] == "Answer in Hebrew."
     enabled = [k for k, v in config["generators"].items() if v.get("enabled")]
-    assert enabled == ["gpt-5-mini", "gemini"]
+    assert enabled == ["gpt-5-mini"]
 
 
 def test_template_file_matches_d024():
