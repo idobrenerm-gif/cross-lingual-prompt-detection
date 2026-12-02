@@ -1,0 +1,25 @@
+{
+  "seed": 20261202,
+  "candidates": 8130,
+  "unflagged": 7615,
+  "time_sensitive_dropped": 106,
+  "eligible_per_task_type": {
+    "brainstorm": 1492,
+    "open_qa": 5000,
+    "short_writing": 1017
+  },
+  "sampled": 1500,
+  "sampled_per_task_type_and_source": {
+    "brainstorm/dolly": 454,
+    "brainstorm/no_robots": 46,
+    "open_qa/dolly": 407,
+    "open_qa/no_robots": 93,
+    "short_writing/dolly": 104,
+    "short_writing/no_robots": 396
+  },
+  "review_groups": {
+    "check_1": 30,
+    "none": 1470
+  },
+  "excluded_prompt_ids": 200
+}

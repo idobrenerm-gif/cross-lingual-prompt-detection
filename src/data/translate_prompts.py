@@ -355,7 +355,7 @@ def make_claude_code_caller(model: dict, exe: str | None = None, timeout: int = 
 
 def main(argv: list[str] | None = None) -> int:
     config = load_config()
-    parser = argparse.ArgumentParser(description="Translate the b3 pilot prompts.")
+    parser = argparse.ArgumentParser(description="Translate the English prompts into Hebrew.")
     commands = parser.add_subparsers(dest="command", required=True)
 
     translate = commands.add_parser("translate")
@@ -363,6 +363,8 @@ def main(argv: list[str] | None = None) -> int:
     translate.add_argument("--group", default="all", choices=["all", "trial"])
     translate.add_argument("--base-url", default="http://127.0.0.1:8080/v1")
     translate.add_argument("--output", required=True, type=Path)
+    translate.add_argument("--sample", type=Path, default=SAMPLE_PATH,
+                           help="English prompts to translate (default: the b3 sample)")
     translate.add_argument(
         "--redo", action="append", default=[], metavar="PROMPT_ID",
         help="translate this prompt again with the same settings (can be repeated)",
@@ -380,7 +382,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{count} translations to review: {args.output}")
         return 0
 
-    prompts = select_group(read_jsonl(SAMPLE_PATH), args.group)
+    prompts = select_group(read_jsonl(args.sample), args.group)
     settings = run_settings(config, args.model)
     if is_claude(settings):
         caller = make_claude_code_caller(settings["model"])

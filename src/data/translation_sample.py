@@ -1,20 +1,22 @@
 """Sample the 200 pilot prompts to translate into Hebrew (task b3).
 
 Usage (from the repo root):
-    python -m src.data.translation_sample
+    python -m src.data.translation_sample            # b3 pilot sample
+    python -m src.data.translation_sample --stage c1 # final list (D-035)
 
 Reads the b1 candidate pool, drops flagged and time-sensitive prompts, and
 draws a fixed-seed sample per task type (see configs/translation.yaml).
 Review groups are assigned here, before any translation exists, so the
 hand-checked prompts cannot be picked by how their translations look.
 
-Writes:
+Writes (with --stage c1: c1_prompts_en.jsonl and c1_sample_counts.json):
 - data/processed/b3_prompts_en.jsonl        the sampled English prompts
 - results/metrics/b3_sample_counts.json     pool and sample counts
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import random
 import re
@@ -62,12 +64,25 @@ def is_eligible(candidate: dict) -> bool:
     return not candidate["flag_any"] and not TIME_SENSITIVE.search(candidate["prompt"])
 
 
-def sample_prompts(candidates: list[dict], settings: dict) -> list[dict]:
-    """Draw the sample. The result does not depend on the candidates' order."""
+def prompt_id(candidate: dict) -> str:
+    return f"{candidate['source']}-{candidate['source_id']}"
+
+
+def sample_prompts(
+    candidates: list[dict], settings: dict, exclude: frozenset[str] = frozenset()
+) -> list[dict]:
+    """Draw the sample. The result does not depend on the candidates' order.
+
+    Prompts whose id is in `exclude` (e.g. the pilot sample) are never drawn.
+    """
     sample = []
     for task_type, size in settings["per_task_type"].items():
         pool = sorted(
-            (c for c in candidates if c["task_type"] == task_type and is_eligible(c)),
+            (
+                c for c in candidates
+                if c["task_type"] == task_type and is_eligible(c)
+                and prompt_id(c) not in exclude
+            ),
             key=lambda c: (c["source"], c["source_id"]),
         )
         if len(pool) < size:
@@ -87,7 +102,7 @@ def sample_prompts(candidates: list[dict], settings: dict) -> list[dict]:
         groups += [None] * (size - len(groups))
 
         for candidate, group in zip(drawn, groups):
-            record = {"prompt_id": f"{candidate['source']}-{candidate['source_id']}"}
+            record = {"prompt_id": prompt_id(candidate)}
             record.update({field: candidate[field] for field in KEPT_FIELDS})
             record["source_prompt_en"] = candidate["prompt"]
             record["review_group"] = group
@@ -114,16 +129,38 @@ def count_summary(candidates: list[dict], sample: list[dict], settings: dict) ->
     }
 
 
-def main() -> None:
-    settings = load_config()["sample"]
+def load_exclude(settings: dict) -> frozenset[str]:
+    if not settings.get("exclude"):
+        return frozenset()
+    return frozenset(r["prompt_id"] for r in read_jsonl(REPO_ROOT / settings["exclude"]))
+
+
+def stage_paths(stage: str) -> tuple[Path, Path]:
+    if stage == "b3":
+        return SAMPLE_PATH, COUNTS_PATH
+    return SAMPLE_PATH.with_name(f"{stage}_prompts_en.jsonl"), COUNTS_PATH.with_name(
+        f"{stage}_sample_counts.json"
+    )
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Sample prompts to translate.")
+    parser.add_argument("--stage", default="b3", choices=["b3", "c1"])
+    args = parser.parse_args(argv)
+
+    settings = load_config()["sample" if args.stage == "b3" else f"{args.stage}_sample"]
     candidates = read_jsonl(CANDIDATES_PATH)
-    sample = sample_prompts(candidates, settings)
-    write_jsonl(sample, SAMPLE_PATH)
+    exclude = load_exclude(settings)
+    sample = sample_prompts(candidates, settings, exclude)
+    sample_path, counts_path = stage_paths(args.stage)
+    write_jsonl(sample, sample_path)
 
     summary = count_summary(candidates, sample, settings)
-    COUNTS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    if exclude:
+        summary["excluded_prompt_ids"] = len(exclude)
+    counts_path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(summary, indent=2)
-    COUNTS_PATH.write_text(text + "\n", encoding="utf-8", newline="\n")
+    counts_path.write_text(text + "\n", encoding="utf-8", newline="\n")
     print(text)
 
 
