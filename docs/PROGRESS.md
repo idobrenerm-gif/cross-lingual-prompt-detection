@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Oren — Hand check of 30 b3 translations: 27 good, 3 with issues (task b3, in progress)
+- Oren checked the 30 `check_1` translations from Ido's run: 27 good and 3 with issues, one per task type. None answered the prompt. Two issues are about names: one kept in English (Nationwide) and one transliterated (East County), which the instruction allows. The third is a word choice.
+- Outside the 30: one prompt has an English note before the translation (`dolly-4926`), and one has a gender error (`dolly-4116`). Neither was fixed.
+- Sheet and summary on `oren/b3-translation`: `data/samples/b3_review_check_1.csv` and `results/metrics/b3_translation_review.md`. Oren wrote the verdicts in chat, and Claude copied them into the sheet.
+- Open (Oren): accept the translations as they are, or change the name rule and translate all 200 again (then check the 30 `check_2` prompts). Also decide what to do with `dolly-4926`. Then open the b3 pull request and mark b3 done.
+
 ## 2026-12-02 — Ido — 200 b3 prompts translated with Claude Code; hand-check sheet ready (task b3, in progress)
 - Ido's Claude ran `docs/B3_TRANSLATION_RUN.md` on Ido's Mac, with Claude Code signed in to Ido's Claude plan (`authMethod: claude.ai`). Branch `oren/b3-translation`, commit `14c07fa`. 24 of 24 tests passed before the run.
 - 200 of 200 prompts translated, all `status: ok`, all on the first attempt. Every record reports `server_model: claude-opus-5-5` and Claude Code `2.1.316`. All 200 share one settings hash (`48e11770e2ce071c`), which matches `configs/translation.yaml` on the branch. Run time: about 12.5 minutes (9.4 minutes of model time).

@@ -6,7 +6,6 @@ Questions for the lecturer are also collected on the roadmap board ("Questions f
 Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 
 ## Open
-- [2026-12-02, Oren] Ido: run the full b3 translation (200 prompts) on your Claude plan, following `docs/B3_TRANSLATION_RUN.md`, and tell Oren when the hand-check sheet is ready. — owner: Ido
 - [2026-12-01, Ido] Oren to confirm D-025 (classification as a fourth task type). If it is confirmed: re-run b1 with classification, and decide how the pilot sample (67/67/66 from b3) adds classification prompts (e.g. 50 per type). — owner: Oren
 - [2026-12-01, Oren's Claude] Ask the lecturer about D-024? Item 2.2 of `docs/LECTURER_SPEC.md` asks for the "generate response in Hebrew" suffix only in the English form. D-024 adds "ענה בעברית" to the main Hebrew form too, and the form without it runs only on a subset (the ablation). D-024 is active; the question is whether the lecturer accepts this change, or wants the form without it on all prompts. — owner: both
 - [2026-12-01, Oren] Final model roles (translator, generators, LLM judges) and the Gemini route: Ido and Oren will decide together, with one Claude. Start from the summary in `docs/MODEL_ROLES_MEETING.md`, which also covers the proposal in `docs/MODEL_OPTIONS.md`. The related questions below stay open until then. — owner: both
@@ -32,6 +31,7 @@ Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 - [2026-11-30, Ido] Which LICENSE for the repo (required by the submission guide; e.g. MIT)? — owner: both
 
 ## Resolved
+- [2026-12-02, Oren] Ido: run the full b3 translation (200 prompts) on your Claude plan, following `docs/B3_TRANSLATION_RUN.md`, and tell Oren when the hand-check sheet is ready. — Done by Ido on 2026-12-02: 200 of 200 translated, sheet ready.
 - [2026-12-01, Ido] Oren to confirm D-024 (Hebrew condition also ends with "ענה בעברית"). — Confirmed by Oren on 2026-12-01 (D-024). D-025 is still open.
 - [2026-11-30, Ido] Each of us creates and pays for our own API keys (no course budget). — Confirmed by Oren on 2026-12-01 (D-023).
 - [2026-11-30, Ido] Confirm the prompt sources and filters from task b1. — Confirmed by Oren on 2026-12-01 (D-021).
