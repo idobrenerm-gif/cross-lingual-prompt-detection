@@ -4,6 +4,11 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Oren — No Kaggle GPU for the 24B trial (task b3, in progress)
+- Oren asked to run the trial again with a GPU, so both DictaLM models could translate the same 10 prompts. When the GPU T4 x2 accelerator was selected in Chrome, Kaggle asked for identity verification through Persona (smartphone or webcam). Oren chose not to verify.
+- Nothing ran. Checked afterwards: the notebook accelerator is still None, and there is no active session.
+- So 24B cannot run on Oren's Kaggle account. The translator is decided in the joint talk (`docs/MODEL_ROLES_MEETING.md`).
+
 ## 2026-12-02 — Ido — b4 marked done; Gemini disabled as a generator
 - b4 marked done on the board: the generation script was merged in pull request 4. Running it on real data is b5; choosing generators 2 and 3 is b7.
 - On branch `ido/b7-smoke-generators`: `gemini` set to `enabled: false` in `configs/generation.yaml` (Gemini is the LLM judge only, and its free tier allows 20 requests per day); fixed the outdated D-024 comment in `configs/prompt_template.yaml` (confirmed by Oren on 2026-12-01); `test_real_config_loads` now expects only `gpt-5-mini`. 29 of 29 tests pass.

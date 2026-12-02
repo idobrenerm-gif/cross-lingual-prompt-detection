@@ -16,7 +16,7 @@
 | Model | Findings |
 |---|---|
 | DictaLM 3.0 12B | Ran on a Kaggle CPU. Trial 1: 3 of 10 prompts were answered instead of translated. Trial 2 (new instruction, same 10 prompts): better, but 3 of 10 translations still have serious problems. These are Claude's notes; Oren read them and agreed, so it was not an independent review. Results: `results/experiment_logs/b3_trial_1_12b/` and `b3_trial_2_12b/` on branch `oren/b3-translation`. |
-| DictaLM 3.0 24B | Not run. Oren's Kaggle GPU session did not start after almost 4 hours. |
+| DictaLM 3.0 24B | Not run. Oren's Kaggle GPU session did not start after almost 4 hours. On 2026-12-02, Kaggle asked for identity verification through Persona before a GPU could be selected, and Oren chose not to verify. So 24B cannot run on Oren's Kaggle account; no other free GPU route is known to work. |
 | GPT | `gpt-5-mini` works through Azure. In Ido's smoke run, 20 of 20 calls worked. |
 | Gemini | `gemini-4-hydrogen` through the free API: 20 requests per day, and the pilot needs 400. Google AI Pro and Ultra plans may include monthly API credits (billing setup and a prepayment needed). Not checked on an account, and the cost of our runs is not known. |
 | Claude | No free or student API route found. Claude Code can run from a script with a Claude plan login, but this is less reproducible than the API. No translation trial with Claude yet. |
