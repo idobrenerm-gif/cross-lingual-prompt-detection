@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Ido — Pilot summary written (docs/PILOT_SUMMARY.md; figures in pull request 9)
+- `docs/PILOT_SUMMARY.md` summarizes the whole pilot (b1 to b8) following the lecturer's midterm guide (initial results in captioned tables and figures, failed attempts shown, errors and limits stated): setup, data quality, the main pilot, the H- ablation, the 500-character pilot, per task type, transfer, failed attempts, limits and what carries over to the full data.
+- Three figures (`src/evaluation/pilot_figures.py`, branch `ido/pilot-summary`, pull request 9): AUC per method, AUC across pilot settings, paired length difference. `matplotlib` added to `requirements.txt`. The figure links in the summary work once pull request 9 is merged.
+- Checked while writing: no pilot answer mentions the answer language; 8 answers open with "הנה ..." (6 to Hebrew prompts).
+- Next: c1 translation (running on Ido's Mac), then c2.
+
 ## 2026-12-02 — Ido — c1 list sampled (pull request 8); gpt-5-mini auto-upgrade off
 - Turned off automatic model version upgrades on Ido's `gpt-5-mini` deployment in Foundry (version upgrade policy `NoAutoUpgrade`, version 2025-08-07). The deployment limits are 100,000 tokens and 100 requests per minute.
 - Branch `ido/c1-prompt-list`, pull request 8: `python -m src.data.translation_sample --stage c1` samples 1,500 prompts (D-035; seed 20261202): 500 per task type, from 5,000 open QA, 1,492 brainstorm and 1,017 short-writing eligible prompts; none of the 200 pilot prompts. Sources: brainstorm 454 Dolly / 46 no_robots, open QA 407 / 93, short writing 104 / 396. 30 prompts are in the hand-check group `check_1`. `translate_prompts.py` takes `--sample`. 54 of 54 tests pass.
