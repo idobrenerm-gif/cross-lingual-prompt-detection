@@ -148,7 +148,7 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 ## D-021 — Prompt sources and filters
 - Date: 2026-12-01
 - By: both (proposed by Ido on 2026-11-30 in task b1, confirmed by Oren on 2026-12-01)
-- Status: Active, except the kept task types: Superseded by D-025 (proposed by Ido, waiting for Oren)
+- Status: Active. D-025 (classification) was rejected on 2026-12-02, so the three kept task types stay. The open points in the last sentence are settled by D-035
 - Decision: Source prompts come from no_robots and Dolly. Kept task types: open QA, brainstorm, short writing. Prompts have at most 300 characters and their human reference answers at most 500 characters. The other b1 filters are in `src/data/prompt_sources.py`. Dropping flagged or time-sensitive prompts from the final list, and the task balance, are still open.
 - Why: Covers several task types with short answers and no reasoning, as the lecturer's specification asks (D-017).
 
@@ -179,8 +179,8 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 
 ## D-025 — Add classification as a fourth task type
 - Date: 2026-12-01
-- By: Ido (Oren to confirm; see `docs/OPEN_QUESTIONS.md`)
-- Status: Proposed. Supersedes the kept task types of D-021 once Oren confirms; the rest of D-021 stays
+- By: Ido (rejected by Ido and Oren together on 2026-12-02)
+- Status: Rejected (see D-035). D-021 stays as is
 - Decision: Kept task types: open QA, brainstorm, short writing and classification (as in the proposal deck, Data and appendix slides). Sources and the other filters stay as in D-021.
 - Why: The deck lists four task types to cover more of the lecturer's "task type" variation. The b1 code dropped classification because many reference answers are one or two words; the 280-character answers in our conditions are still short sentences, but this needs checking. b1 (`src/data/prompt_sources.py`) must be re-run to count the classification prompts, and the pilot sample (67/67/66 from b3) does not include them yet.
 
@@ -228,14 +228,14 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 
 ## D-032 — Pilot with both generators
 - Date: 2026-12-02
-- By: Ido (Oren to confirm; see `docs/OPEN_QUESTIONS.md`)
+- By: Ido (confirmed by Oren on 2026-12-02)
 - Status: Active. Updates the pilot part of D-030 (gpt-5-mini only); the rest of D-030 stays
 - Decision: The pilot (b5) runs the 200 b3 prompts on both generators of D-031: `gpt-5-mini` and Nemotron 3.5 Super (`--generators gpt-5-mini,nemotron`, run name `b5_pilot`), 800 answers in total.
 - Why: Nemotron is free; its NVIDIA trial endpoint can be retired without notice, so generating its answers early lowers the risk; the pilot can already show whether the signal differs between generators and give a first look at transfer (f5).
 
 ## D-033 — Long-answer pilot (500 characters)
 - Date: 2026-12-02
-- By: Ido (Oren to confirm; see `docs/OPEN_QUESTIONS.md`)
+- By: Ido (confirmed by Oren on 2026-12-02)
 - Status: Active (pilot only); the main setup of D-022/D-024 (280 characters) is unchanged
 - Decision: Before b6, run a long-answer pilot: the first 100 prompts of the b5 pilot input, balanced by task type (34 open QA, 33 brainstorm, 33 short writing; `data/processed/b5_long_inputs.jsonl`), both generators, both main conditions, with the D-024 wording except that the length limit is 500 characters (`configs/prompt_template_500.yaml`, run name `b5_long`). Analysed with the same pilot analysis and DictaBERT grouped CV.
 - Why: in the b5 pilot (about 150-character answers) no method found a signal for `gpt-5-mini`, and for Nemotron only length. Longer answers leave more room for structure and wording, where a trace of the prompt language is most likely. The lecturer suggests short (tweet-like) answers, so a long setting would be reported as a variation, not as a replacement.
@@ -246,3 +246,15 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 - Status: Active
 - Decision: After the pilots (b5, ablation, long answers; `docs/PROGRESS.md`), go ahead with the full dataset (c1, c2) in the main setup: D-024 wording, 280 characters, two generators (D-031). If time allows, add a Russian-prompt variation afterwards (English prompts translated into Russian with the b3 rules, a 30-prompt hand check by Russian-speaking friends, run on a subset). Arabic is not planned (no checker available).
 - Why: the pilots show no text signal for `gpt-5-mini` and a length signal for Nemotron on 200 prompts; the full data narrows the confidence intervals (about ±0.04 to about ±0.015), gives the BERT judge enough training data, and is required for the interim presentation. Longer answers did not change the picture. Nemotron stays: changing a generator because of its result would bias the study; the length signal is reported and analysed (length-controlled analysis to be added).
+
+## D-035 — Final prompt list (c1): 1,500 new prompts, 500 per task type
+- Date: 2026-12-02
+- By: both (stated by Ido as a joint decision of Ido and Oren on 2026-12-02)
+- Status: Active. Settles the open points of D-021 (flags, time-sensitive prompts, balance)
+- Decision:
+  - Size and balance: 1,500 source prompts, 500 open QA, 500 brainstorm, 500 short writing. Three task types only; classification is not added (D-025 rejected): its answers are one or two words, leaving almost no text for a detector, and many of its prompts carry an embedded list to translate.
+  - Filters: the same eligibility rule as the pilot (`is_eligible` in `src/data/translation_sample.py`): drop every flagged prompt (language-specific, embedded text, reasoning) and every prompt that matches the time-word filter.
+  - The 200 pilot prompts (b3/b5) are excluded from the list. The pilot stays a separate development set, since its results shaped D-033 and D-034; c2 generates fresh answers for all 1,500 prompts (6,000 calls).
+  - Translation: Claude through Claude Code with the b3 settings (`configs/translation.yaml`, D-026), plus a 30-prompt hand check (10 per task type).
+- Why: A balanced list allows a per-task-type error analysis; the same filters keep the full data comparable with the pilot; excluding the pilot keeps the final test data apart from the prompts that guided our decisions.
+
