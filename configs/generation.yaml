@@ -321,9 +321,8 @@ generators:
     params:
       max_tokens: 1024
 
-  # GitHub Models (free, rate-limited per model: about 150 requests/day for "low"
-  # tier models, 50/day for "high"). Enough for a smoke test or a held-out test set.
-  # The model id is set per run with ping_models --models, or fill it in here.
+  # GitHub Models: RETIRED on 2026-07-30 (the API now answers "OK" to every call).
+  # Kept only as a record of the b7 check on 2026-12-02; do not use.
   gh_models:
     enabled: false
     provider: openai_compatible
