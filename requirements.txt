@@ -9,5 +9,10 @@ pyyaml
 datasets
 huggingface_hub
 
+# Analysis and baselines
+numpy
+scipy
+scikit-learn
+
 # Tests
 pytest
