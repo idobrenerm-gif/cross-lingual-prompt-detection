@@ -31,7 +31,7 @@ No translation answered the prompt instead of translating it.
 - `dolly-4116`: `מה הייתה הלאום של מורס` should be `מה היה הלאום` (found by Claude while reading the flagged rows).
 
 ## Automatic flags on all 200
-`latin_text` 24, `question_mark_changed` 6, `missing_number` 5, `mostly_latin` 3, `too_long` 1, `added_line_breaks` 1. Most `question_mark_changed` flags come from English questions without a question mark that Claude translated as questions. Most `missing_number` flags come from numbers written as Hebrew words, for example `5` as `חמשת`.
+`latin_text` 24, `question_mark_changed` 6, `missing_number` 5, `mostly_latin` 3, `too_long` 1, `added_line_breaks` 1. All 6 `question_mark_changed` flags are English prompts without a question mark whose translation has one. All 5 `missing_number` flags are numbers written as Hebrew words, for example `5` as `חמשת` and `1st` as `א'`.
 
 ## Limits
 - 30 of 200 is a small sample. 3 of 30 does not give a precise error rate for all 200.
