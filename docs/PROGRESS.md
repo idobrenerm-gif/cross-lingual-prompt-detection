@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-02 — Ido (with Oren) — c1 done; c2 batch 1 checked; full c2 run overnight
+- Ido and Oren worked on this together; Oren agrees with everything in this session's entries (c1 settings D-035, the pilot summary, the merges and the c2 plan), as stated by Ido.
+- Merged pull request 8 (`ido/c1-prompt-list`: c1 sampling code, 1,500 prompts and translations) and pull request 9 (pilot figures) into `main`. c1 marked done on the board and in this file's roadmap mirror; b3 and b4, done on the board earlier, are now marked done here too.
+- c2: `build-inputs` wrote `data/processed/c2_inputs.jsonl` (1,500 prompts, 0 skipped); the dry run builds 3,000 prompts per generator with the D-024 wording.
+- c2 batch 1 (`--limit 50`, run name `c2_main`, both generators, 200 calls), checked by Claude: 200 of 200 ok on the first attempt, no errors, all `finish_reason: stop`; served models `private/nvidia/nemotron-3.5-super-120b-a12b` and `gpt-5-mini-2025-08-07`; settings hashes equal to the pilot's (`59f16a4365063205`, `5718bb7cd46175a1`); no answer without Hebrew and none over 280 characters. Mean length H vs E: Nemotron 157 vs 139, `gpt-5-mini` 136 vs 135 (these 50 prompts are all open QA). Nemotron ran at about 20 calls per minute, below the planned 40.
+- Next: Ido runs the rest of c2 overnight (two terminals, one per generator; about 2.5 hours for Nemotron). Then Claude checks and commits the outputs and `c2_inputs.jsonl`. Oren fills in the c1 hand-check sheet (`data/samples/c1_review_check_1.csv`).
+
 ## 2026-12-02 — Ido — c1 translated: 1,500 of 1,500 ok (pull request 8)
 - Ido ran the translation on his Claude plan (`--sample data/processed/c1_prompts_en.jsonl`): 1,500 of 1,500 `status: ok` on the first attempt, all `claude-opus-5-5`, Claude Code 2.1.316, settings hash `48e11770e2ce071c` (the same as b3). About 45 minutes of call time.
 - Claude read every prompt flagged `too_long`, `added_line_breaks` or `mostly_latin` (18). 16 are fine (names and terms kept in English, as the rules say). 2 were broken and were translated again with `--redo` and the same settings: `no_robots-ac8d9905…` (Claude's reasoning and two versions in the output) and `no_robots-a4c21bbc…` (a stray `##` line). Both are clean now; the records keep the reason.
