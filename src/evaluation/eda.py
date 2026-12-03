@@ -10,7 +10,7 @@ two prompt conditions per generator:
 Every prompt has one answer per condition and generator, so H and E are compared
 as pairs (same prompt, same generator). Differences are always E minus H.
 
-Rule (see docs/OPEN_QUESTIONS.md): the label comparisons use the train split only,
+Rule (D-040): the label comparisons use the train split only,
 so the test set does not shape feature choices (D-038). Counts and the leakage
 checks use both splits.
 """
