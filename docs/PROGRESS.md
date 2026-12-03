@@ -4,6 +4,15 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Ido — e1 related-work research for Oren (`docs/RELATED_WORK.md`)
+- Done by Ido's Claude for Oren's task e1, following `docs/E1_RESEARCH_RUN.md`. e1 stays Oren's and is not marked done.
+- Checked all 9 starting candidates from the proposal deck (appendix E3): all exist. Corrections: Guo et al. is ACL 2025 (not 2024), Sun et al. is ICML 2025; Valentini et al. 2026 and Nguyen et al. 2026 are preprints with 0 citations.
+- Searched Google Scholar (20 queries over the 3 areas, plus one exact-title query per candidate) and opened every paper page; 24 papers in the long lists. All citation counts are from Google Scholar, checked 2026-12-03 (no CAPTCHA); Semantic Scholar's API was rate-limited and not used.
+- Proposed (by the draft selection rules, not agreed): area 1 Guo et al. 2025 (ACL; runner-up Nguyen et al. 2026, or Enomoto et al. 2025 if peer review is preferred); area 2 Valentini et al. 2026 (preprint; runner-up Li et al. 2025, ACL); area 3 Zhang, Morris & Shmatikov 2024 (output2prompt, EMNLP; runner-up Sun et al. 2025, ICML). Each has a block with the fields the e2 table needs (task, models, data, metrics, results, limitations, relation to us).
+- Gap from the deck (appendix E1) still holds; two refinements written in `docs/RELATED_WORK.md` (prompt content leaks into outputs per output2prompt; Nguyen et al.'s large length effects vs our null `gpt-5-mini` result).
+- No Scholar count needs a hand check; a few dates and details are marked "not checked" in the file.
+- Next: Oren reviews `docs/RELATED_WORK.md`, agrees the 3 papers with Ido and closes e1; then e2.
+
 ## 2026-12-03 — Ido — e4 finished: successes slide, visual check, results figure in the repo (pull request 17)
 - New slide "Where the judge is right, it is mostly length": two of the joint DictaBERT's most confident correct test pairs (`dolly-5185` Nemotron, `dolly-5759` gpt-5-mini). Among the 30 most confident correct pairs per generator, the H answer is the longer one in 29 of 30 (Nemotron) and 21 of 30 (gpt-5-mini); 365 of 596 test pairs are ranked correctly. So successes and errors tell one story: the judge mostly reads length. Test pairs, for reporting only (D-041). This closes the guide's "representative successes" gap.
 - Visual check of all filled slides (local preview with the deck's fonts): the "what changed" table ran 65 px past the bottom margin (column widths fixed); year ranges in Hebrew answers displayed reversed in right-to-left text (fixed with left-to-right spans); Hebrew openers inside English text were jumbled (fixed). All slides now end above the footer.
