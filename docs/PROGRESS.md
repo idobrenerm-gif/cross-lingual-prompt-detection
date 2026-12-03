@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Ido — e6: pipeline diagram; interim deck assembled
+- Done by Ido at his request (the board lists e6 under Oren).
+- Replaced the pipeline placeholder in the interim deck (artifact https://claude.ai/artifact/5yA7awQstw57LHKV2stSGb) with a 6-step diagram and real counts from `data/README.md`: source prompts (8,130 in the pool), filter and sample (1,500), Claude translation (H), generation by gpt-5-mini and Nemotron (4 answers per prompt), cleaning and split by prompt (5,960 answers), judge (test AUC). Below it, one real output record from train (dolly-10277, E answer).
+- The deck now has all 13 slides and no placeholders. Every slide fits above the footer at 1920x1080 (checked in a local preview).
+- Still open: e7 bot review and timed rehearsal; PPT and PDF exports into `slides/` after feedback (e9).
+
 ## 2026-12-03 — Ido — e1/e2 merged into the interim deck (Part 2)
 - Replaced the related-work placeholder in the interim deck (artifact https://claude.ai/artifact/5yA7awQstw57LHKV2stSGb) with Oren's comparison table (`slides/interim/e2_related_work.html`, D-043, D-044).
 - Same 3 papers, our project and the 8 guide columns, transposed to fit the deck (papers as columns, 24px minimum font) and shortened per cell. Full text stays in `docs/RELATED_WORK.md`; the gap paragraph and the Nguyen et al. 2026 spoken note moved to the speaker notes.
