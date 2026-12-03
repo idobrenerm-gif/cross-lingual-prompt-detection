@@ -1,7 +1,7 @@
 # Related Work (task e1)
 
 - Written: 2026-12-03 by Ido's Claude, for Oren's task e1 (owner Oren, due 2026-12-04), following `docs/E1_RESEARCH_RUN.md`.
-- Status: **proposal only.** The 3 proposed papers and the selection rules are not agreed yet (see `docs/OPEN_QUESTIONS.md`). Oren reviews this page, agrees the final 3 with Ido, and closes e1 on the board.
+- Status: **agreed on 2026-12-03 (D-043).** Final 3: Guo et al. 2025 (area 1), Valentini et al. 2026 (area 2), **Sun et al. 2025 (area 3)**. In area 3 the runner-up below was chosen over the proposed output2prompt, which stays in the Gap paragraph. The selection rules below are agreed. Citation counts for Guo, Sun and Valentini were re-checked on Google Scholar on 2026-12-03 (Oren's Claude) and match.
 - Feeds task e2 (comparison table). The lecturer's midterm guide asks for at least 3 papers chosen for being recent, influential or directly related, compared in one table with these columns: title and year, research task, models or methods, datasets, evaluation metrics, main results, limitations, relationship to our project (https://www.apartsin.com/teaching/guides/midterm-presentation.html). Each block below has these fields.
 
 ## How we searched

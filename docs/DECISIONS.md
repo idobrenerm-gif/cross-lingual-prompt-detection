@@ -318,3 +318,17 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 - Status: Active. D-038 (split) is unchanged
 - Decision: The c3 train/test split stays as it is. d2 found 19 pairs of Dolly prompts that ask nearly the same question in different words (answer cosine >= 0.95), with one prompt in train and one in test (15 of 298 test prompts). They are not re-grouped; this is reported as a limitation in `data/README.md` and in the results.
 - Why: both answers of a prompt (H and E) are always on the same side of the split, so a paraphrased topic seen in train carries both labels and cannot give the label away; it only makes those test prompts less new. Re-splitting would change the D-038 split after d3 (and the first d4 run) used it.
+
+## D-043 — e1: the 3 related papers and the selection rules
+- Date: 2026-12-03
+- By: both (Oren and Ido together, stated by Oren on 2026-12-03; papers researched by Ido's Claude, final pick proposed by Oren's Claude)
+- Status: Active
+- Decision:
+  - The 3 papers for the interim comparison table (e2), one per area:
+    1. Prompt-language effects: Guo et al. 2025, "Do Large Language Models Have an English Accent?", ACL 2025.
+    2. Translationese: Valentini et al. 2026, "An Investigation of Translationese in the Generations of Multilingual Large Language Models", arXiv preprint (August 2026); the table marks it as a preprint.
+    3. AI-text detection / attribution: Sun et al. 2025, "Idiosyncrasies in Large Language Models", ICML 2025. This replaces Ido's Claude's proposal, Zhang, Morris & Shmatikov 2024 (output2prompt, EMNLP), which stays in the Gap paragraph.
+  - Nguyen et al. 2026 (preprint) may appear as an extra row or a spoken note: its large length effects contrast with our `gpt-5-mini` result (d1).
+  - Selection rules: closeness to our question first; recent (2025-2026 preferred, a 2024 paper only if foundational and highly cited, older papers as background only); well cited for its age; peer-reviewed beats preprint when closeness is equal; record which models each paper tested.
+  - Details, citation counts and the fields for e2: `docs/RELATED_WORK.md`.
+- Why: Guo is peer-reviewed, cited (69 on Google Scholar) and nearest to our question. Valentini has no citations yet, but its runner-up (Li et al. 2025) studies LLM translation quality, which is far from our question; the lecturer's guide accepts papers that are "directly related", and Valentini describes our main risk (translationese). Sun (73 citations) is from 2025, so it meets the rules without an exception, trains a per-text classifier as our judges do, and explains the generator confound seen in d5; output2prompt reads 64 outputs per prompt and generates text, a setup further from ours. Citation counts for Guo, Sun and Valentini were re-checked on Google Scholar by Oren's Claude on 2026-12-03 and match the file.

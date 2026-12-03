@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Oren — e1 done: 3 related papers agreed (D-043)
+- Reviewed `docs/RELATED_WORK.md` (by Ido's Claude) against `docs/E1_RESEARCH_RUN.md`: all required sections and e2 fields are there. Opened 4 links (Guo, Valentini, output2prompt, Sun): titles, authors and venues match. Google Scholar counts re-checked for Guo (69), Sun (73) and Valentini (0): they match; OpenAlex counts for 5 papers are close.
+- Oren and Ido agreed the final 3 (D-043): Guo et al. 2025 (ACL), Valentini et al. 2026 (preprint), Sun et al. 2025 (ICML). Sun replaces the proposed output2prompt in area 3. The selection rules are agreed too.
+- Updated the status line of `docs/RELATED_WORK.md`; both related-work questions moved to Resolved in `docs/OPEN_QUESTIONS.md`.
+- Next: e2 (Oren, due 2026-12-06) builds the comparison table from the blocks in `docs/RELATED_WORK.md`. Oren marks e1 done on the board.
+
 ## 2026-12-03 — Oren — d2 data diversity: duplicates, vocabulary, embedding picture (branch `oren/d2-diversity`)
 - Part 2 of `notebooks/01_data_exploration.ipynb` (figures 7-10, each with a caption), helpers in `src/evaluation/diversity.py`, tests in `tests/test_diversity.py` (8 new tests pass; full suite 74 of 74 with `PYTHONUTF8=1`, without it one `test_generate.py` test fails on a Windows console encoding error). New figures: `visuals/result_figures/d2_near_duplicates.png`, `d2_vocabulary.png`, `d2_umap_condition.png`, `d2_umap_task_generator.png`.
 - Embeddings: `intfloat/multilingual-e5-base` (not one of our judges), normalized, CPU, about 12 minutes for 5,960 answers; cached in `data/processed/d2/` (git-ignored). New requirements: `sentence-transformers`, `umap-learn`. Rule D-040: duplicate and leakage checks on both splits, every H vs E comparison on train only.
