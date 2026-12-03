@@ -15,6 +15,10 @@ scipy
 scikit-learn
 matplotlib
 
+# Diversity analysis (d2): sentence embeddings and UMAP
+sentence-transformers
+umap-learn
+
 # Fine-tuned judges (BERT); on a Mac torch uses the MPS backend
 torch
 transformers

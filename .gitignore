@@ -225,3 +225,6 @@ __marimo__/
 
 # macOS
 .DS_Store
+
+# d2 embedding cache (rebuilt by notebooks/01_data_exploration.ipynb)
+data/processed/d2/
