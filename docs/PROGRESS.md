@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Ido — e5: completion plan slide (interim deck, Part 6)
+- Replaced the plan placeholder in the interim deck (artifact https://claude.ai/artifact/5yA7awQstw57LHKV2stSGb) with a 7-row table: task and scope, owner, due date, expected output, risk and fallback.
+- Rows follow `docs/ROADMAP.md` dates (f1–f10, g, h); no dates changed. Rows tied to current evidence: length-matched test (f9) from the length cue in EDA, successes and errors; detectability score with CI per generator because gpt-5-mini is near chance.
+- Last row: final presentation (2027-01-13) and repository submission (2027-01-27), as the guide requires.
+- Remaining deck placeholders: related work (e1/e2, Oren) and pipeline (e6, Oren).
+
 ## 2026-12-03 — Ido — e1 related-work research for Oren (`docs/RELATED_WORK.md`)
 - Done by Ido's Claude for Oren's task e1, following `docs/E1_RESEARCH_RUN.md`. e1 stays Oren's and is not marked done.
 - Checked all 9 starting candidates from the proposal deck (appendix E3): all exist. Corrections: Guo et al. is ACL 2025 (not 2024), Sun et al. is ICML 2025; Valentini et al. 2026 and Nguyen et al. 2026 are preprints with 0 citations.
