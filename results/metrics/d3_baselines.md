@@ -14,6 +14,20 @@ Label 1 = `en_suffix`, label 0 = `he_prompt`. Train CV uses the fixed c3 folds (
 | joint | tfidf_char_lr | 0.536 [0.524, 0.547] | 0.552 [0.529, 0.575] | 0.577 |
 | joint | tfidf_word_lr | 0.512 [0.499, 0.525] | 0.515 [0.487, 0.542] | 0.547 |
 
+## Model comparisons on test (paired bootstrap over prompts)
+
+| generator | AUC difference | diff [95% CI] | p |
+|---|---|---|---|
+| gpt-5-mini | artifacts_lr - tfidf_char_lr | -0.008 [-0.048, +0.034] | 0.720 |
+| gpt-5-mini | artifacts_lr - tfidf_word_lr | +0.023 [-0.023, +0.070] | 0.292 |
+| gpt-5-mini | tfidf_char_lr - tfidf_word_lr | +0.031 [-0.005, +0.067] | 0.086 |
+| nemotron | artifacts_lr - tfidf_char_lr | +0.036 [+0.003, +0.075] | 0.039 |
+| nemotron | artifacts_lr - tfidf_word_lr | +0.063 [+0.023, +0.104] | 0.001 |
+| nemotron | tfidf_char_lr - tfidf_word_lr | +0.027 [-0.011, +0.063] | 0.155 |
+| joint | artifacts_lr - tfidf_char_lr | +0.008 [-0.018, +0.035] | 0.547 |
+| joint | artifacts_lr - tfidf_word_lr | +0.045 [+0.013, +0.077] | 0.003 |
+| joint | tfidf_char_lr - tfidf_word_lr | +0.037 [+0.011, +0.063] | 0.002 |
+
 ## Test AUC by task type
 
 | generator | model | task type | AUC [95% CI] |

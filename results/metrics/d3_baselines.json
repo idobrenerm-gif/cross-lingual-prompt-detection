@@ -495,5 +495,85 @@
         }
       }
     }
+  },
+  "comparisons": {
+    "gpt-5-mini": {
+      "artifacts_lr - tfidf_char_lr": {
+        "diff": -0.008,
+        "ci95": [
+          -0.048,
+          0.034
+        ],
+        "p": 0.72
+      },
+      "artifacts_lr - tfidf_word_lr": {
+        "diff": 0.023,
+        "ci95": [
+          -0.023,
+          0.07
+        ],
+        "p": 0.292
+      },
+      "tfidf_char_lr - tfidf_word_lr": {
+        "diff": 0.031,
+        "ci95": [
+          -0.005,
+          0.067
+        ],
+        "p": 0.086
+      }
+    },
+    "nemotron": {
+      "artifacts_lr - tfidf_char_lr": {
+        "diff": 0.036,
+        "ci95": [
+          0.003,
+          0.075
+        ],
+        "p": 0.039
+      },
+      "artifacts_lr - tfidf_word_lr": {
+        "diff": 0.063,
+        "ci95": [
+          0.023,
+          0.104
+        ],
+        "p": 0.001
+      },
+      "tfidf_char_lr - tfidf_word_lr": {
+        "diff": 0.027,
+        "ci95": [
+          -0.011,
+          0.063
+        ],
+        "p": 0.155
+      }
+    },
+    "joint": {
+      "artifacts_lr - tfidf_char_lr": {
+        "diff": 0.008,
+        "ci95": [
+          -0.018,
+          0.035
+        ],
+        "p": 0.547
+      },
+      "artifacts_lr - tfidf_word_lr": {
+        "diff": 0.045,
+        "ci95": [
+          0.013,
+          0.077
+        ],
+        "p": 0.003
+      },
+      "tfidf_char_lr - tfidf_word_lr": {
+        "diff": 0.037,
+        "ci95": [
+          0.011,
+          0.063
+        ],
+        "p": 0.002
+      }
+    }
   }
 }

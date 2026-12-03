@@ -24,3 +24,14 @@ def test_split_by_generator_adds_joint():
     rows[0]["generator"] = "h"
     out = bl.split_by_generator(rows)
     assert set(out) == {"g", "h", "joint"} and len(out["joint"]) == 4
+
+
+def test_paired_auc_diff_sees_a_better_model_and_no_gap_for_itself():
+    import numpy as np
+    rows = _rows()
+    y = bl.labels(rows)
+    good, noise = y + 0.0, np.random.default_rng(0).random(len(rows))
+    better = bl.paired_auc_diff(rows, good, noise)
+    assert better["diff"] > 0.3 and better["ci95"][0] > 0 and better["p"] < 0.01
+    same = bl.paired_auc_diff(rows, noise, noise)
+    assert same["diff"] == 0 and same["p"] == 1.0

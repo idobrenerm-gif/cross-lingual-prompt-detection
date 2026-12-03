@@ -6,7 +6,8 @@ both generators pooled ("joint"), each baseline from `pilot_analysis` is:
      written by c3 (folds are by prompt id, so the answers to one prompt stay together);
   2. trained on the whole train part and scored once on the test set (the main result).
 Metrics: ROC AUC with a bootstrap 95% CI over prompts, and paired accuracy. Test results
-are also broken down by task type.
+are also broken down by task type. Models are compared on the test set with a paired
+bootstrap over prompts of the AUC difference (95% CI and two-sided p).
 
 Usage:
   python -m src.evaluation.baselines --out results/metrics/d3_baselines
@@ -17,7 +18,10 @@ import argparse
 import json
 from pathlib import Path
 
+from itertools import combinations
+
 import numpy as np
+from sklearn.metrics import roc_auc_score
 
 from src.evaluation import pilot_analysis as pa
 
@@ -57,6 +61,26 @@ def by_task(rows: list[dict], scores: np.ndarray) -> dict:
     return out
 
 
+def paired_auc_diff(rows: list[dict], a: np.ndarray, b: np.ndarray) -> dict:
+    """AUC(a) - AUC(b) on the same answers, with a paired bootstrap over prompts
+    (both models are scored on each resample). p = two-sided bootstrap p-value."""
+    y = labels(rows)
+    groups = np.array([r["prompt_id"] for r in rows])
+    uniq = np.unique(groups)
+    index = {g: np.where(groups == g)[0] for g in uniq}
+    rng = np.random.default_rng(pa.SEED)
+    boot = []
+    for _ in range(pa.N_BOOT):
+        pick = np.concatenate([index[g] for g in rng.choice(uniq, size=len(uniq), replace=True)])
+        if len(set(y[pick])) == 2:
+            boot.append(roc_auc_score(y[pick], a[pick]) - roc_auc_score(y[pick], b[pick]))
+    boot = np.array(boot)
+    lo, hi = np.percentile(boot, [2.5, 97.5])
+    p = min(1.0, 2 * min(np.mean(boot <= 0), np.mean(boot >= 0)))
+    return {"diff": round(float(roc_auc_score(y, a) - roc_auc_score(y, b)), 3),
+            "ci95": [round(float(lo), 3), round(float(hi), 3)], "p": round(float(p), 4)}
+
+
 def split_by_generator(rows: list[dict]) -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = {}
     for r in rows:
@@ -78,11 +102,14 @@ def main() -> int:
     pred_dir = Path("results/predictions")
     pred_dir.mkdir(parents=True, exist_ok=True)
 
+    report["comparisons"] = {}
     for gen in train:
         report["results"][gen] = {}
+        test_by_model = {}
         for name in MODELS:
             cv = pa.auc_with_ci(train[gen], cv_scores(train[gen], name))
             scores = test_scores(train[gen], test[gen], name)
+            test_by_model[name] = scores
             res = pa.auc_with_ci(test[gen], scores)
             res["by_task_type"] = by_task(test[gen], scores)
             report["results"][gen][name] = {"train_cv": cv, "test": res}
@@ -93,6 +120,12 @@ def main() -> int:
                                         "prompt_id": r["prompt_id"], "task_type": r["task_type"],
                                         "condition": r["condition"],
                                         "score_en_suffix": round(float(s), 6)}) + "\n")
+
+        report["comparisons"][gen] = {
+            f"{a} - {b}": paired_auc_diff(test[gen], test_by_model[a], test_by_model[b])
+            for a, b in combinations(MODELS, 2)}
+        for k, v in report["comparisons"][gen].items():
+            print(f"[{gen}] {k}: {v}", flush=True)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.with_suffix(".json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
@@ -109,6 +142,11 @@ def main() -> int:
         for name, r in models.items():
             md.append(f"| {gen} | {name} | {cell(r['train_cv'])} | {cell(r['test'])} | "
                       f"{r['test']['paired_accuracy']:.3f} |")
+    md += ["", "## Model comparisons on test (paired bootstrap over prompts)", "",
+           "| generator | AUC difference | diff [95% CI] | p |", "|---|---|---|---|"]
+    for gen, comps in report["comparisons"].items():
+        for k, v in comps.items():
+            md.append(f"| {gen} | {k} | {v['diff']:+.3f} [{v['ci95'][0]:+.3f}, {v['ci95'][1]:+.3f}] | {v['p']:.3f} |")
     md += ["", "## Test AUC by task type", "", "| generator | model | task type | AUC [95% CI] |",
            "|---|---|---|---|"]
     for gen, models in report["results"].items():
