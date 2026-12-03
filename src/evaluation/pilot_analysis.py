@@ -157,10 +157,12 @@ def auc_with_ci(rows: list[dict], scores: np.ndarray) -> dict:
         if len(set(y[pick])) == 2:
             boot.append(roc_auc_score(y[pick], scores[pick]))
     lo, hi = np.percentile(boot, [2.5, 97.5])
-    # paired accuracy: per prompt, does the English-prompt answer score higher?
-    by_prompt: dict[str, dict] = {}
+    # paired accuracy: per prompt and generator, does the English-prompt answer score higher?
+    # Keyed by generator too, so pooled rows give one pair per generator instead of
+    # overwriting one generator's scores with the other's.
+    by_prompt: dict[tuple, dict] = {}
     for r, s in zip(rows, scores):
-        by_prompt.setdefault(r["prompt_id"], {})[r["condition"]] = s
+        by_prompt.setdefault((r.get("generator"), r["prompt_id"]), {})[r["condition"]] = s
     pairs = [(v[POSITIVE], v[NEGATIVE]) for v in by_prompt.values()]
     paired_acc = float(np.mean([e > h for e, h in pairs]) + 0.5 * np.mean([e == h for e, h in pairs]))
     return {"auc": round(float(auc), 3), "ci95": [round(float(lo), 3), round(float(hi), 3)],

@@ -90,9 +90,9 @@ Label 1 = `en_suffix` (English prompt + "Answer in Hebrew"), label 0 = `he_promp
 
 | model | result |
 |---|---|
-| artifacts_lr | 0.560 [0.530, 0.591] | 0.730 |
-| tfidf_char_lr | 0.549 [0.513, 0.587] | 0.610 |
-| tfidf_word_lr | 0.555 [0.512, 0.599] | 0.580 |
+| artifacts_lr | 0.560 [0.530, 0.591] | 0.650 |
+| tfidf_char_lr | 0.549 [0.513, 0.587] | 0.600 |
+| tfidf_word_lr | 0.555 [0.512, 0.599] | 0.562 |
 
 ## Transfer between generators (train -> test)
 

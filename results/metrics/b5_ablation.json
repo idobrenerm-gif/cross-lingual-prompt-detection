@@ -59,7 +59,7 @@
           "mean_he": 0.6981,
           "mean_en": 0.7119,
           "mean_diff_en_minus_he": 0.0138,
-          "wilcoxon_p": 0.012350815982168036
+          "wilcoxon_p": 0.012350815982168039
         },
         "digit_ratio": {
           "mean_he": 0.011,
@@ -216,19 +216,19 @@
           "mean_he": 29.59,
           "mean_en": 25.93,
           "mean_diff_en_minus_he": -3.66,
-          "wilcoxon_p": 4.795840058182678e-09
+          "wilcoxon_p": 4.795840058182679e-09
         },
         "latin_ratio": {
           "mean_he": 0.1924,
           "mean_en": 0.0227,
           "mean_diff_en_minus_he": -0.1697,
-          "wilcoxon_p": 2.2637841452156656e-07
+          "wilcoxon_p": 2.263784145215665e-07
         },
         "hebrew_ratio": {
           "mean_he": 0.5566,
           "mean_en": 0.7357,
           "mean_diff_en_minus_he": 0.1791,
-          "wilcoxon_p": 1.4420080228034617e-13
+          "wilcoxon_p": 1.4420080228034615e-13
         },
         "digit_ratio": {
           "mean_he": 0.0137,
@@ -252,7 +252,7 @@
           "mean_he": 0.085,
           "mean_en": 0.035,
           "mean_diff_en_minus_he": -0.05,
-          "wilcoxon_p": 0.1829254760169361
+          "wilcoxon_p": 0.1829254760169362
         },
         "numbered_list": {
           "mean_he": 0.12,
@@ -264,7 +264,7 @@
           "mean_he": 0.0191,
           "mean_en": 0.0175,
           "mean_diff_en_minus_he": -0.0015,
-          "wilcoxon_p": 0.12427915430391841
+          "wilcoxon_p": 0.12427915430391838
         },
         "final_punct": {
           "mean_he": 0.75,
@@ -421,7 +421,7 @@
         0.561,
         0.611
       ],
-      "paired_accuracy": 0.732,
+      "paired_accuracy": 0.637,
       "n_answers": 800,
       "n_prompts": 200
     },
@@ -431,7 +431,7 @@
         0.516,
         0.577
       ],
-      "paired_accuracy": 0.58,
+      "paired_accuracy": 0.517,
       "n_answers": 800,
       "n_prompts": 200
     },
@@ -441,7 +441,7 @@
         0.522,
         0.589
       ],
-      "paired_accuracy": 0.57,
+      "paired_accuracy": 0.551,
       "n_answers": 800,
       "n_prompts": 200
     }

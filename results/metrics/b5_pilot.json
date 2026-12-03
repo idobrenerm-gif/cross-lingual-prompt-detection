@@ -2,6 +2,7 @@
   "run_dir": "data/raw/generations/b5_pilot",
   "positive_label": "en_suffix",
   "negative_label": "he_prompt",
+  "hebrew_only": false,
   "folds": 5,
   "bootstrap": 2000,
   "seed": 20261202,
@@ -52,13 +53,13 @@
           "mean_he": 0.0526,
           "mean_en": 0.0475,
           "mean_diff_en_minus_he": -0.0051,
-          "wilcoxon_p": 0.43583097282188255
+          "wilcoxon_p": 0.43583097282188266
         },
         "hebrew_ratio": {
           "mean_he": 0.7012,
           "mean_en": 0.7119,
           "mean_diff_en_minus_he": 0.0107,
-          "wilcoxon_p": 0.009983808753051557
+          "wilcoxon_p": 0.009983808753051555
         },
         "digit_ratio": {
           "mean_he": 0.0117,
@@ -227,13 +228,13 @@
           "mean_he": 0.7307,
           "mean_en": 0.7357,
           "mean_diff_en_minus_he": 0.005,
-          "wilcoxon_p": 0.12644717893596838
+          "wilcoxon_p": 0.12644717893596835
         },
         "digit_ratio": {
           "mean_he": 0.0133,
           "mean_en": 0.0126,
           "mean_diff_en_minus_he": -0.0007,
-          "wilcoxon_p": 0.08063484256245892
+          "wilcoxon_p": 0.08063484256245891
         },
         "emoji": {
           "mean_he": 0.085,
@@ -420,7 +421,7 @@
         0.533,
         0.576
       ],
-      "paired_accuracy": 0.712,
+      "paired_accuracy": 0.621,
       "n_answers": 800,
       "n_prompts": 200
     },
@@ -430,7 +431,7 @@
         0.51,
         0.571
       ],
-      "paired_accuracy": 0.557,
+      "paired_accuracy": 0.555,
       "n_answers": 800,
       "n_prompts": 200
     },
@@ -440,7 +441,7 @@
         0.476,
         0.54
       ],
-      "paired_accuracy": 0.473,
+      "paired_accuracy": 0.492,
       "n_answers": 800,
       "n_prompts": 200
     }

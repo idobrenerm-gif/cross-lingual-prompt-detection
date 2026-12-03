@@ -103,7 +103,7 @@
         0.526,
         0.569
       ],
-      "paired_accuracy": 0.617,
+      "paired_accuracy": 0.572,
       "n_answers": 800,
       "n_prompts": 200,
       "by_task_type": {
@@ -113,7 +113,7 @@
             0.531,
             0.604
           ],
-          "paired_accuracy": 0.701,
+          "paired_accuracy": 0.634,
           "n_answers": 268,
           "n_prompts": 67
         },
@@ -123,7 +123,7 @@
             0.519,
             0.599
           ],
-          "paired_accuracy": 0.634,
+          "paired_accuracy": 0.571,
           "n_answers": 268,
           "n_prompts": 67
         },
@@ -133,7 +133,7 @@
             0.476,
             0.554
           ],
-          "paired_accuracy": 0.515,
+          "paired_accuracy": 0.511,
           "n_answers": 264,
           "n_prompts": 66
         }

@@ -4,6 +4,20 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Ido — Fix: paired accuracy on pooled (joint) results (branch `ido/d3-baselines`)
+- Bug in `pilot_analysis.auc_with_ci`: pairs were keyed by prompt id only, so on pooled rows (both generators) one generator's scores overwrote the other's and pairs could mix generators. Now keyed by (generator, prompt id). Per-generator results, AUCs and CIs were not affected. Regression test in `tests/test_pilot_analysis.py`.
+- Rerun (same seeds, AUCs unchanged): `d3_baselines`, `b5_pilot`, `b5_long`, `b5_ablation`, `b5_ablation_hebrew_only`. The BERT joint rows (`b5_bert`, `b5_long_bert`) were recomputed from the saved out-of-fold predictions, no retraining.
+- Joint paired accuracy, old to new: d3 test artifacts 0.674 to 0.581, TF-IDF char 0.577 to 0.565, word 0.547 to 0.524; `b5_bert` 0.617 to 0.572; `b5_long_bert` 0.660 to 0.595; `b5_pilot` artifacts 0.732 to 0.637. No numbers in `docs/` quoted the old joint paired accuracies.
+
+## 2026-12-03 — Ido — d3 baselines run on the c3 split (branch `ido/d3-baselines`)
+- New script `src/evaluation/baselines.py` (`python -m src.evaluation.baselines --out results/metrics/d3_baselines`), reusing the pilot models from `src/evaluation/pilot_analysis.py`: artifacts-only LR, TF-IDF char n-grams + LR, TF-IDF word n-grams + LR. Per generator and pooled (`joint`).
+- Protocol (D-038): grouped CV on train with the fixed c3 `fold` column, then one fit on all of train scored once on the test set. Runtime about 2 minutes on a Mac, CPU only, no API calls.
+- Test AUC [95% CI]: `gpt-5-mini` artifacts 0.534 [0.505, 0.563], TF-IDF char 0.542 [0.509, 0.574]; Nemotron artifacts 0.609 [0.581, 0.636], TF-IDF char 0.573 [0.538, 0.605]; joint artifacts 0.560 [0.539, 0.580], TF-IDF char 0.552 [0.529, 0.575]. Word n-grams are weakest (0.51-0.55).
+- Model comparisons on test: paired bootstrap over prompts of the AUC difference (95% CI, two-sided p), in the same report. Nemotron: artifacts minus TF-IDF char +0.036 [+0.003, +0.075], p 0.039; artifacts minus TF-IDF word +0.063 [+0.023, +0.104], p 0.001. `gpt-5-mini`: no pair differs (all CIs include 0). Joint: both artifacts and TF-IDF char beat TF-IDF word (p 0.003, 0.002); artifacts vs TF-IDF char +0.008, p 0.55.
+- Reading: the signal is weak but above chance for every model except TF-IDF word (its CI includes 0.5 for `gpt-5-mini` and joint). Nemotron is more detectable than `gpt-5-mini` (artifacts CIs do not overlap). For Nemotron the artifacts-only model is at least as good as TF-IDF char; the edge (p 0.039) is borderline and would not survive a correction over the 9 comparisons, so read it as "surface features carry most of the Nemotron signal", not as a firm win.
+- Output: `results/metrics/d3_baselines.{json,md}` (incl. test AUC by task type), test scores in `results/predictions/d3_baselines_*_test.jsonl`. Test: `tests/test_baselines.py`.
+- Next: d4 (first DictaBERT run) against these numbers.
+
 ## 2026-12-03 — Oren — Licenses decided (D-039): MIT for code, per-source licenses for data
 - Oren and Ido decided together (D-039): code under MIT (new `LICENSE` in the repo root); data licensed per record by the source of its prompt: Dolly records CC BY-SA 4.0 (3,840 answers, 960 prompts), No Robots records CC BY-NC 4.0 (2,120 answers, 530 prompts). Generated answers stay subject to the generator services' terms (notice in `data/README.md`).
 - The earlier idea of one CC BY-NC-SA 4.0 license for all the data was dropped: Dolly's ShareAlike license does not allow adding a non-commercial restriction.

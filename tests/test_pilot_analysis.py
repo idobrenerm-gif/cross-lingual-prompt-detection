@@ -33,3 +33,14 @@ def test_ok_rows_keeps_only_complete_pairs():
     kept = pa.ok_rows(rows)
     assert {r["prompt_id"] for r in kept} == {"p1", "p2", "p3"}
     assert len(kept) == 6
+
+
+def test_paired_accuracy_pairs_within_each_generator_when_pooled():
+    # Generator g ranks its pair right; generator h ranks it wrong. Pooled: 1 of 2 pairs right.
+    # Before the fix, pairs were keyed by prompt only and h's scores overwrote g's.
+    rows, scores = [], []
+    for gen, (s_en, s_he) in (("g", (0.9, 0.1)), ("h", (0.2, 0.3))):
+        for cond, s in ((pa.POSITIVE, s_en), (pa.NEGATIVE, s_he)):
+            rows.append({"prompt_id": "p0", "generator": gen, "condition": cond})
+            scores.append(s)
+    assert pa.auc_with_ci(rows, np.array(scores))["paired_accuracy"] == 0.5
