@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Ido — e7: second reviewer-bot round, length-matched AUC and near-duplicate check
+- Ido ran the course reviewer bot again on the updated deck (https://chatgpt.com/share/6b1178d7-ae28-83ed-b35e-5715d8440a2c) and asked to apply the recommended items.
+- New checks (pull request 19, branch `ido/e7-checks-2`, `results/metrics/e7_checks.md` sections 5 and 6): AUC with CI for all four models on test pairs whose E and H answers differ by at most 5, 10 or 20 characters. Every model is at 0.48–0.53; the only CI above 0.5 is gpt-5-mini DictaBERT at 20 characters, 0.55 [0.517, 0.585]. No model beats artifacts-only (smallest p 0.218). Dropping the 15 test prompts that have a near-duplicate train prompt (D-042) moves every AUC by at most 0.006 (Nemotron DictaBERT stays 0.615). Test pairs, reporting only (D-041).
+- Deck changes: cover generators and an interim-finding line; Nguyen et al. 2026 as a related-work note; data slide says all answers are synthetic and gives E/H and split counts plus the near-duplicate check; baseline AUCs with CIs; DictaBERT setup on the results slide; length-check slide defines paired accuracy (not AUC) and reports the length-matched AUC; summary retitled "So far, the signal is mostly length"; references slide with dataset revisions, model IDs and the repo URL.
+- Layout re-checked in the local preview: every edited slide ends above y 920.
+- Open: a duplicate-aware split for the final runs (see `docs/OPEN_QUESTIONS.md`).
+
 ## 2026-12-03 — Ido — e7: reviewer-bot fixes applied to the interim deck
 - At Ido's request, applied the recommended items from `docs/E7_BOT_REVIEW.md` to the interim deck (artifact https://claude.ai/artifact/5yA7awQstw57LHKV2stSGb). Now 16 slides (15 presented + 1 backup).
 - New checks on existing files (pull request 18, branch `ido/e7-checks`): `src/evaluation/e7_checks.py`, `results/metrics/e7_checks.md`. Key result: on test pairs of near-equal length (within 10 characters) per-generator DictaBERT is at chance: gpt-5-mini 0.51 [0.41, 0.60], Nemotron 0.45 [0.33, 0.57]. Nemotron is right 0.93 when H is longer and 0.19 when E is longer (a length rule); gpt-5-mini 0.65 / 0.64 either way (not a length rule). Joint DictaBERT error rate 40% gpt-5-mini, 36% Nemotron (short writing 49%). Data quality: no empty answers, no answer repeated across prompts, refusal-like answers rare in both conditions. AUC unchanged without prompts whose translation kept Latin words. Test pairs, reporting only (D-041).

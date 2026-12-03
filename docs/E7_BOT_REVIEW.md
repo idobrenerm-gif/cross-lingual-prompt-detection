@@ -4,6 +4,8 @@ Ido with Claude, 2026-12-03. Not yet agreed with Oren.
 
 **Status (2026-12-03):** Ido asked to apply the recommended items. Done: all of B, plus M2, M6, S5 and the slide-12 translation check from C (`results/metrics/e7_checks.md`, pull request 18). Not done: figure value labels (P1: the results figure already prints each AUC; values also in the notes), E/H wording audit beyond the edited slides (P4), D items. See `docs/PROGRESS.md`.
 
+**Round 2 (2026-12-03):** second bot run (https://chatgpt.com/share/6b1178d7-ae28-83ed-b35e-5715d8440a2c). Applied: length-matched AUC for all models at 5/10/20 characters (all 0.48–0.53, none beats artifacts), near-duplicate sensitivity (AUC moves ≤ 0.006), and wording fixes (synthetic-data statement, baseline CIs, DictaBERT setup, split counts, paired accuracy is not AUC, cover finding, Nguyen et al.). Pull request 19.
+
 - Source: the course "Midterm Report Reviewer Bot" (ChatGPT), run by Ido on the 13-slide PDF of the interim deck (artifact https://claude.ai/artifact/5yA7awQstw57LHKV2stSGb). Shared chat: https://chatgpt.com/share/6b1173fe-4e24-83ed-824a-a5f988230b50
 - Bot verdict: "Significant revision required", but "keep the overall structure, do not rebuild it". Strong: changes slide, dataset, EDA, baselines, honest negative result, error analysis, plan. Main concern: the results do not show a signal beyond length (Nemotron DictaBERT 0.615 vs artifacts 0.609, p 0.62), so the deck must say that plainly.
 - The bot saw only the slides, not the repo or the speaker notes, and had no access to the course guides (it says its guide references are descriptive, not quotes). Many of its "missing" items are already in the repo. The lecturer's midterm guide stays the binding spec; the bot is a second opinion.
