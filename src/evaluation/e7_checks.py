@@ -144,6 +144,64 @@ def translation_sensitivity(test: list[dict]) -> list[dict]:
     return out
 
 
+MODEL_FILES = {  # per-generator models only, so every model is scored on the same answers
+    "artifacts_lr": "d3_baselines_artifacts_lr_{g}_test.jsonl",
+    "tfidf_char_lr": "d3_baselines_tfidf_char_lr_{g}_test.jsonl",
+    "tfidf_word_lr": "d3_baselines_tfidf_word_lr_{g}_test.jsonl",
+    "dictabert": "d4_dictabert_{g}_test.jsonl",
+}
+
+
+def compare_on(rows: list[dict], keep: set[str], label: dict) -> list[dict]:
+    """AUC with CI of every model on the answers of the prompts in `keep`, and each
+    model's paired-bootstrap AUC difference against artifacts_lr on the same answers."""
+    from src.evaluation.baselines import paired_auc_diff
+    sel = [r for r in rows if r["prompt_id"] in keep]
+    scores = {}
+    for m, f in MODEL_FILES.items():
+        s = {p["sample_id"]: p["score_en_suffix"] for p in load(PRED / f.format(g=label["generator"]))}
+        scores[m] = np.array([s[r["sample_id"]] for r in sel])
+    out = []
+    for m, s in scores.items():
+        res = pa.auc_with_ci(sel, s)
+        diff = None if m == "artifacts_lr" else paired_auc_diff(sel, s, scores["artifacts_lr"])
+        out.append({**label, "model": m, "n_pairs": res["n_prompts"], "auc": res["auc"], "ci95": res["ci95"],
+                    "minus_artifacts": None if diff is None else diff["diff"],
+                    "diff_ci95": None if diff is None else diff["ci95"], "p": None if diff is None else diff["p"]})
+    return out
+
+
+def length_matched_auc(test: list[dict], tolerances=(5, 10, 20)) -> list[dict]:
+    """All four models on exactly the same length-matched test pairs: |len(E) - len(H)| <= tol."""
+    out = []
+    for gen in GENS:
+        rows = [r for r in test if r["generator"] == gen]
+        lens: dict[str, dict] = {}
+        for r in rows:
+            lens.setdefault(r["prompt_id"], {})[r["condition"]] = len(r["response"])
+        for tol in tolerances:
+            keep = {p for p, v in lens.items() if abs(v[E] - v[H]) <= tol}
+            out += compare_on(rows, keep, {"generator": gen, "tolerance": tol})
+    return out
+
+
+def near_dup_sensitivity(test: list[dict], threshold: float = 0.95) -> dict:
+    """Drop test prompts that have a near-duplicate train prompt (d2 rule: some answer pair
+    of the same generator with embedding cosine >= threshold), then rescore all models."""
+    from src.evaluation import diversity, eda
+    df = eda.load_c3()
+    pairs = diversity.cross_split_prompt_pairs(df, diversity.load_or_embed(df), threshold)
+    flagged = set(pairs["test_prompt"])
+    rows_out = []
+    for gen in GENS:
+        rows = [r for r in test if r["generator"] == gen]
+        all_p = {r["prompt_id"] for r in rows}
+        rows_out += compare_on(rows, all_p, {"generator": gen, "subset": "all test"})
+        rows_out += compare_on(rows, all_p - flagged, {"generator": gen, "subset": "without near-dup prompts"})
+    return {"threshold": threshold, "prompt_pairs": len(pairs), "test_prompts_dropped": len(flagged),
+            "results": rows_out}
+
+
 def table(rows: list[dict]) -> list[str]:
     keys = list(rows[0])
     fmt = lambda v: "" if v is None else (f"[{v[0]:.3f}, {v[1]:.3f}]" if isinstance(v, list) else str(v))
@@ -161,8 +219,11 @@ def main() -> int:
         "data_quality": data_quality(load(C3 / "train.jsonl") + test),
         "error_rates": error_rates(test),
         "translation_sensitivity": translation_sensitivity(test),
+        "length_matched_auc": length_matched_auc(test),
+        "near_dup_sensitivity": near_dup_sensitivity(test),
         "settings": {"near_equal_chars": NEAR_EQUAL, "bootstrap": pa.N_BOOT, "seed": pa.SEED},
     }
+    nd = res["near_dup_sensitivity"]
     a.out.with_suffix(".json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     md = ["# e7 checks (reviewer-bot follow-ups)", "",
           "Test pairs for reporting only (D-041). Paired accuracy = share of (prompt, generator) pairs "
@@ -175,7 +236,15 @@ def main() -> int:
          table(res["data_quality"]) + \
          ["", "## 3. Paired errors of the joint DictaBERT on the whole test set", ""] + table(res["error_rates"]) + \
          ["", "## 4. Translation sensitivity (test): prompts whose Hebrew translation kept Latin words", ""] + \
-         table(res["translation_sensitivity"]) + [""]
+         table(res["translation_sensitivity"]) + \
+         ["", "## 5. Length-matched AUC: all models on the same pairs", "",
+          "Pairs whose E and H answers differ by at most `tolerance` characters; per-generator models; "
+          "`minus_artifacts` = paired bootstrap AUC difference against artifacts_lr on the same answers.", ""] + \
+         table(res["length_matched_auc"]) + \
+         ["", "## 6. Near-duplicate sensitivity", "",
+          f"Test prompts with a near-duplicate train prompt (d2 rule: answers of one generator with embedding "
+          f"cosine >= {nd['threshold']}): {nd['prompt_pairs']} prompt pairs, {nd['test_prompts_dropped']} test "
+          "prompts dropped.", ""] + table(nd["results"]) + [""]
     a.out.with_suffix(".md").write_text("\n".join(md), encoding="utf-8")
     print(a.out.with_suffix(".md"))
     return 0

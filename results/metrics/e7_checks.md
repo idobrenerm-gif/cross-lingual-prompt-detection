@@ -71,3 +71,57 @@ Test pairs for reporting only (D-041). Paired accuracy = share of (prompt, gener
 | nemotron | artifacts_lr (per generator) | all | 0.609 | [0.581, 0.636] | 0.664 | 596 | 298 |
 | nemotron | artifacts_lr (per generator) | without_latin_prompts | 0.611 | [0.581, 0.641] | 0.66 | 530 | 265 |
 | nemotron | artifacts_lr (per generator) | only_latin_prompts | 0.612 | [0.519, 0.709] | 0.697 | 66 | 33 |
+
+## 5. Length-matched AUC: all models on the same pairs
+
+Pairs whose E and H answers differ by at most `tolerance` characters; per-generator models; `minus_artifacts` = paired bootstrap AUC difference against artifacts_lr on the same answers.
+
+| generator | tolerance | model | n_pairs | auc | ci95 | minus_artifacts | diff_ci95 | p |
+|---|---|---|---|---|---|---|---|---|
+| gpt-5-mini | 5 | artifacts_lr | 60 | 0.519 | [0.449, 0.587] |  |  |  |
+| gpt-5-mini | 5 | tfidf_char_lr | 60 | 0.485 | [0.409, 0.558] | -0.033 | [-0.141, 0.078] | 0.552 |
+| gpt-5-mini | 5 | tfidf_word_lr | 60 | 0.478 | [0.407, 0.547] | -0.041 | [-0.150, 0.065] | 0.473 |
+| gpt-5-mini | 5 | dictabert | 60 | 0.509 | [0.449, 0.571] | -0.01 | [-0.105, 0.088] | 0.835 |
+| gpt-5-mini | 10 | artifacts_lr | 98 | 0.526 | [0.474, 0.577] |  |  |  |
+| gpt-5-mini | 10 | tfidf_char_lr | 98 | 0.486 | [0.431, 0.544] | -0.04 | [-0.119, 0.038] | 0.349 |
+| gpt-5-mini | 10 | tfidf_word_lr | 98 | 0.476 | [0.418, 0.532] | -0.05 | [-0.129, 0.027] | 0.218 |
+| gpt-5-mini | 10 | dictabert | 98 | 0.513 | [0.473, 0.555] | -0.013 | [-0.082, 0.058] | 0.684 |
+| gpt-5-mini | 20 | artifacts_lr | 167 | 0.524 | [0.489, 0.559] |  |  |  |
+| gpt-5-mini | 20 | tfidf_char_lr | 167 | 0.525 | [0.482, 0.567] | 0.001 | [-0.054, 0.055] | 0.987 |
+| gpt-5-mini | 20 | tfidf_word_lr | 167 | 0.496 | [0.450, 0.539] | -0.029 | [-0.089, 0.028] | 0.346 |
+| gpt-5-mini | 20 | dictabert | 167 | 0.55 | [0.517, 0.585] | 0.025 | [-0.021, 0.073] | 0.275 |
+| nemotron | 5 | artifacts_lr | 40 | 0.489 | [0.454, 0.521] |  |  |  |
+| nemotron | 5 | tfidf_char_lr | 40 | 0.512 | [0.443, 0.590] | 0.023 | [-0.051, 0.107] | 0.497 |
+| nemotron | 5 | tfidf_word_lr | 40 | 0.501 | [0.401, 0.610] | 0.012 | [-0.088, 0.127] | 0.82 |
+| nemotron | 5 | dictabert | 40 | 0.476 | [0.423, 0.528] | -0.013 | [-0.060, 0.033] | 0.574 |
+| nemotron | 10 | artifacts_lr | 62 | 0.501 | [0.472, 0.530] |  |  |  |
+| nemotron | 10 | tfidf_char_lr | 62 | 0.503 | [0.439, 0.567] | 0.002 | [-0.060, 0.065] | 0.867 |
+| nemotron | 10 | tfidf_word_lr | 62 | 0.512 | [0.441, 0.587] | 0.011 | [-0.063, 0.090] | 0.752 |
+| nemotron | 10 | dictabert | 62 | 0.491 | [0.455, 0.526] | -0.01 | [-0.041, 0.021] | 0.562 |
+| nemotron | 20 | artifacts_lr | 110 | 0.517 | [0.495, 0.540] |  |  |  |
+| nemotron | 20 | tfidf_char_lr | 110 | 0.512 | [0.467, 0.560] | -0.005 | [-0.053, 0.043] | 0.832 |
+| nemotron | 20 | tfidf_word_lr | 110 | 0.53 | [0.475, 0.587] | 0.013 | [-0.045, 0.075] | 0.677 |
+| nemotron | 20 | dictabert | 110 | 0.513 | [0.482, 0.545] | -0.004 | [-0.035, 0.027] | 0.795 |
+
+## 6. Near-duplicate sensitivity
+
+Test prompts with a near-duplicate train prompt (d2 rule: answers of one generator with embedding cosine >= 0.95): 19 prompt pairs, 15 test prompts dropped.
+
+| generator | subset | model | n_pairs | auc | ci95 | minus_artifacts | diff_ci95 | p |
+|---|---|---|---|---|---|---|---|---|
+| gpt-5-mini | all test | artifacts_lr | 298 | 0.534 | [0.505, 0.563] |  |  |  |
+| gpt-5-mini | all test | tfidf_char_lr | 298 | 0.542 | [0.509, 0.574] | 0.008 | [-0.034, 0.049] | 0.72 |
+| gpt-5-mini | all test | tfidf_word_lr | 298 | 0.51 | [0.475, 0.545] | -0.023 | [-0.070, 0.023] | 0.293 |
+| gpt-5-mini | all test | dictabert | 298 | 0.548 | [0.518, 0.579] | 0.014 | [-0.024, 0.053] | 0.478 |
+| gpt-5-mini | without near-dup prompts | artifacts_lr | 283 | 0.529 | [0.500, 0.559] |  |  |  |
+| gpt-5-mini | without near-dup prompts | tfidf_char_lr | 283 | 0.542 | [0.507, 0.575] | 0.013 | [-0.029, 0.055] | 0.56 |
+| gpt-5-mini | without near-dup prompts | tfidf_word_lr | 283 | 0.509 | [0.472, 0.545] | -0.02 | [-0.070, 0.025] | 0.407 |
+| gpt-5-mini | without near-dup prompts | dictabert | 283 | 0.543 | [0.511, 0.575] | 0.014 | [-0.026, 0.055] | 0.509 |
+| nemotron | all test | artifacts_lr | 298 | 0.609 | [0.581, 0.636] |  |  |  |
+| nemotron | all test | tfidf_char_lr | 298 | 0.573 | [0.538, 0.605] | -0.036 | [-0.075, -0.003] | 0.039 |
+| nemotron | all test | tfidf_word_lr | 298 | 0.546 | [0.508, 0.581] | -0.063 | [-0.104, -0.023] | 0.001 |
+| nemotron | all test | dictabert | 298 | 0.615 | [0.585, 0.645] | 0.006 | [-0.017, 0.027] | 0.619 |
+| nemotron | without near-dup prompts | artifacts_lr | 283 | 0.604 | [0.575, 0.634] |  |  |  |
+| nemotron | without near-dup prompts | tfidf_char_lr | 283 | 0.571 | [0.535, 0.604] | -0.033 | [-0.073, 0.003] | 0.078 |
+| nemotron | without near-dup prompts | tfidf_word_lr | 283 | 0.54 | [0.503, 0.576] | -0.064 | [-0.105, -0.022] | 0.006 |
+| nemotron | without near-dup prompts | dictabert | 283 | 0.615 | [0.584, 0.647] | 0.011 | [-0.012, 0.034] | 0.368 |
