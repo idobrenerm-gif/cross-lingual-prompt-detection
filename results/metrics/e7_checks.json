@@ -539,6 +539,665 @@
    "n_prompts": 33
   }
  ],
+ "length_matched_auc": [
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 5,
+   "model": "artifacts_lr",
+   "n_pairs": 60,
+   "auc": 0.519,
+   "ci95": [
+    0.449,
+    0.587
+   ],
+   "minus_artifacts": null,
+   "diff_ci95": null,
+   "p": null
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 5,
+   "model": "tfidf_char_lr",
+   "n_pairs": 60,
+   "auc": 0.485,
+   "ci95": [
+    0.409,
+    0.558
+   ],
+   "minus_artifacts": -0.033,
+   "diff_ci95": [
+    -0.141,
+    0.078
+   ],
+   "p": 0.552
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 5,
+   "model": "tfidf_word_lr",
+   "n_pairs": 60,
+   "auc": 0.478,
+   "ci95": [
+    0.407,
+    0.547
+   ],
+   "minus_artifacts": -0.041,
+   "diff_ci95": [
+    -0.15,
+    0.065
+   ],
+   "p": 0.473
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 5,
+   "model": "dictabert",
+   "n_pairs": 60,
+   "auc": 0.509,
+   "ci95": [
+    0.449,
+    0.571
+   ],
+   "minus_artifacts": -0.01,
+   "diff_ci95": [
+    -0.105,
+    0.088
+   ],
+   "p": 0.835
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 10,
+   "model": "artifacts_lr",
+   "n_pairs": 98,
+   "auc": 0.526,
+   "ci95": [
+    0.474,
+    0.577
+   ],
+   "minus_artifacts": null,
+   "diff_ci95": null,
+   "p": null
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 10,
+   "model": "tfidf_char_lr",
+   "n_pairs": 98,
+   "auc": 0.486,
+   "ci95": [
+    0.431,
+    0.544
+   ],
+   "minus_artifacts": -0.04,
+   "diff_ci95": [
+    -0.119,
+    0.038
+   ],
+   "p": 0.349
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 10,
+   "model": "tfidf_word_lr",
+   "n_pairs": 98,
+   "auc": 0.476,
+   "ci95": [
+    0.418,
+    0.532
+   ],
+   "minus_artifacts": -0.05,
+   "diff_ci95": [
+    -0.129,
+    0.027
+   ],
+   "p": 0.218
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 10,
+   "model": "dictabert",
+   "n_pairs": 98,
+   "auc": 0.513,
+   "ci95": [
+    0.473,
+    0.555
+   ],
+   "minus_artifacts": -0.013,
+   "diff_ci95": [
+    -0.082,
+    0.058
+   ],
+   "p": 0.684
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 20,
+   "model": "artifacts_lr",
+   "n_pairs": 167,
+   "auc": 0.524,
+   "ci95": [
+    0.489,
+    0.559
+   ],
+   "minus_artifacts": null,
+   "diff_ci95": null,
+   "p": null
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 20,
+   "model": "tfidf_char_lr",
+   "n_pairs": 167,
+   "auc": 0.525,
+   "ci95": [
+    0.482,
+    0.567
+   ],
+   "minus_artifacts": 0.001,
+   "diff_ci95": [
+    -0.054,
+    0.055
+   ],
+   "p": 0.987
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 20,
+   "model": "tfidf_word_lr",
+   "n_pairs": 167,
+   "auc": 0.496,
+   "ci95": [
+    0.45,
+    0.539
+   ],
+   "minus_artifacts": -0.029,
+   "diff_ci95": [
+    -0.089,
+    0.028
+   ],
+   "p": 0.346
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 20,
+   "model": "dictabert",
+   "n_pairs": 167,
+   "auc": 0.55,
+   "ci95": [
+    0.517,
+    0.585
+   ],
+   "minus_artifacts": 0.025,
+   "diff_ci95": [
+    -0.021,
+    0.073
+   ],
+   "p": 0.275
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 5,
+   "model": "artifacts_lr",
+   "n_pairs": 40,
+   "auc": 0.489,
+   "ci95": [
+    0.454,
+    0.521
+   ],
+   "minus_artifacts": null,
+   "diff_ci95": null,
+   "p": null
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 5,
+   "model": "tfidf_char_lr",
+   "n_pairs": 40,
+   "auc": 0.512,
+   "ci95": [
+    0.443,
+    0.59
+   ],
+   "minus_artifacts": 0.023,
+   "diff_ci95": [
+    -0.051,
+    0.107
+   ],
+   "p": 0.497
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 5,
+   "model": "tfidf_word_lr",
+   "n_pairs": 40,
+   "auc": 0.501,
+   "ci95": [
+    0.401,
+    0.61
+   ],
+   "minus_artifacts": 0.012,
+   "diff_ci95": [
+    -0.088,
+    0.127
+   ],
+   "p": 0.82
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 5,
+   "model": "dictabert",
+   "n_pairs": 40,
+   "auc": 0.476,
+   "ci95": [
+    0.423,
+    0.528
+   ],
+   "minus_artifacts": -0.013,
+   "diff_ci95": [
+    -0.06,
+    0.033
+   ],
+   "p": 0.574
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 10,
+   "model": "artifacts_lr",
+   "n_pairs": 62,
+   "auc": 0.501,
+   "ci95": [
+    0.472,
+    0.53
+   ],
+   "minus_artifacts": null,
+   "diff_ci95": null,
+   "p": null
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 10,
+   "model": "tfidf_char_lr",
+   "n_pairs": 62,
+   "auc": 0.503,
+   "ci95": [
+    0.439,
+    0.567
+   ],
+   "minus_artifacts": 0.002,
+   "diff_ci95": [
+    -0.06,
+    0.065
+   ],
+   "p": 0.867
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 10,
+   "model": "tfidf_word_lr",
+   "n_pairs": 62,
+   "auc": 0.512,
+   "ci95": [
+    0.441,
+    0.587
+   ],
+   "minus_artifacts": 0.011,
+   "diff_ci95": [
+    -0.063,
+    0.09
+   ],
+   "p": 0.752
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 10,
+   "model": "dictabert",
+   "n_pairs": 62,
+   "auc": 0.491,
+   "ci95": [
+    0.455,
+    0.526
+   ],
+   "minus_artifacts": -0.01,
+   "diff_ci95": [
+    -0.041,
+    0.021
+   ],
+   "p": 0.562
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 20,
+   "model": "artifacts_lr",
+   "n_pairs": 110,
+   "auc": 0.517,
+   "ci95": [
+    0.495,
+    0.54
+   ],
+   "minus_artifacts": null,
+   "diff_ci95": null,
+   "p": null
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 20,
+   "model": "tfidf_char_lr",
+   "n_pairs": 110,
+   "auc": 0.512,
+   "ci95": [
+    0.467,
+    0.56
+   ],
+   "minus_artifacts": -0.005,
+   "diff_ci95": [
+    -0.053,
+    0.043
+   ],
+   "p": 0.832
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 20,
+   "model": "tfidf_word_lr",
+   "n_pairs": 110,
+   "auc": 0.53,
+   "ci95": [
+    0.475,
+    0.587
+   ],
+   "minus_artifacts": 0.013,
+   "diff_ci95": [
+    -0.045,
+    0.075
+   ],
+   "p": 0.677
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 20,
+   "model": "dictabert",
+   "n_pairs": 110,
+   "auc": 0.513,
+   "ci95": [
+    0.482,
+    0.545
+   ],
+   "minus_artifacts": -0.004,
+   "diff_ci95": [
+    -0.035,
+    0.027
+   ],
+   "p": 0.795
+  }
+ ],
+ "near_dup_sensitivity": {
+  "threshold": 0.95,
+  "prompt_pairs": 19,
+  "test_prompts_dropped": 15,
+  "results": [
+   {
+    "generator": "gpt-5-mini",
+    "subset": "all test",
+    "model": "artifacts_lr",
+    "n_pairs": 298,
+    "auc": 0.534,
+    "ci95": [
+     0.505,
+     0.563
+    ],
+    "minus_artifacts": null,
+    "diff_ci95": null,
+    "p": null
+   },
+   {
+    "generator": "gpt-5-mini",
+    "subset": "all test",
+    "model": "tfidf_char_lr",
+    "n_pairs": 298,
+    "auc": 0.542,
+    "ci95": [
+     0.509,
+     0.574
+    ],
+    "minus_artifacts": 0.008,
+    "diff_ci95": [
+     -0.034,
+     0.049
+    ],
+    "p": 0.72
+   },
+   {
+    "generator": "gpt-5-mini",
+    "subset": "all test",
+    "model": "tfidf_word_lr",
+    "n_pairs": 298,
+    "auc": 0.51,
+    "ci95": [
+     0.475,
+     0.545
+    ],
+    "minus_artifacts": -0.023,
+    "diff_ci95": [
+     -0.07,
+     0.023
+    ],
+    "p": 0.293
+   },
+   {
+    "generator": "gpt-5-mini",
+    "subset": "all test",
+    "model": "dictabert",
+    "n_pairs": 298,
+    "auc": 0.548,
+    "ci95": [
+     0.518,
+     0.579
+    ],
+    "minus_artifacts": 0.014,
+    "diff_ci95": [
+     -0.024,
+     0.053
+    ],
+    "p": 0.478
+   },
+   {
+    "generator": "gpt-5-mini",
+    "subset": "without near-dup prompts",
+    "model": "artifacts_lr",
+    "n_pairs": 283,
+    "auc": 0.529,
+    "ci95": [
+     0.5,
+     0.559
+    ],
+    "minus_artifacts": null,
+    "diff_ci95": null,
+    "p": null
+   },
+   {
+    "generator": "gpt-5-mini",
+    "subset": "without near-dup prompts",
+    "model": "tfidf_char_lr",
+    "n_pairs": 283,
+    "auc": 0.542,
+    "ci95": [
+     0.507,
+     0.575
+    ],
+    "minus_artifacts": 0.013,
+    "diff_ci95": [
+     -0.029,
+     0.055
+    ],
+    "p": 0.56
+   },
+   {
+    "generator": "gpt-5-mini",
+    "subset": "without near-dup prompts",
+    "model": "tfidf_word_lr",
+    "n_pairs": 283,
+    "auc": 0.509,
+    "ci95": [
+     0.472,
+     0.545
+    ],
+    "minus_artifacts": -0.02,
+    "diff_ci95": [
+     -0.07,
+     0.025
+    ],
+    "p": 0.407
+   },
+   {
+    "generator": "gpt-5-mini",
+    "subset": "without near-dup prompts",
+    "model": "dictabert",
+    "n_pairs": 283,
+    "auc": 0.543,
+    "ci95": [
+     0.511,
+     0.575
+    ],
+    "minus_artifacts": 0.014,
+    "diff_ci95": [
+     -0.026,
+     0.055
+    ],
+    "p": 0.509
+   },
+   {
+    "generator": "nemotron",
+    "subset": "all test",
+    "model": "artifacts_lr",
+    "n_pairs": 298,
+    "auc": 0.609,
+    "ci95": [
+     0.581,
+     0.636
+    ],
+    "minus_artifacts": null,
+    "diff_ci95": null,
+    "p": null
+   },
+   {
+    "generator": "nemotron",
+    "subset": "all test",
+    "model": "tfidf_char_lr",
+    "n_pairs": 298,
+    "auc": 0.573,
+    "ci95": [
+     0.538,
+     0.605
+    ],
+    "minus_artifacts": -0.036,
+    "diff_ci95": [
+     -0.075,
+     -0.003
+    ],
+    "p": 0.039
+   },
+   {
+    "generator": "nemotron",
+    "subset": "all test",
+    "model": "tfidf_word_lr",
+    "n_pairs": 298,
+    "auc": 0.546,
+    "ci95": [
+     0.508,
+     0.581
+    ],
+    "minus_artifacts": -0.063,
+    "diff_ci95": [
+     -0.104,
+     -0.023
+    ],
+    "p": 0.001
+   },
+   {
+    "generator": "nemotron",
+    "subset": "all test",
+    "model": "dictabert",
+    "n_pairs": 298,
+    "auc": 0.615,
+    "ci95": [
+     0.585,
+     0.645
+    ],
+    "minus_artifacts": 0.006,
+    "diff_ci95": [
+     -0.017,
+     0.027
+    ],
+    "p": 0.619
+   },
+   {
+    "generator": "nemotron",
+    "subset": "without near-dup prompts",
+    "model": "artifacts_lr",
+    "n_pairs": 283,
+    "auc": 0.604,
+    "ci95": [
+     0.575,
+     0.634
+    ],
+    "minus_artifacts": null,
+    "diff_ci95": null,
+    "p": null
+   },
+   {
+    "generator": "nemotron",
+    "subset": "without near-dup prompts",
+    "model": "tfidf_char_lr",
+    "n_pairs": 283,
+    "auc": 0.571,
+    "ci95": [
+     0.535,
+     0.604
+    ],
+    "minus_artifacts": -0.033,
+    "diff_ci95": [
+     -0.073,
+     0.003
+    ],
+    "p": 0.078
+   },
+   {
+    "generator": "nemotron",
+    "subset": "without near-dup prompts",
+    "model": "tfidf_word_lr",
+    "n_pairs": 283,
+    "auc": 0.54,
+    "ci95": [
+     0.503,
+     0.576
+    ],
+    "minus_artifacts": -0.064,
+    "diff_ci95": [
+     -0.105,
+     -0.022
+    ],
+    "p": 0.006
+   },
+   {
+    "generator": "nemotron",
+    "subset": "without near-dup prompts",
+    "model": "dictabert",
+    "n_pairs": 283,
+    "auc": 0.615,
+    "ci95": [
+     0.584,
+     0.647
+    ],
+    "minus_artifacts": 0.011,
+    "diff_ci95": [
+     -0.012,
+     0.034
+    ],
+    "p": 0.368
+   }
+  ]
+ },
  "settings": {
   "near_equal_chars": 10,
   "bootstrap": 2000,
