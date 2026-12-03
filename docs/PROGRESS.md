@@ -9,7 +9,7 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - Columns: the 8 of the lecturer's midterm guide (title and year, research task, models or methods, datasets, evaluation metrics, main results, limitations, relationship to us). The board task listed 6; metrics and limitations were added to match the guide.
 - Slide: `slides/interim/e2_related_work.html`, a standalone 1280x720 slide with a gap line, sources and speaker notes (Nguyen et al. 2026 as a spoken note only). Checked in a browser: the table and footer fit the slide. The interim deck (Ido's artifact) is private, so Oren's Claude could not edit it; the slide is in the repo for whoever assembles the deck (e6) to merge.
 - Our row uses interim numbers from `data/README.md`, `results/metrics/d4_dictabert.md` and `results/metrics/d3_baselines.md`; update it if the results change before 2026-12-09.
-- Open for Ido (`docs/OPEN_QUESTIONS.md`): confirm the 8 columns and Nguyen as a spoken note.
+- Ido confirmed the 8 columns on 2026-12-03 (D-044). Still open for Ido (`docs/OPEN_QUESTIONS.md`): Nguyen as a spoken note, and a check of the "This project" row when merging the slide.
 - Next: Oren marks e2 done on the board; the slide goes into the deck in e6.
 
 ## 2026-12-03 — Oren — e1 done: 3 related papers agreed (D-043)

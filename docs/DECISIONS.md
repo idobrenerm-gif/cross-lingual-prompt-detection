@@ -332,3 +332,10 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
   - Selection rules: closeness to our question first; recent (2025-2026 preferred, a 2024 paper only if foundational and highly cited, older papers as background only); well cited for its age; peer-reviewed beats preprint when closeness is equal; record which models each paper tested.
   - Details, citation counts and the fields for e2: `docs/RELATED_WORK.md`.
 - Why: Guo is peer-reviewed, cited (69 on Google Scholar) and nearest to our question. Valentini has no citations yet, but its runner-up (Li et al. 2025) studies LLM translation quality, which is far from our question; the lecturer's guide accepts papers that are "directly related", and Valentini describes our main risk (translationese). Sun (73 citations) is from 2025, so it meets the rules without an exception, trains a per-text classifier as our judges do, and explains the generator confound seen in d5; output2prompt reads 64 outputs per prompt and generates text, a setup further from ours. Citation counts for Guo, Sun and Valentini were re-checked on Google Scholar by Oren's Claude on 2026-12-03 and match the file.
+
+## D-044 — e2: the comparison table uses the 8 columns of the midterm guide
+- Date: 2026-12-03
+- By: both (proposed by Oren, confirmed by Ido on 2026-12-03)
+- Status: Active
+- Decision: The related-work comparison table (e2, interim slide 2) has the 8 columns of the lecturer's midterm guide: title and year, research task, models or methods, datasets, evaluation metrics, main results, limitations, relationship to our project. The last row is our project, and its last cell says what we add. Table: `docs/RELATED_WORK.md` ("Comparison table (e2)"); slide: `slides/interim/e2_related_work.html`.
+- Why: The board task listed 6 columns (no metrics, no limitations), but the guide asks for all 8, and the lecturer's requirements are binding (`docs/ROADMAP.md`).

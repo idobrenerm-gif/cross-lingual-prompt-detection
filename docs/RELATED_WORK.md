@@ -152,8 +152,8 @@ From `docs/E1_RESEARCH_RUN.md` (proposed by Oren's Claude on 2026-12-03): closen
 
 ## Comparison table (e2)
 - Written: 2026-12-03 by Oren (task e2, due 2026-12-06). Slide version for the interim deck: `slides/interim/e2_related_work.html` (standalone 1280x720 slide with speaker notes, to be merged into the deck).
-- Columns follow the lecturer's midterm guide (8 columns; the board task listed 6, metrics and limitations were added to match the guide). The last row is our project; its last cell is what we add.
-- Nguyen et al. 2026 is a spoken note only, not a row (one of the two options in D-043). Both choices wait for Ido's confirmation (`docs/OPEN_QUESTIONS.md`).
+- Columns follow the lecturer's midterm guide (8 columns; the board task listed 6, metrics and limitations were added to match the guide; confirmed by Ido, D-044). The last row is our project; its last cell is what we add.
+- Nguyen et al. 2026 is a spoken note only, not a row (one of the two options in D-043). This choice waits for Ido's confirmation (`docs/OPEN_QUESTIONS.md`).
 - Our row uses the interim numbers: `data/README.md` (1,490 prompts, 5,960 answers), `results/metrics/d4_dictabert.md` (joint DictaBERT per generator, test AUC), `results/metrics/d3_baselines.md` (artifacts-only baseline, Nemotron test AUC 0.609).
 
 | Title and year | Research task | Models / methods | Datasets | Metrics | Main results | Limitations | Relationship to us |
