@@ -4,6 +4,16 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Oren — d1 data exploration: counts, lengths, H vs E differences (branch `oren/d1-eda`)
+- New notebook `notebooks/01_data_exploration.ipynb` with helpers in `src/evaluation/eda.py` and tests in `tests/test_eda.py` (5 new tests pass; the full suite passes except one `test_generate.py` test that needs the `openai` package, missing in Oren's local environment). Six figures, each with a one-sentence caption in the notebook: `visuals/result_figures/d1_counts.png`, `d1_length_hist.png`, `d1_length_paired_diff.png`, `d1_english_words.png`, `d1_openers_format.png`, `d1_single_feature_auc.png`.
+- Rule used: counts and leakage checks on both splits; every H vs E comparison on the train split only (1,192 prompts), so the test set does not shape feature choices. Not agreed with Ido yet (open question).
+- Sanity and leakage: no missing, empty or no-Hebrew answers; 4 answers per prompt; no prompt or answer text shared between train and test. 14 prompts got the identical answer under H and E from the same generator (short factual answers); no answer text is shared between prompts.
+- `gpt-5-mini`: no surface difference between H and E. Mean length 150 vs 150 characters (paired difference +0.1, 95% CI [-1.9, 2.1]); every surface feature alone gives AUC 0.50-0.51.
+- Nemotron: answers to Hebrew prompts are longer, 165 vs 147 characters (E - H = -17.6 [-20.0, -15.4], p < 1e-10 in every task type), with more line breaks and numbered lists (13.1% vs 9.7%). Length alone separates the labels at AUC 0.58, below the 0.60 success threshold.
+- Fixed openers ("הנה", "להלן", "בטח", ...) are rare: `gpt-5-mini` 12 H vs 5 E, Nemotron 2 vs 0, out of 1,192 each. English (Latin-script) words appear in about 30% (`gpt-5-mini`) and 20% (Nemotron) of answers, almost equally in H and E. Neither is a usable shortcut.
+- Implication: Nemotron results must be reported next to a length-only baseline (d3); for `gpt-5-mini` a signal cannot come from these simple features.
+- Next: open the pull request for `oren/d1-eda`; d2 (diversity) as a second part of the same notebook; figures feed the interim data slide (e4).
+
 ## 2026-12-03 — Ido — Fix: paired accuracy on pooled (joint) results (branch `ido/d3-baselines`)
 - Bug in `pilot_analysis.auc_with_ci`: pairs were keyed by prompt id only, so on pooled rows (both generators) one generator's scores overwrote the other's and pairs could mix generators. Now keyed by (generator, prompt id). Per-generator results, AUCs and CIs were not affected. Regression test in `tests/test_pilot_analysis.py`.
 - Rerun (same seeds, AUCs unchanged): `d3_baselines`, `b5_pilot`, `b5_long`, `b5_ablation`, `b5_ablation_hebrew_only`. The BERT joint rows (`b5_bert`, `b5_long_bert`) were recomputed from the saved out-of-fold predictions, no retraining.
