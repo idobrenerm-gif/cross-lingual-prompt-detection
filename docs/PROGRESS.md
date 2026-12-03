@@ -4,6 +4,15 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Ido — d4 first DictaBERT run on the c3 split (branch `ido/d4-dictabert`)
+- New script `src/training/bert_c3.py` (`python -m src.training.bert_c3 --out results/metrics/d4_dictabert`), reusing the fine-tuning loop of `src/training/bert_cv.py`. Same protocol as d3: one fit on all of train, scored once on test; one model per generator plus one joint model; the joint model is also scored on each generator's test subset (D-028). Each model is compared with the d3 baselines on the same answers by paired bootstrap over prompts. No train CV (left for f1). Test: `tests/test_bert_c3.py`.
+- Run on Colab (T4) with the new `notebooks/03_dictabert_d4_colab.ipynb`: about 10 minutes in all (164 s, 148 s, 273 s per model). Settings: `dicta-il/dictabert`, 3 epochs, lr 2e-5, batch 16, max length 128 (0.1% of answers truncated; median 41 tokens), seed 20261202, one seed only.
+- Test AUC [95% CI] | paired accuracy: `gpt-5-mini` 0.548 [0.518, 0.579] | 0.599; Nemotron 0.615 [0.585, 0.645] | 0.671; joint model on all test 0.584 [0.560, 0.608] | 0.615. Joint model per generator (the D-028 detectability numbers): `gpt-5-mini` 0.555 [0.522, 0.587], Nemotron 0.610 [0.576, 0.641].
+- BERT vs d3 baselines (AUC difference, paired bootstrap): `gpt-5-mini` no difference from any baseline (all CIs include 0). Nemotron: equal to artifacts-only (+0.006, p 0.62), above TF-IDF char (+0.042, p 0.014) and word (+0.069, p < 0.001). Joint: above artifacts (+0.024, p 0.022), TF-IDF char (+0.032, p 0.014) and word (+0.069, p < 0.001).
+- Reading: BERT is the best single model so far, but by a small margin. For Nemotron it finds no more than length and Latin-character features do, which supports "the Nemotron signal is mostly surface features" (d3). For `gpt-5-mini` the signal is weak but now above chance (pilot BERT CI included 0.5). Of the 15 comparisons only those against TF-IDF word survive a Bonferroni correction (p < 0.0033); the rest are suggestive. By task type, short writing is the hardest for every model (CIs include or touch 0.5); brainstorm and open QA carry the signal.
+- Output: `results/metrics/d4_dictabert.{json,md}`, test scores in `results/predictions/d4_dictabert_*_test.jsonl`.
+- Next: d5 (read 30 errors and group them by cause); f1 (full DictaBERT training with tuning and repeated seeds).
+
 ## 2026-12-03 — Ido — Fix: paired accuracy on pooled (joint) results (branch `ido/d3-baselines`)
 - Bug in `pilot_analysis.auc_with_ci`: pairs were keyed by prompt id only, so on pooled rows (both generators) one generator's scores overwrote the other's and pairs could mix generators. Now keyed by (generator, prompt id). Per-generator results, AUCs and CIs were not affected. Regression test in `tests/test_pilot_analysis.py`.
 - Rerun (same seeds, AUCs unchanged): `d3_baselines`, `b5_pilot`, `b5_long`, `b5_ablation`, `b5_ablation_hebrew_only`. The BERT joint rows (`b5_bert`, `b5_long_bert`) were recomputed from the saved out-of-fold predictions, no retraining.
