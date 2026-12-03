@@ -4,6 +4,15 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Ido — e7: reviewer-bot fixes applied to the interim deck
+- At Ido's request, applied the recommended items from `docs/E7_BOT_REVIEW.md` to the interim deck (artifact https://claude.ai/artifact/5yA7awQstw57LHKV2stSGb). Now 16 slides (15 presented + 1 backup).
+- New checks on existing files (pull request 18, branch `ido/e7-checks`): `src/evaluation/e7_checks.py`, `results/metrics/e7_checks.md`. Key result: on test pairs of near-equal length (within 10 characters) per-generator DictaBERT is at chance: gpt-5-mini 0.51 [0.41, 0.60], Nemotron 0.45 [0.33, 0.57]. Nemotron is right 0.93 when H is longer and 0.19 when E is longer (a length rule); gpt-5-mini 0.65 / 0.64 either way (not a length rule). Joint DictaBERT error rate 40% gpt-5-mini, 36% Nemotron (short writing 49%). Data quality: no empty answers, no answer repeated across prompts, refusal-like answers rare in both conditions. AUC unchanged without prompts whose translation kept Latin words. Test pairs, reporting only (D-041).
+- New slides: "Hold length equal and the signal is gone" (after results), "So far, detectable only through length" (summary before the plan), backup references slide with full author lists, venues and DOIs (checked on the paper pages; Valentini et al. is listed on arXiv as accepted to COLM 2026, still called a preprint).
+- Changed slides: results title is now "DictaBERT does not beat surface features yet"; related-work title "An open gap: the prompt language of one answer" and last row "What we took"; project slide says the label is a prompt-construction condition (H = LLM translation) and not intent or authorship; changes slide credits the lecturer's feedback; data slide checks (duplicates, refusals, near-duplicates); baseline setup (C, TF-IDF settings, bootstrap over prompts); errors slide gives whole-test error rates and the translation check; plan rows marked Core / Optional, transfer in both directions, repo deliverables spelled out. Speaker notes updated with the details.
+- Layout checked in a local preview at 1920x1080 with the deck fonts: every slide ends above the footer line (y 920). Not checked in the Slides viewer itself.
+- Plan dates were not changed; moving f9 earlier is an open question for Oren.
+- Next: Oren reviews the changed slides; timed rehearsal (rest of e7); PDF export for e9.
+
 ## 2026-12-03 — Ido — e7: reviewer bot run on the interim deck, triaged
 - Ido ran the course "Midterm Report Reviewer Bot" on the 13-slide PDF. Verdict: "Significant revision required", keep the structure. Main point: the results show no signal beyond length (Nemotron DictaBERT vs artifacts +0.006, p 0.62), so the deck must say so plainly.
 - Every bot point is triaged in `docs/E7_BOT_REVIEW.md`: already in the repo (surface it), slide wording only, small analysis before 12-09, final-phase work, or skip. Many "missing" items (bootstrap unit, configs, duplicates, task-level AUC) are already in the repo or speaker notes; the bot saw only the slides.

@@ -2,6 +2,8 @@
 
 Ido with Claude, 2026-12-03. Not yet agreed with Oren.
 
+**Status (2026-12-03):** Ido asked to apply the recommended items. Done: all of B, plus M2, M6, S5 and the slide-12 translation check from C (`results/metrics/e7_checks.md`, pull request 18). Not done: figure value labels (P1: the results figure already prints each AUC; values also in the notes), E/H wording audit beyond the edited slides (P4), D items. See `docs/PROGRESS.md`.
+
 - Source: the course "Midterm Report Reviewer Bot" (ChatGPT), run by Ido on the 13-slide PDF of the interim deck (artifact https://claude.ai/artifact/5yA7awQstw57LHKV2stSGb). Shared chat: https://chatgpt.com/share/6b1173fe-4e24-83ed-824a-a5f988230b50
 - Bot verdict: "Significant revision required", but "keep the overall structure, do not rebuild it". Strong: changes slide, dataset, EDA, baselines, honest negative result, error analysis, plan. Main concern: the results do not show a signal beyond length (Nemotron DictaBERT 0.615 vs artifacts 0.609, p 0.62), so the deck must say that plainly.
 - The bot saw only the slides, not the repo or the speaker notes, and had no access to the course guides (it says its guide references are descriptive, not quotes). Many of its "missing" items are already in the repo. The lecturer's midterm guide stays the binding spec; the bot is a second opinion.
@@ -96,7 +98,7 @@ Short answers from our own files. Say each in under 30 seconds.
 8. **Leakage?** Split by prompt id; all 4 answers of a prompt on one side; no exact duplicates across prompts; 19 near-duplicate prompt pairs cross the split, reported as a limitation (D-042).
 9. **Why AUC?** Threshold-free, labels balanced by design; we also report paired accuracy.
 10. **How are CIs computed?** Paired bootstrap over prompts, all answers of a prompt resampled together.
-11. **What if you control for length?** f9: length-matched test pairs. (Fill in with the M2 preview if we run it.)
+11. **What if you control for length?** First check (e7): on pairs within 10 characters, DictaBERT is at chance for both generators (0.51 and 0.45). f9 makes it final.
 12. **Most important error type?** Length or format inversion (13 of 30), then near-identical pairs (10 of 30): the floor of the task.
 13. **What do you contribute if it does not work?** A paired Hebrew dataset, the protocol, per-generator detectability with CIs, and evidence of when the signal is only length.
 14. **Unseen generator?** Not shown yet; cross-generator transfer is f5.
@@ -106,4 +108,5 @@ Short answers from our own files. Say each in under 30 seconds.
 
 - Which buckets to do before 12-09 (suggested: all of B and M2, M6 and S5 from C).
 - Oren's share of e7 (timed rehearsal together).
-- Cover says "Bar-Ilan University" (as in `README.md` and `docs/PROJECT.md`); the course PDFs folder is named `LLM_HIT_PDF`. Check once.
+- Institution on the cover: Ido confirmed "Bar-Ilan University" is correct (2026-12-03).
+- Plan dates: f9 (length-matched test) is due 2026-12-30; the bot advises doing it first. Move it earlier? Needs Oren.
