@@ -4,6 +4,20 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Ido — e4: data and results slides in the interim deck
+- Filled six slides in the interim deck (https://claude.ai/artifact/5yA7awQstw57LHKV2stSGb), numbers taken from the repo files: dataset (`data/README.md`, `data/processed/c3/summary.json`, `d1_counts.png`), two EDA slides (`d1_length_paired_diff.png`, `d1_single_feature_auc.png`, each with its reading and what it changes), baselines (`d3_baselines.md`), first results (`d4_dictabert.md`) and errors (`d5_error_groups.md`).
+- New figure for the results slide: test AUC with 95% CI for the three d3 baselines and d4 DictaBERT, per generator and joint, with the 0.60 threshold. It was made from the two results files by a small script outside the repo; not yet in `visuals/result_figures/`.
+- Message of the slides: DictaBERT is best everywhere but only by a small margin; for Nemotron it equals the artifacts-only baseline (length); for gpt-5-mini the signal is weak but above chance; the success rule is not met yet; the main error cause is length.
+- Gap against the midterm guide: Part 5 asks for representative successes as well as failures; only failures are shown so far.
+- Installed `matplotlib` (already in `requirements.txt`) into Ido's `.venv`.
+
+## 2026-12-03 — Ido — Interim deck started: skeleton and Part 1 slides (e3)
+- New Claude Slides deck for the interim presentation: https://claude.ai/artifact/5yA7awQstw57LHKV2stSGb (private to Ido until shared; same fonts and colors as the proposal deck).
+- Structure follows the lecturer's midterm guide (https://www.apartsin.com/teaching/guides/midterm-presentation.html), six parts in order: project review, previous work, dataset and EDA, baseline, initial results and error analysis, completion plan.
+- Filled (e3, done by Ido although the board lists Oren): cover (c3 counts), "Detecting the prompt language from the answer" (use case, task, contribution, evaluation, with a real train pair, `dolly-10277`, gpt-5-mini), and "Six changes since the proposal, and why" (direction, task types, generators, translator, judge, data size; D-012/D-017, D-035, D-031, D-026, D-028, D-034).
+- Placeholder slides, each naming its task, owner, what the guide asks and the source files: pipeline (e6), related work (e1, e2), dataset, EDA, baseline, results, errors (e4), plan (e5).
+- To check: Oren confirms that the "Planned" column matches the proposal as presented. Still missing: the 3-paper table, a pipeline diagram and a d3 vs d4 results figure.
+- Next: e4 (data and results slides) from the d1, d3, d4 and d5 outputs.
 ## 2026-12-03 — Oren — e1 related-work research handed to Ido's Claude (`docs/E1_RESEARCH_RUN.md`)
 - Checked what exists: the proposal deck (appendices E1 to E3) already lists 9 papers in the three areas, but their citation counts were never checked on Google Scholar.
 - Wrote `docs/E1_RESEARCH_RUN.md`, a self-contained prompt for Ido's Claude (Ido has more Claude usage left): verify the 9 papers, search for better ones, check citation counts, and propose one paper per area plus a runner-up in a new `docs/RELATED_WORK.md`, with the fields the e2 comparison table needs.
