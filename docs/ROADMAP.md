@@ -78,7 +78,7 @@ Status: `todo` / `done`.
 | b7 | done | Ido | 2026-12-02 | Pilot | Choose the second generator (smoke tests of 20 free models; Nemotron 3.5 Super chosen, D-031) |
 | b8 | done | Ido | 2026-12-02 | Pilot | Smoke-test more free candidates (NVIDIA, Cloudflare; folded into b7) |
 | c1 | done | Oren | 2026-12-03 | Building the dataset | Build and translate the final prompt list |
-| c2 | todo | Ido | 2026-12-04 | Building the dataset | Generate all answers with two models (gpt-5-mini, Nemotron 3.5 Super) |
+| c2 | done | Ido | 2026-12-04 | Building the dataset | Generate all answers with two models (gpt-5-mini, Nemotron 3.5 Super) |
 | c3 | todo | Ido | 2026-12-05 | Building the dataset | Clean the answers and split train/test |
 | c4 | todo | Oren | 2026-12-05 | Building the dataset | Write the dataset description |
 | d1 | todo | Oren | 2026-12-06 | Analysis and first models | Data analysis: counts, lengths, differences |

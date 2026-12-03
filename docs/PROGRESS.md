@@ -4,6 +4,16 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Ido — c2 generation done: 5,997 of 6,000 answers (branch `ido/c2-generation`)
+- Ido ran the rest of c2 on his Mac (run name `c2_main`, `data/processed/c2_inputs.jsonl`, 1,500 prompts x 2 conditions x 2 generators), one terminal per generator, from 2026-12-02 17:10 to 2026-12-03 about 07:20 UTC. Claude checked the outputs.
+- `gpt-5-mini`: 3,000 of 3,000 ok (2,998 on the first attempt; 2 retried after `content_filter`), all `finish_reason: stop`, served `gpt-5-mini-2025-08-07`, settings hash `5718bb7cd46175a1` (same as the pilot). About 40 calls per minute; done in about 1.5 hours.
+- Nemotron: 2,997 of 3,000 ok, all `stop`, served `private/nvidia/nemotron-3.5-super-120b-a12b`, settings hash `59f16a4365063205` (same as the pilot). NVIDIA's free endpoint returned HTTP 429 to most calls after the first few minutes (3,485 rejected attempts; no `retry-after` header; single test calls were rejected too, so the limit is on NVIDIA's side). Lowering to 2 workers did not raise throughput (about 4 answers per minute either way); a 10-minute pause helped only briefly. Ran in a loop that re-runs failed samples (`--workers 2`), 4 passes in all, about 14 hours. Worker and rate settings are not part of the settings hash, so all answers share one setting. The file keeps every failed record (3,589 lines for 3,000 samples).
+- Empty responses: Nemotron sometimes spends all 4,096 tokens on reasoning and returns no text (219 attempts, about 3% of non-429 attempts; most succeeded on a retry; `dolly-280` succeeded after 4 passes). Three samples failed in every pass (12 attempts each), from two prompts that cannot be answered in 280 characters: `dolly-1070` (the 50 US states in order; English-prompt condition missing) and `no_robots-f93c47…` (20 curly-coated dog breeds, numbered; both conditions missing). Proposed: drop both prompts from all conditions and both generators in c3 (open question).
+- Flags for c3 (not fixed here): over 280 characters `gpt-5-mini` 26, Nemotron 34; no Hebrew `gpt-5-mini` 10, Nemotron 3 (2 of them are emoji-only answers to a prompt that asks for a story in emoji).
+- Mean length, Hebrew vs English prompt: `gpt-5-mini` open QA 143 vs 138, brainstorm 153 vs 155, short writing 155 vs 158; Nemotron 151 vs 130, 171 vs 150, 174 vs 161. Same picture as the pilot: Nemotron answers to Hebrew prompts are longer.
+- Committed to `ido/c2-generation`: `data/raw/generations/c2_main/` and `data/processed/c2_inputs.jsonl`.
+- Next: merge the branch; c3 (clean and split) after the two questions are answered.
+
 ## 2026-12-02 — Oren — c1 translation hand check: 30 of 30 good
 - Oren checked by hand the 30 `check_1` c1 translations (D-035; 10 per task type). He used the same process as in b3: he saw only the English and the Hebrew, without the automatic flags or Claude's notes, and wrote "good" or a comment for each row. Claude copied the verdicts into `data/samples/c1_review_check_1.csv`.
 - Result: 30 of 30 good (open QA 10, brainstorm 10, short writing 10). No issue repeats, so no translation needs to be redone. Summary: `results/metrics/c1_translation_review.md`.
