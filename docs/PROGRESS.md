@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Oren — c4 dataset description written (`data/README.md`)
+- New `data/README.md`: a dataset card for the c3 data. It covers the label definitions, sources with pinned revisions and licenses, how the data was built (b1, c1, c2, c3), the generators and settings hashes, what was dropped, sizes (prompts per task type, source and split; answers per split, generator and label; folds; answer lengths), the record format, quality checks, the pilot development set, limitations, how to reproduce, and citations.
+- Licenses checked on the Hugging Face Hub: Dolly CC BY-SA 3.0, No Robots CC BY-NC 4.0. These were not recorded in the repo before. The license for our derived data (translations and answers) is not decided and is now an open question.
+- Numbers were computed from `data/processed/c3/` and match `summary.json` and Ido's c3 entry. Checked on the final files: no prompt in both train and test, 4 answers per prompt, no pilot prompt included.
+- Next: Oren talks with Ido about the data license question. The card feeds the interim data slide (e4) and README part 1 (h2).
+
 ## 2026-12-03 — Ido — c3 clean and split done (branch `ido/c3-clean-split`)
 - Ido and Oren decided the c3 rules together: D-036 (drop the two prompts with no Nemotron answer), D-037 (drop every prompt with a no-Hebrew answer, all four answers; keep answers over 280 characters), D-038 (20% test by prompt id, stratified by task type; grouped 5-fold CV on train only).
 - New script `src/data/clean_split.py` (`python -m src.data.clean_split`, seed 20261203), test `tests/test_clean_split.py`; all 56 tests pass.

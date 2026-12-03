@@ -12,6 +12,7 @@ Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 - [2026-11-11, Ido] Related work: at least 3 recent, well-cited papers (prompt-language effects on LLM output, translationese detection, AI-text detection / attribution). — owner: Oren
 
 - [2026-11-30, Ido] Which LICENSE for the repo (required by the submission guide; e.g. MIT)? — owner: both
+- [2026-12-03, Oren] Under which license do we share the derived dataset (Hebrew translations and generated answers)? Constraints: Dolly prompts are CC BY-SA 3.0 (adapted material must be shared under the same license), No Robots prompts are CC BY-NC 4.0 (no commercial use), and the Nemotron answers come from NVIDIA's free trial endpoint, whose terms allow evaluation use only (D-031). One option (Claude's suggestion, not agreed): CC BY-NC-SA 4.0 for the data, separate from the code license. Until decided, `data/README.md` says non-commercial research use only, with credit to both sources. Related to the repo LICENSE question above. — owner: both (Oren to discuss with Ido)
 
 ## Resolved
 - [2026-12-03, Ido] c3: train/test split. Already fixed: split by prompt id (`docs/PROJECT.md`, Leakage). Open: test share (e.g. 20%, stratified by task type), and whether model choices use grouped cross-validation on the train part only. — owner: both — Resolved on 2026-12-03: 20% test by prompt id, stratified by task type; grouped 5-fold CV on train only (D-038).
