@@ -302,3 +302,13 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 - Status: Active
 - Decision: Every exploratory analysis that compares the labels (H vs E: lengths, English words, openers, format, single-feature AUCs, diversity) uses the train split only. Counts per split and the leakage checks (no prompt or answer text shared between train and test) use both splits. Applies to d1, d2 and any later EDA.
 - Why: EDA findings shape feature and model choices (e.g. the length-only baseline), and D-038 keeps all such choices on the train part so the test score stays clean.
+
+## D-041 — d5: error groups agreed; test-set errors are for reporting only
+- Date: 2026-12-03
+- By: both (Ido and Oren together, stated by Ido on 2026-12-03; proposed by Ido's Claude in d5)
+- Status: Active
+- Decision:
+  - The d5 error sample and its grouping are accepted as written in `results/metrics/d5_error_groups.md`: 30 most confident paired errors of the d4 joint DictaBERT model on test (5 per generator x task type), one main cause each: length or format inversion 13, near-identical pair 10, content divergence 4, translation side effect 3.
+  - Errors read on the test set are used for reporting (slides, README, error analysis) only, not for tuning. Any model or feature change they motivate is chosen and checked on train CV (D-038, D-040) before it is scored on test.
+- Why: Ido and Oren reviewed all 30 pairs side by side and agreed with the groups. Using test errors to change the model would let the test set shape model choices, which D-038 forbids.
+

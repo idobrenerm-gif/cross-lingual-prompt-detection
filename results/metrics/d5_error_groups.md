@@ -1,6 +1,6 @@
 # d5: 30 errors of the d4 joint DictaBERT model, grouped by cause
 
-Ido with Claude, 2026-12-03. Pending Oren's review (see `docs/OPEN_QUESTIONS.md`).
+Ido with Claude, 2026-12-03. Reviewed and agreed by Ido and Oren on 2026-12-03 (D-041).
 
 ## How the 30 were picked
 - Model: d4 joint DictaBERT (the D-028 detectability model), scored on the c3 test set.
