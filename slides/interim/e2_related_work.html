@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Interim slide 2: Previous work (task e2)</title>
+<!--
+  Task e2 (Oren, 2026-12-03): slide 2 of the interim deck, "Previous work".
+  Standalone 1280x720 slide, to be merged into the interim deck by whoever assembles it (e6).
+  Content source: docs/RELATED_WORK.md (papers agreed in D-043; table section "Comparison table (e2)").
+  Columns follow the lecturer's midterm guide (8 columns). Our own row is last.
+  Speaker notes are in the <aside class="notes"> block at the end.
+-->
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#d9dee7; --head:#1f3a5f; --ours:#eef4fb; --accent:#2a6cb0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#e9ecf1; font-family: "Segoe UI", Arial, Helvetica, sans-serif; color:var(--ink); }
+  .slide { width:1280px; height:720px; margin:0 auto; background:#fff; padding:30px 34px 22px; display:flex; flex-direction:column; }
+  h1 { margin:0; font-size:28px; font-weight:650; color:var(--head); }
+  .sub { margin:4px 0 12px; font-size:14px; color:var(--muted); }
+  table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:13px; line-height:1.28; }
+  col.c1{width:11%} col.c2{width:12%} col.c3{width:14%} col.c4{width:12%} col.c5{width:9%} col.c6{width:15%} col.c7{width:12%} col.c8{width:15%}
+  th { background:var(--head); color:#fff; text-align:left; font-weight:600; padding:7px 6px; font-size:13px; }
+  td { vertical-align:top; padding:5px 6px; border-bottom:1px solid var(--line); }
+  td:first-child { font-weight:600; }
+  .venue { display:block; font-weight:400; color:var(--muted); font-size:11.5px; margin-top:2px; }
+  .pre { color:#9a5b00; }
+  tr.ours td { background:var(--ours); border-top:2px solid var(--accent); border-bottom:2px solid var(--accent); }
+  tr.ours td:last-child { font-weight:600; color:#123a66; }
+  .gap { margin-top:10px; font-size:15px; border-left:4px solid var(--accent); padding:6px 10px; background:#f6f8fb; }
+  .foot { margin-top:auto; font-size:11px; color:var(--muted); }
+  aside.notes { display:none; }
+</style>
+</head>
+<body>
+<section class="slide">
+  <h1>Previous work: prompt language, translationese, attribution</h1>
+  <div class="sub">Three recent papers, one per area, against our project. Nobody detects the <b>prompt language</b> from a <b>single answer</b>.</div>
+
+  <table>
+    <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col class="c6"><col class="c7"><col class="c8"></colgroup>
+    <thead>
+      <tr><th>Title and year</th><th>Research task</th><th>Models / methods</th><th>Datasets</th><th>Metrics</th><th>Main results</th><th>Limitations</th><th>Relationship to us</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Do LLMs Have an English Accent? (Guo et al.)<span class="venue">ACL 2025</span></td>
+        <td>Naturalness of LLM output in French and Chinese vs human text; English vs native-language prompt ablation</td>
+        <td>6 open 7-12B LLMs (Qwen, Mistral, Llama); word-distribution and syntax-tree distances; DPO fix</td>
+        <td>3,722 Wikipedia entries (EN, FR, ZH); Wikipedia text as reference</td>
+        <td>JSD, MMD² (corpus level); CMMLU</td>
+        <td>All models less natural than humans (ZH lexical 33-41 vs 26). Native prompts give more natural Chinese; French depends on the model</td>
+        <td>Corpus level only, no per-text detector; Wikipedia only; older open models</td>
+        <td>Prompt language shifts output style: our premise. We ask if the shift is visible in one short answer</td>
+      </tr>
+      <tr>
+        <td>Translationese in the Generations of Multilingual LLMs (Valentini et al.)<span class="venue pre">arXiv preprint, 2026</span></td>
+        <td>Do texts that LLMs write directly in a non-English language look translated?</td>
+        <td>Gemini-2.0-Flash, Llama-3.3-70B; linear SVM on surface and POS features, trained on human texts</td>
+        <td>Europarl (EN, DE, ES, EL); Pashto Wikipedia vs OLDI Seed</td>
+        <td>Accuracy; share flagged as translated; ANOVA</td>
+        <td>Classifier 99.4-99.95% on Europarl. 60% (Gemini) and 38% (Llama) of German generations flagged as translated; less in Greek, Pashto</td>
+        <td>Prompt language not contrasted; small human study; preprint, no citations yet</td>
+        <td>Translationese is our main risk: our Hebrew prompts are LLM-translated. Checked with baselines and error analysis</td>
+      </tr>
+      <tr>
+        <td>Idiosyncrasies in Large Language Models (Sun et al.)<span class="venue">ICML 2025</span></td>
+        <td>Which LLM wrote a given response (generator attribution)</td>
+        <td>GPT-4o, Claude 3.5 Sonnet, Grok, Gemini 1.5 Pro, DeepSeek-V3 + open models; fine-tuned embedding classifier vs BERT</td>
+        <td>Same UltraChat prompts for all models (10K per model); OOD sets</td>
+        <td>Accuracy (5-way)</td>
+        <td>97.1% (BERT 91.1%); 91.8% after translation, 58.1% after summary; formatting alone 73.1%</td>
+        <td>English only; late-2024 model versions; API sampling not controlled</td>
+        <td>Generator identity is a strong cue: a confound for our joint judge. We fix the generator within each pair</td>
+      </tr>
+      <tr class="ours">
+        <td>This project<span class="venue">2026</span></td>
+        <td>Hebrew answer: from a Hebrew prompt, or an English prompt + "Answer in Hebrew"? Binary, per answer</td>
+        <td>Generators gpt-5-mini, Nemotron 3.5 Super; judges: surface baselines, fine-tuned DictaBERT (LoRA LLM, Gemini zero/few-shot planned)</td>
+        <td>1,490 paired prompts (Dolly, No Robots), 5,960 answers; split by prompt</td>
+        <td>AUC with 95% CI; paired accuracy; paired bootstrap</td>
+        <td>Interim test AUC (DictaBERT): gpt-5-mini 0.55, Nemotron 0.61, which equals the length baseline</td>
+        <td>Two generators; LLM-translated Hebrew prompts; short answers (≤280 chars)</td>
+        <td>What we add: the prompt language as the target; one answer at a time; Hebrew; content and output language fixed; several generators vs baselines</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gap"><b>Gap:</b> Guo varies the prompt language but measures corpora, Valentini detects "looks translated", Sun detects the generator. None classifies the prompt language per answer with the output language fixed, none tests Hebrew.</div>
+
+  <div class="foot">Guo et al., ACL 2025 (aclanthology.org/2025.acl-long.193) · Valentini et al., arXiv:2608.17399 · Sun et al., ICML 2025, PMLR 267 · Details and citation counts: docs/RELATED_WORK.md</div>
+</section>
+
+<aside class="notes">
+Speaker notes (about 1 minute):
+- We picked one paper per area that our question touches: prompt-language effects, translationese, and attribution of AI text. Choice rules: closest to our question, recent, well cited (D-043).
+- Guo et al.: English-centric prompting leaves an "accent" in Chinese and French output, at corpus level. That is our premise; we test whether it can be seen in a single short Hebrew answer.
+- Valentini et al.: LLM output often looks translated. This is our main risk, since our Hebrew prompts are themselves translated by an LLM; it is a preprint, the only one in the table.
+- Sun et al.: the generator is easy to recognise from its text. For us it is a confound, so every H/E pair has the same generator and we report per-generator results.
+- Spoken note, not in the table: Nguyen et al. 2026 (arXiv preprint) vary prompt language with the answer language fixed (English/Norwegian) and find large length differences (~40% shorter). Our gpt-5-mini shows no length difference, Nemotron a small one, so newer models may leave a weaker trace.
+- Last row: what we add. The prompt language itself is the target, per answer, in Hebrew, with content fixed by the paired design and symmetric "answer in Hebrew" wording, compared against surface baselines on two generators.
+</aside>
+</body>
+</html>

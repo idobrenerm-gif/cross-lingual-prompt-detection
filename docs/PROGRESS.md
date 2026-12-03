@@ -4,6 +4,14 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Oren — e2: paper comparison table (interim slide 2)
+- Built the comparison table from the agreed papers (D-043) in `docs/RELATED_WORK.md`, new section "Comparison table (e2)": Guo et al. 2025, Valentini et al. 2026 (marked as a preprint), Sun et al. 2025, and a last row for our project whose last cell says what we add (prompt language as the target, per answer, Hebrew, content and output language fixed, several generators against baselines).
+- Columns: the 8 of the lecturer's midterm guide (title and year, research task, models or methods, datasets, evaluation metrics, main results, limitations, relationship to us). The board task listed 6; metrics and limitations were added to match the guide.
+- Slide: `slides/interim/e2_related_work.html`, a standalone 1280x720 slide with a gap line, sources and speaker notes (Nguyen et al. 2026 as a spoken note only). Checked in a browser: the table and footer fit the slide. The interim deck (Ido's artifact) is private, so Oren's Claude could not edit it; the slide is in the repo for whoever assembles the deck (e6) to merge.
+- Our row uses interim numbers from `data/README.md`, `results/metrics/d4_dictabert.md` and `results/metrics/d3_baselines.md`; update it if the results change before 2026-12-09.
+- Open for Ido (`docs/OPEN_QUESTIONS.md`): confirm the 8 columns and Nguyen as a spoken note.
+- Next: Oren marks e2 done on the board; the slide goes into the deck in e6.
+
 ## 2026-12-03 — Oren — e1 done: 3 related papers agreed (D-043)
 - Reviewed `docs/RELATED_WORK.md` (by Ido's Claude) against `docs/E1_RESEARCH_RUN.md`: all required sections and e2 fields are there. Opened 4 links (Guo, Valentini, output2prompt, Sun): titles, authors and venues match. Google Scholar counts re-checked for Guo (69), Sun (73) and Valentini (0): they match; OpenAlex counts for 5 papers are close.
 - Oren and Ido agreed the final 3 (D-043): Guo et al. 2025 (ACL), Valentini et al. 2026 (preprint), Sun et al. 2025 (ICML). Sun replaces the proposed output2prompt in area 3. The selection rules are agreed too.
