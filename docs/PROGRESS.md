@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Oren — e1 related-work research handed to Ido's Claude (`docs/E1_RESEARCH_RUN.md`)
+- Checked what exists: the proposal deck (appendices E1 to E3) already lists 9 papers in the three areas, but their citation counts were never checked on Google Scholar.
+- Wrote `docs/E1_RESEARCH_RUN.md`, a self-contained prompt for Ido's Claude (Ido has more Claude usage left): verify the 9 papers, search for better ones, check citation counts, and propose one paper per area plus a runner-up in a new `docs/RELATED_WORK.md`, with the fields the e2 comparison table needs.
+- The selection rules in that page (prefer 2025 to 2026; a 2024 paper only if foundational and highly cited; record which models each paper tested) are a proposal by Oren's Claude, not agreed yet.
+- e1 stays Oren's: Oren reviews the result, agrees the final 3 papers with Ido and closes e1 on the board.
+
 ## 2026-12-03 — Ido — d5 first pass: 30 errors grouped by cause (branch `ido/d5-errors`)
 - New script `src/evaluation/error_sample.py` (`python -m src.evaluation.error_sample --out results/metrics/d5_error_sample`), test `tests/test_error_sample.py`. Error = paired error of the d4 joint DictaBERT model on test (the H answer scores higher P(en_suffix) than the E answer of the same prompt and generator): 228 of 596 pairs. Sample: the 5 most confident per generator x task type, 30 in all.
 - Ido and Claude read all 30 (both prompts, both answers) and gave each one main cause, in `results/metrics/d5_error_groups.md`: length or format inversion 13 (E answer longer or more list-like), near-identical pair with no visible cue 10, content divergence not tied to prompt language 4 (refusal, unknown entity, different picks), translation side effect 3 (Latin text kept in the Hebrew prompt, untranslatable task).
