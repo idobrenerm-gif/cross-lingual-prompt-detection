@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Ido — e4 finished: successes slide, visual check, results figure in the repo (pull request 17)
+- New slide "Where the judge is right, it is mostly length": two of the joint DictaBERT's most confident correct test pairs (`dolly-5185` Nemotron, `dolly-5759` gpt-5-mini). Among the 30 most confident correct pairs per generator, the H answer is the longer one in 29 of 30 (Nemotron) and 21 of 30 (gpt-5-mini); 365 of 596 test pairs are ranked correctly. So successes and errors tell one story: the judge mostly reads length. Test pairs, for reporting only (D-041). This closes the guide's "representative successes" gap.
+- Visual check of all filled slides (local preview with the deck's fonts): the "what changed" table ran 65 px past the bottom margin (column widths fixed); year ranges in Hebrew answers displayed reversed in right-to-left text (fixed with left-to-right spans); Hebrew openers inside English text were jumbled (fixed). All slides now end above the footer.
+- Results figure moved into the repo: `src/evaluation/interim_figures.py` writes `visuals/result_figures/d4_auc_by_method.png` from `d3_baselines.json` and `d4_dictabert.json`, in the same layout as `pilot_auc_by_method.png`; test `tests/test_interim_figures.py`; 68 of 68 tests pass. Branch `ido/e4-results-figure`, pull request 17. The deck now uses this figure (per generator; the joint numbers are in the speaker notes).
+- e4 is ready to be marked done on the board.
+
 ## 2026-12-03 — Ido — e4: data and results slides in the interim deck
 - Filled six slides in the interim deck (https://claude.ai/artifact/5yA7awQstw57LHKV2stSGb), numbers taken from the repo files: dataset (`data/README.md`, `data/processed/c3/summary.json`, `d1_counts.png`), two EDA slides (`d1_length_paired_diff.png`, `d1_single_feature_auc.png`, each with its reading and what it changes), baselines (`d3_baselines.md`), first results (`d4_dictabert.md`) and errors (`d5_error_groups.md`).
 - New figure for the results slide: test AUC with 95% CI for the three d3 baselines and d4 DictaBERT, per generator and joint, with the 0.60 threshold. It was made from the two results files by a small script outside the repo; not yet in `visuals/result_figures/`.
