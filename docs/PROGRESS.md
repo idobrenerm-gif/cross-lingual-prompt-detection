@@ -4,6 +4,11 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Oren — Licenses decided (D-039): MIT for code, per-source licenses for data
+- Oren and Ido decided together (D-039): code under MIT (new `LICENSE` in the repo root); data licensed per record by the source of its prompt: Dolly records CC BY-SA 4.0 (3,840 answers, 960 prompts), No Robots records CC BY-NC 4.0 (2,120 answers, 530 prompts). Generated answers stay subject to the generator services' terms (notice in `data/README.md`).
+- The earlier idea of one CC BY-NC-SA 4.0 license for all the data was dropped: Dolly's ShareAlike license does not allow adding a non-commercial restriction.
+- Updated `data/README.md` (license section), `CLAUDE.md` (repo layout line), and moved both license questions to Resolved in `docs/OPEN_QUESTIONS.md`.
+
 ## 2026-12-03 — Oren — c4 dataset description written (`data/README.md`)
 - New `data/README.md`: a dataset card for the c3 data. It covers the label definitions, sources with pinned revisions and licenses, how the data was built (b1, c1, c2, c3), the generators and settings hashes, what was dropped, sizes (prompts per task type, source and split; answers per split, generator and label; folds; answer lengths), the record format, quality checks, the pilot development set, limitations, how to reproduce, and citations.
 - Licenses checked on the Hugging Face Hub: Dolly CC BY-SA 3.0, No Robots CC BY-NC 4.0. These were not recorded in the repo before. The license for our derived data (translations and answers) is not decided and is now an open question.

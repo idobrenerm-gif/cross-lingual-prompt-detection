@@ -30,9 +30,22 @@ Source prompts (English) come from two public instruction datasets on the Huggin
 | Dolly | `databricks/databricks-dolly-15k` | `bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a` | CC BY-SA 3.0 | open_qa, general_qa, brainstorming, creative_writing |
 | No Robots | `HuggingFaceH4/no_robots` | `e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b` | CC BY-NC 4.0 | Open QA, Brainstorm, Generation |
 
-- Both licenses require attribution. CC BY-SA 3.0 (Dolly) requires that adapted material is shared under the same license. CC BY-NC 4.0 (No Robots) forbids commercial use.
-- The generated answers also depend on the terms of the generator services: `gpt-5-mini` through Azure OpenAI, and Nemotron 3.5 Super through NVIDIA's free trial endpoint (build.nvidia.com), whose terms allow evaluation use only (D-031).
-- **Not decided yet:** the license under which this derived dataset (translations and generated answers) is shared. It is an open question in `docs/OPEN_QUESTIONS.md`, together with the repository LICENSE. Until it is settled, use the data for non-commercial research only and credit both source datasets.
+- Both licenses require attribution. CC BY-SA 3.0 (Dolly) requires that adapted material is shared under the same license (or a later version of it). CC BY-NC 4.0 (No Robots) forbids commercial use.
+
+### License of this dataset (D-039)
+
+No single license meets both source licenses, so each record keeps the license of its source prompt, given by its `source` field:
+
+| `source` | Records | License of the record (prompt, translation and answers) |
+|---|---|---|
+| `dolly` | 3,840 answers (960 prompts) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `no_robots` | 2,120 answers (530 prompts) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+
+When you use the data, credit the source dataset (see Citation) and this project. If you need data for commercial use, keep only `source: dolly` records.
+
+**Model output terms (notice).** The generated answers are also subject to the terms of the generator services, which our license cannot lift: `gpt-5-mini` through Azure OpenAI, and Nemotron 3.5 Super through NVIDIA's free trial endpoint (build.nvidia.com), whose terms allow evaluation use only (D-031).
+
+The code in this repository is under the MIT License (`LICENSE`).
 
 ## How the data was built
 

@@ -41,5 +41,5 @@ If a decision was discussed but not agreed by both, log it as an open question, 
   - `results/` — `metrics/`, `predictions/`, `experiment_logs/`.
   - `visuals/` — `visual_abstract.png`, `pipeline.png`, `result_figures/`.
   - `tests/` — tests (incl. secret guards).
-  - Root: `requirements.txt`, `environment.yml`, `.env.example` (`LICENSE` pending, see `docs/OPEN_QUESTIONS.md`).
+  - Root: `requirements.txt`, `environment.yml`, `.env.example`, `LICENSE` (MIT for code; data licenses per source, D-039).
 - Secrets: API keys live only in a local `.env` (git-ignored). Never commit, print or paste keys. Setup: `docs/SETUP.md`.

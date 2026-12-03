@@ -285,3 +285,13 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
   - The final model of each method is trained on the whole train part and evaluated once on the test set; the test score is the main reported result, per generator and pooled.
   - The pilot prompts (b3/b5) stay a separate development set (D-035).
 - Why: splitting by prompt prevents leakage through shared topics (`docs/PROJECT.md`). Choosing settings only on the train part keeps the test score clean. The lecturer asks for a dataset with defined splits. Cost: with about 600 test answers per generator, the 95% interval is about ±0.04, wider than the ±0.015 that D-034 expected from evaluating on all the data.
+
+## D-039 — Licenses: MIT for code, per-source licenses for the data
+- Date: 2026-12-03
+- By: both (Oren and Ido together, 2026-12-03; proposed by Oren's Claude)
+- Status: Active
+- Decision:
+  - Code: MIT License (`LICENSE` in the repo root, copyright Ido Brener and Oren Yehezkel).
+  - Data (prompts, Hebrew translations, generated answers): licensed per record by the source of its prompt (the `source` field). Records from Dolly (`source: dolly`): CC BY-SA 4.0. Records from No Robots (`source: no_robots`): CC BY-NC 4.0. Both require credit to the source dataset.
+  - Generated answers stay subject to the terms of the generator services (Azure OpenAI for `gpt-5-mini`; NVIDIA's free trial endpoint for Nemotron, evaluation use only). `data/README.md` states this as a notice; our license cannot lift those terms.
+- Why: Dolly is CC BY-SA 3.0, so adapted data must stay under BY-SA (3.0 or a later version) and cannot take a non-commercial restriction. No Robots is CC BY-NC 4.0, so its records cannot be shared for commercial use. No single license meets both, so each record keeps the license of its source. An earlier idea of one CC BY-NC-SA 4.0 license for all the data was dropped for this reason. The submission guide requires a LICENSE file; MIT is simple and common for code.
