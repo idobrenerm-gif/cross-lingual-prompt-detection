@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Ido — e7: reviewer bot run on the interim deck, triaged
+- Ido ran the course "Midterm Report Reviewer Bot" on the 13-slide PDF. Verdict: "Significant revision required", keep the structure. Main point: the results show no signal beyond length (Nemotron DictaBERT vs artifacts +0.006, p 0.62), so the deck must say so plainly.
+- Every bot point is triaged in `docs/E7_BOT_REVIEW.md`: already in the repo (surface it), slide wording only, small analysis before 12-09, final-phase work, or skip. Many "missing" items (bootstrap unit, configs, duplicates, task-level AUC) are already in the repo or speaker notes; the bot saw only the slides.
+- Also in the file: 15 likely questions with short answers for the timed rehearsal.
+- Not agreed with Oren yet; no slide changed. Next: Ido and Oren pick which items go into the deck before 2026-12-09.
+
 ## 2026-12-03 — Ido — e6: pipeline diagram; interim deck assembled
 - Done by Ido at his request (the board lists e6 under Oren).
 - Replaced the pipeline placeholder in the interim deck (artifact https://claude.ai/artifact/5yA7awQstw57LHKV2stSGb) with a 6-step diagram and real counts from `data/README.md`: source prompts (8,130 in the pool), filter and sample (1,500), Claude translation (H), generation by gpt-5-mini and Nemotron (4 answers per prompt), cleaning and split by prompt (5,960 answers), judge (test AUC). Below it, one real output record from train (dolly-10277, E answer).
