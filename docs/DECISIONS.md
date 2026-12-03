@@ -312,3 +312,9 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
   - Errors read on the test set are used for reporting (slides, README, error analysis) only, not for tuning. Any model or feature change they motivate is chosen and checked on train CV (D-038, D-040) before it is scored on test.
 - Why: Ido and Oren reviewed all 30 pairs side by side and agreed with the groups. Using test errors to change the model would let the test set shape model choices, which D-038 forbids.
 
+## D-042 — Keep the c3 split despite paraphrased prompts; report as a limitation
+- Date: 2026-12-03
+- By: both (Oren and Ido together, stated by Oren on 2026-12-03; proposed by Oren's Claude in d2)
+- Status: Active. D-038 (split) is unchanged
+- Decision: The c3 train/test split stays as it is. d2 found 19 pairs of Dolly prompts that ask nearly the same question in different words (answer cosine >= 0.95), with one prompt in train and one in test (15 of 298 test prompts). They are not re-grouped; this is reported as a limitation in `data/README.md` and in the results.
+- Why: both answers of a prompt (H and E) are always on the same side of the split, so a paraphrased topic seen in train carries both labels and cannot give the label away; it only makes those test prompts less new. Re-splitting would change the D-038 split after d3 (and the first d4 run) used it.

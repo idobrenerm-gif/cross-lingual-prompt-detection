@@ -143,7 +143,7 @@ The raw files in `data/raw/generations/c2_main/` keep every attempt, including f
 - **Translations (c1).** Oren checked 30 translations by hand (10 per task type, drawn before translation): 30 of 30 good. He saw only the English and the Hebrew, without automatic flags or Claude's notes (`data/samples/c1_review_check_1.csv`, `results/metrics/c1_translation_review.md`). Automatic flags were computed for all 1,500 (e.g. `latin_text` 172, `question_mark_changed` 51, `missing_number` 48, `mostly_latin` 14, `too_long` 2). All 18 prompts flagged `too_long`, `added_line_breaks` or `mostly_latin` were read; 2 broken ones were translated again. The same process on the 200 pilot prompts gave 28 of 30 good (`results/metrics/b3_translation_review.md`).
 - **Generation (c2).** Every answer is checked automatically (the `checks` field). The run stops if the API reports a different model version than the pinned one, and failed attempts (API error, empty answer, non-`stop` finish) are retried and logged. Claude reviewed the run logs and flags (`docs/PROGRESS.md`, 2026-12-03).
 - **Cleaning (c3).** Missing and no-Hebrew answers were removed with their whole prompt (above). `tests/test_clean_split.py` checks that a bad answer drops its whole prompt and that the split is stratified and reproducible. On the final files (checked on 2026-12-03): no prompt appears in both train and test, every prompt has exactly four answers, and none of the 200 pilot prompts is included.
-- **Leakage.** Splits and folds are by prompt id, so the two answers to the same source prompt are never on different sides. The 200 pilot prompts are not in this dataset (D-035).
+- **Leakage.** Splits and folds are by prompt id, so the two answers to the same source prompt are never on different sides. The 200 pilot prompts are not in this dataset (D-035). No answer text is repeated across prompts; paraphrased source prompts can still fall on both sides (see Limitations, D-042).
 
 ## Pilot development set (not part of the main dataset)
 
@@ -166,6 +166,7 @@ Inputs: `data/processed/b5_pilot_inputs.jsonl`, `data/processed/b5_long_inputs.j
 - **One answer per cell.** Each (prompt, condition, generator) has a single sampled answer, so sampling noise is not measured.
 - **Two generators only** (D-031). The NVIDIA trial endpoint may be retired, so the Nemotron answers cannot always be regenerated; the raw records are kept.
 - **Language.** English is the only source language. A Russian variation is planned if time allows (D-034).
+- **Paraphrased prompts across the split** (D-042). Dolly contains some questions twice in different words (e.g. "What's the difference between tennis and pickleball?" three times). In 19 such pairs one prompt is in train and the other in test (15 of 298 test prompts; found in d2 as answer pairs with embedding cosine >= 0.95, `notebooks/01_data_exploration.ipynb`, section 9). Both answers of a prompt are on the same side, so this is topic overlap, not label leakage; the split was kept.
 - **Test size.** 596 test answers per generator give a 95% interval of about ±0.04 on accuracy or AUC (D-038).
 
 ## Reproduce
