@@ -258,3 +258,30 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
   - Translation: Claude through Claude Code with the b3 settings (`configs/translation.yaml`, D-026), plus a 30-prompt hand check (10 per task type).
 - Why: A balanced list allows a per-task-type error analysis; the same filters keep the full data comparable with the pilot; excluding the pilot keeps the final test data apart from the prompts that guided our decisions.
 
+
+## D-036 — c3: drop the two prompts with no Nemotron answer
+- Date: 2026-12-03
+- By: both (Ido and Oren together, 2026-12-03)
+- Status: Active
+- Decision: Drop `dolly-1070` and `no_robots-f93c47…` from all conditions and both generators, with all their answers. 1,498 prompts remain before D-037.
+- Why: Nemotron gave no answer for them in any pass (both ask for lists that cannot fit in 280 characters). Dropping the whole prompt keeps every remaining prompt with all four answers (2 conditions x 2 generators), so the pairs for the paired tests stay complete.
+
+## D-037 — c3: drop answers with no Hebrew; keep answers over 280 characters
+- Date: 2026-12-03
+- By: both (Ido and Oren together, 2026-12-03)
+- Status: Active
+- Decision:
+  - Answers with no Hebrew (c2 flags: `gpt-5-mini` 10, Nemotron 3) drop the whole prompt: all four answers (both conditions, both generators), as in D-036; at most 13 prompts. Confirmed by Ido and Oren on 2026-12-03.
+  - Answers over 280 characters (`gpt-5-mini` 26, Nemotron 34) are kept.
+- Why: an answer with no Hebrew is not a valid Hebrew answer, and its script alone would give the label away. Length over the limit is part of how each model behaves, and dropping it would hide the length signal found in the pilot; the pilot kept them too.
+
+## D-038 — c3: train/test split and grouped cross-validation
+- Date: 2026-12-03
+- By: both (Ido and Oren together, 2026-12-03; proposed by Ido's Claude)
+- Status: Active
+- Decision:
+  - Hold out a fixed test set of 20% of the prompts (after D-036 and D-037), split by prompt id and stratified by task type, with a fixed random seed. All four answers of a prompt are on the same side.
+  - Model and setting choices (hyperparameters, thresholds, which features) use grouped cross-validation (`GroupKFold`, 5 folds, grouped by prompt id) on the train part only.
+  - The final model of each method is trained on the whole train part and evaluated once on the test set; the test score is the main reported result, per generator and pooled.
+  - The pilot prompts (b3/b5) stay a separate development set (D-035).
+- Why: splitting by prompt prevents leakage through shared topics (`docs/PROJECT.md`). Choosing settings only on the train part keeps the test score clean. The lecturer asks for a dataset with defined splits. Cost: with about 600 test answers per generator, the 95% interval is about ±0.04, wider than the ±0.015 that D-034 expected from evaluating on all the data.

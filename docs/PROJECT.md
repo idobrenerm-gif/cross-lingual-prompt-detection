@@ -50,7 +50,7 @@ The lecturer specifies a judge model: a pretrained BERT fine-tuned as a binary c
 ## Known risks
 - **Translationese**: the Hebrew-prompt condition uses machine-translated prompts, so a classifier may detect "translated input" rather than "cross-lingual prompt".
 - **Trivial artifacts**: the suffix condition may produce preambles ("Here is the answer in Hebrew"), English terms or different lengths. The artifacts-only baseline measures how much of the signal is trivial.
-- **Leakage**: both conditions share source prompts; splits are by prompt id, never by sample.
+- **Leakage**: both conditions share source prompts; splits are by prompt id, never by sample: 20% test stratified by task type, grouped 5-fold CV on train only (D-038; `data/processed/c3/`).
 - **Null result**: strong models may leave no trace. A well-supported "not detectable" is a valid result.
 
 ## Out of scope

@@ -4,6 +4,14 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Ido — c3 clean and split done (branch `ido/c3-clean-split`)
+- Ido and Oren decided the c3 rules together: D-036 (drop the two prompts with no Nemotron answer), D-037 (drop every prompt with a no-Hebrew answer, all four answers; keep answers over 280 characters), D-038 (20% test by prompt id, stratified by task type; grouped 5-fold CV on train only).
+- New script `src/data/clean_split.py` (`python -m src.data.clean_split`, seed 20261203), test `tests/test_clean_split.py`; all 56 tests pass.
+- Dropped 10 prompts: 2 missing an answer (`dolly-1070`, `no_robots-f93c47…`) and 8 with a no-Hebrew answer (the 13 flagged answers fall in 8 prompts). Full list in `data/processed/c3/summary.json`.
+- Result: 1,490 prompts, 5,960 answers. Train 1,192 prompts (4,768 answers; folds of 237-240 prompts, stored in the `fold` field), test 298 prompts (1,192 answers; 596 per generator). Per task type in test: 100 open QA, 99 brainstorm, 99 short writing. Both labels are balanced by design (every prompt has both conditions).
+- Output: `data/processed/c3/train.jsonl`, `test.jsonl`, `summary.json` (slim records: ids, task type, condition/label, generator, prompt, response, checks, split, fold).
+- Next: c4 (dataset description, Oren) and d1-d3 can start from these files.
+
 ## 2026-12-03 — Ido — c2 generation done: 5,997 of 6,000 answers (branch `ido/c2-generation`)
 - Ido ran the rest of c2 on his Mac (run name `c2_main`, `data/processed/c2_inputs.jsonl`, 1,500 prompts x 2 conditions x 2 generators), one terminal per generator, from 2026-12-02 17:10 to 2026-12-03 about 07:20 UTC. Claude checked the outputs.
 - `gpt-5-mini`: 3,000 of 3,000 ok (2,998 on the first attempt; 2 retried after `content_filter`), all `finish_reason: stop`, served `gpt-5-mini-2025-08-07`, settings hash `5718bb7cd46175a1` (same as the pilot). About 40 calls per minute; done in about 1.5 hours.
