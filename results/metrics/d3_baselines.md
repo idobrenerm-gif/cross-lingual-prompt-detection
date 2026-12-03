@@ -10,9 +10,9 @@ Label 1 = `en_suffix`, label 0 = `he_prompt`. Train CV uses the fixed c3 folds (
 | nemotron | artifacts_lr | 0.587 [0.573, 0.600] | 0.609 [0.581, 0.636] | 0.664 |
 | nemotron | tfidf_char_lr | 0.564 [0.547, 0.581] | 0.573 [0.538, 0.605] | 0.604 |
 | nemotron | tfidf_word_lr | 0.529 [0.512, 0.547] | 0.546 [0.508, 0.581] | 0.565 |
-| joint | artifacts_lr | 0.546 [0.537, 0.556] | 0.560 [0.539, 0.580] | 0.674 |
-| joint | tfidf_char_lr | 0.536 [0.524, 0.547] | 0.552 [0.529, 0.575] | 0.577 |
-| joint | tfidf_word_lr | 0.512 [0.499, 0.525] | 0.515 [0.487, 0.542] | 0.547 |
+| joint | artifacts_lr | 0.546 [0.537, 0.556] | 0.560 [0.539, 0.580] | 0.581 |
+| joint | tfidf_char_lr | 0.536 [0.524, 0.547] | 0.552 [0.529, 0.575] | 0.565 |
+| joint | tfidf_word_lr | 0.512 [0.499, 0.525] | 0.515 [0.487, 0.542] | 0.524 |
 
 ## Model comparisons on test (paired bootstrap over prompts)
 

@@ -59,7 +59,7 @@
           "mean_he": 0.7315,
           "mean_en": 0.7392,
           "mean_diff_en_minus_he": 0.0077,
-          "wilcoxon_p": 0.061651940374857765
+          "wilcoxon_p": 0.06165194037485774
         },
         "digit_ratio": {
           "mean_he": 0.0099,
@@ -210,13 +210,13 @@
           "mean_he": 168.1711,
           "mean_en": 146.9276,
           "mean_diff_en_minus_he": -21.2434,
-          "wilcoxon_p": 4.143979327758089e-08
+          "wilcoxon_p": 4.1439793277580885e-08
         },
         "words": {
           "mean_he": 29.0855,
           "mean_en": 25.4737,
           "mean_diff_en_minus_he": -3.6118,
-          "wilcoxon_p": 1.9429689692220239e-07
+          "wilcoxon_p": 1.9429689692220236e-07
         },
         "latin_ratio": {
           "mean_he": 0.0195,
@@ -240,13 +240,13 @@
           "mean_he": 0.1053,
           "mean_en": 0.0658,
           "mean_diff_en_minus_he": -0.0395,
-          "wilcoxon_p": 0.3504317839604485
+          "wilcoxon_p": 0.3504317839604486
         },
         "line_breaks": {
           "mean_he": 1.8487,
           "mean_en": 1.2829,
           "mean_diff_en_minus_he": -0.5658,
-          "wilcoxon_p": 0.0691469656501203
+          "wilcoxon_p": 0.06914696565012028
         },
         "markdown": {
           "mean_he": 0.0724,
@@ -421,7 +421,7 @@
         0.523,
         0.567
       ],
-      "paired_accuracy": 0.633,
+      "paired_accuracy": 0.58,
       "n_answers": 676,
       "n_prompts": 195
     },
@@ -431,7 +431,7 @@
         0.451,
         0.517
       ],
-      "paired_accuracy": 0.477,
+      "paired_accuracy": 0.473,
       "n_answers": 676,
       "n_prompts": 195
     },
@@ -441,7 +441,7 @@
         0.452,
         0.517
       ],
-      "paired_accuracy": 0.479,
+      "paired_accuracy": 0.466,
       "n_answers": 676,
       "n_prompts": 195
     }

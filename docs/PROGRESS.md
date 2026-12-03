@@ -4,6 +4,11 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Ido — Fix: paired accuracy on pooled (joint) results (branch `ido/d3-baselines`)
+- Bug in `pilot_analysis.auc_with_ci`: pairs were keyed by prompt id only, so on pooled rows (both generators) one generator's scores overwrote the other's and pairs could mix generators. Now keyed by (generator, prompt id). Per-generator results, AUCs and CIs were not affected. Regression test in `tests/test_pilot_analysis.py`.
+- Rerun (same seeds, AUCs unchanged): `d3_baselines`, `b5_pilot`, `b5_long`, `b5_ablation`, `b5_ablation_hebrew_only`. The BERT joint rows (`b5_bert`, `b5_long_bert`) were recomputed from the saved out-of-fold predictions, no retraining.
+- Joint paired accuracy, old to new: d3 test artifacts 0.674 to 0.581, TF-IDF char 0.577 to 0.565, word 0.547 to 0.524; `b5_bert` 0.617 to 0.572; `b5_long_bert` 0.660 to 0.595; `b5_pilot` artifacts 0.732 to 0.637. No numbers in `docs/` quoted the old joint paired accuracies.
+
 ## 2026-12-03 — Ido — d3 baselines run on the c3 split (branch `ido/d3-baselines`)
 - New script `src/evaluation/baselines.py` (`python -m src.evaluation.baselines --out results/metrics/d3_baselines`), reusing the pilot models from `src/evaluation/pilot_analysis.py`: artifacts-only LR, TF-IDF char n-grams + LR, TF-IDF word n-grams + LR. Per generator and pooled (`joint`).
 - Protocol (D-038): grouped CV on train with the fixed c3 `fold` column, then one fit on all of train scored once on the test set. Runtime about 2 minutes on a Mac, CPU only, no API calls.
