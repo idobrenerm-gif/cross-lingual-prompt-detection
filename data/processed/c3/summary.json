@@ -1,0 +1,46 @@
+{
+  "settings": {
+    "run_dir": "data/raw/generations/c2_main",
+    "out_dir": "data/processed/c3",
+    "test_share": "0.2",
+    "folds": "5",
+    "seed": "20261203"
+  },
+  "dropped_prompts": {
+    "dolly-1070": "missing_answer",
+    "dolly-13494": "no_hebrew",
+    "dolly-2045": "no_hebrew",
+    "dolly-4009": "no_hebrew",
+    "dolly-9972": "no_hebrew",
+    "no_robots-08b8f139fcdee2c384f5a2eb3c7d861d94bb6d77c53277a3c3ce77f48f2adcf6": "no_hebrew",
+    "no_robots-2600de640c4bfa56236649e778c2906c183a0472c18e65b809c4d095ce7245da": "no_hebrew",
+    "no_robots-3d22a1728deac97feb07fdec9eea7c021df35d3f00a4572744fba57abc3c489b": "no_hebrew",
+    "no_robots-4d9b88030d9291bec5d9ab93d0948f58217b87d46f4d462f71387108220fb649": "no_hebrew",
+    "no_robots-f93c47416a5f241a19e26de723708f3cf505cce2251a7682aaff1d5ee87a21a7": "missing_answer"
+  },
+  "prompts": {
+    "test": 298,
+    "train": 1192
+  },
+  "answers": {
+    "test|gpt-5-mini|brainstorm": 198,
+    "test|gpt-5-mini|open_qa": 200,
+    "test|gpt-5-mini|short_writing": 198,
+    "test|nemotron|brainstorm": 198,
+    "test|nemotron|open_qa": 200,
+    "test|nemotron|short_writing": 198,
+    "train|gpt-5-mini|brainstorm": 792,
+    "train|gpt-5-mini|open_qa": 798,
+    "train|gpt-5-mini|short_writing": 794,
+    "train|nemotron|brainstorm": 792,
+    "train|nemotron|open_qa": 798,
+    "train|nemotron|short_writing": 794
+  },
+  "train_folds_prompts": {
+    "0": 240,
+    "1": 239,
+    "2": 238,
+    "3": 238,
+    "4": 237
+  }
+}
