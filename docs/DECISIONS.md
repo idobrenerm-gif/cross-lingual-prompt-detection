@@ -295,3 +295,10 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
   - Data (prompts, Hebrew translations, generated answers): licensed per record by the source of its prompt (the `source` field). Records from Dolly (`source: dolly`): CC BY-SA 4.0. Records from No Robots (`source: no_robots`): CC BY-NC 4.0. Both require credit to the source dataset.
   - Generated answers stay subject to the terms of the generator services (Azure OpenAI for `gpt-5-mini`; NVIDIA's free trial endpoint for Nemotron, evaluation use only). `data/README.md` states this as a notice; our license cannot lift those terms.
 - Why: Dolly is CC BY-SA 3.0, so adapted data must stay under BY-SA (3.0 or a later version) and cannot take a non-commercial restriction. No Robots is CC BY-NC 4.0, so its records cannot be shared for commercial use. No single license meets both, so each record keeps the license of its source. An earlier idea of one CC BY-NC-SA 4.0 license for all the data was dropped for this reason. The submission guide requires a LICENSE file; MIT is simple and common for code.
+
+## D-040 — EDA: label comparisons on the train split only
+- Date: 2026-12-03
+- By: both (Oren and Ido together, stated by Oren on 2026-12-03; proposed by Oren's Claude in d1)
+- Status: Active
+- Decision: Every exploratory analysis that compares the labels (H vs E: lengths, English words, openers, format, single-feature AUCs, diversity) uses the train split only. Counts per split and the leakage checks (no prompt or answer text shared between train and test) use both splits. Applies to d1, d2 and any later EDA.
+- Why: EDA findings shape feature and model choices (e.g. the length-only baseline), and D-038 keeps all such choices on the train part so the test score stays clean.
