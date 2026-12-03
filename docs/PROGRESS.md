@@ -4,6 +4,11 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Ido — e1/e2 merged into the interim deck (Part 2)
+- Replaced the related-work placeholder in the interim deck (artifact https://claude.ai/artifact/5yA7awQstw57LHKV2stSGb) with Oren's comparison table (`slides/interim/e2_related_work.html`, D-043, D-044).
+- Same 3 papers, our project and the 8 guide columns, transposed to fit the deck (papers as columns, 24px minimum font) and shortened per cell. Full text stays in `docs/RELATED_WORK.md`; the gap paragraph and the Nguyen et al. 2026 spoken note moved to the speaker notes.
+- Checked the "This project" column against the deck's results slide: gpt-5-mini 0.55, Nemotron 0.61, equal to the length baseline (0.609); counts match `data/README.md`.
+
 ## 2026-12-03 — Oren — e2: paper comparison table (interim slide 2)
 - Built the comparison table from the agreed papers (D-043) in `docs/RELATED_WORK.md`, new section "Comparison table (e2)": Guo et al. 2025, Valentini et al. 2026 (marked as a preprint), Sun et al. 2025, and a last row for our project whose last cell says what we add (prompt language as the target, per answer, Hebrew, content and output language fixed, several generators against baselines).
 - Columns: the 8 of the lecturer's midterm guide (title and year, research task, models or methods, datasets, evaluation metrics, main results, limitations, relationship to us). The board task listed 6; metrics and limitations were added to match the guide.
