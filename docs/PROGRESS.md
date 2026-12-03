@@ -4,6 +4,14 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-03 — Ido — d3 baselines run on the c3 split (branch `ido/d3-baselines`)
+- New script `src/evaluation/baselines.py` (`python -m src.evaluation.baselines --out results/metrics/d3_baselines`), reusing the pilot models from `src/evaluation/pilot_analysis.py`: artifacts-only LR, TF-IDF char n-grams + LR, TF-IDF word n-grams + LR. Per generator and pooled (`joint`).
+- Protocol (D-038): grouped CV on train with the fixed c3 `fold` column, then one fit on all of train scored once on the test set. Runtime about 2 minutes on a Mac, CPU only, no API calls.
+- Test AUC [95% CI]: `gpt-5-mini` artifacts 0.534 [0.505, 0.563], TF-IDF char 0.542 [0.509, 0.574]; Nemotron artifacts 0.609 [0.581, 0.636], TF-IDF char 0.573 [0.538, 0.605]; joint artifacts 0.560 [0.539, 0.580], TF-IDF char 0.552 [0.529, 0.575]. Word n-grams are weakest (0.51-0.55).
+- Reading: the signal is weak but above chance; for Nemotron the artifacts-only model beats TF-IDF, so much of its signal is surface features (length, format). For `gpt-5-mini` both are close to chance.
+- Output: `results/metrics/d3_baselines.{json,md}` (incl. test AUC by task type), test scores in `results/predictions/d3_baselines_*_test.jsonl`. Test: `tests/test_baselines.py`.
+- Next: d4 (first DictaBERT run) against these numbers.
+
 ## 2026-12-03 — Oren — Licenses decided (D-039): MIT for code, per-source licenses for data
 - Oren and Ido decided together (D-039): code under MIT (new `LICENSE` in the repo root); data licensed per record by the source of its prompt: Dolly records CC BY-SA 4.0 (3,840 answers, 960 prompts), No Robots records CC BY-NC 4.0 (2,120 answers, 530 prompts). Generated answers stay subject to the generator services' terms (notice in `data/README.md`).
 - The earlier idea of one CC BY-NC-SA 4.0 license for all the data was dropped: Dolly's ShareAlike license does not allow adding a non-commercial restriction.
