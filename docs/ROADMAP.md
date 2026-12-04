@@ -79,19 +79,19 @@ Status: `todo` / `done`.
 | b8 | done | Ido | 2026-12-02 | Pilot | Smoke-test more free candidates (NVIDIA, Cloudflare; folded into b7) |
 | c1 | done | Oren | 2026-12-03 | Building the dataset | Build and translate the final prompt list |
 | c2 | done | Ido | 2026-12-04 | Building the dataset | Generate all answers with two models (gpt-5-mini, Nemotron 3.5 Super) |
-| c3 | todo | Ido | 2026-12-05 | Building the dataset | Clean the answers and split train/test |
-| c4 | todo | Oren | 2026-12-05 | Building the dataset | Write the dataset description |
-| d1 | todo | Oren | 2026-12-06 | Analysis and first models | Data analysis: counts, lengths, differences |
-| d2 | todo | Oren | 2026-12-06 | Analysis and first models | Data analysis: diversity |
-| d3 | todo | Ido | 2026-12-06 | Analysis and first models | Run two simple baseline models |
-| d4 | todo | Ido | 2026-12-07 | Analysis and first models | First DictaBERT run |
-| d5 | todo | Both | 2026-12-07 | Analysis and first models | Read 30 errors and group them by cause |
-| e1 | todo | Oren | 2026-12-04 | Interim presentation | Find 3 related papers |
-| e2 | todo | Oren | 2026-12-06 | Interim presentation | Build the paper comparison table |
-| e3 | todo | Oren | 2026-12-07 | Interim presentation | Write slide 1: the project and what changed |
-| e4 | todo | Ido | 2026-12-07 | Interim presentation | Build the data and results slides |
-| e5 | todo | Ido | 2026-12-07 | Interim presentation | Build the plan slide |
-| e6 | todo | Oren | 2026-12-08 | Interim presentation | Assemble the deck with a pipeline diagram |
+| c3 | done | Ido | 2026-12-05 | Building the dataset | Clean the answers and split train/test |
+| c4 | done | Oren | 2026-12-05 | Building the dataset | Write the dataset description |
+| d1 | done | Oren | 2026-12-06 | Analysis and first models | Data analysis: counts, lengths, differences |
+| d2 | done | Oren | 2026-12-06 | Analysis and first models | Data analysis: diversity |
+| d3 | done | Ido | 2026-12-06 | Analysis and first models | Run two simple baseline models |
+| d4 | done | Ido | 2026-12-07 | Analysis and first models | First DictaBERT run |
+| d5 | done | Both | 2026-12-07 | Analysis and first models | Read 30 errors and group them by cause |
+| e1 | done | Oren | 2026-12-04 | Interim presentation | Find 3 related papers |
+| e2 | done | Oren | 2026-12-06 | Interim presentation | Build the paper comparison table |
+| e3 | done | Ido | 2026-12-07 | Interim presentation | Write slide 1: the project and what changed |
+| e4 | done | Ido | 2026-12-07 | Interim presentation | Build the data and results slides |
+| e5 | done | Ido | 2026-12-07 | Interim presentation | Build the plan slide |
+| e6 | done | Ido | 2026-12-08 | Interim presentation | Assemble the deck with a pipeline diagram |
 | e7 | todo | Both | 2026-12-08 | Interim presentation | Bot review and a timed rehearsal |
 | e8 | todo | Both | 2026-12-09 | Interim presentation | Interim presentation (Zoom) |
 | e9 | todo | Oren | 2026-12-11 | Interim presentation | Fix after feedback and upload the deck |
@@ -119,4 +119,4 @@ Status: `todo` / `done`.
 | h6 | todo | Both | 2027-01-25 | Repository submission | Final check: secrets, contributions, bot |
 | h7 | todo | Both | 2027-01-27 | Repository submission | Submit |
 
-<!-- status-sync: last synced 2026-12-03 -->
+<!-- status-sync: last synced 2026-12-04 -->
