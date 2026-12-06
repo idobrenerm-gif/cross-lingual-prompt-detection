@@ -4,6 +4,11 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-06 — Ido — Interim deck exported to the repo
+- `slides/interim/interim_deck.html`: the 16 slides of the interim deck artifact (version 1796307783-246e, https://claude.ai/artifact/5yA7awQstw57LHKV2stSGb) in one standalone file; figures point to `visuals/result_figures/`; speaker notes are the hidden `<aside>` blocks.
+- `slides/interim/interim.pdf`: 16 pages, 1920x1080, printed from that file with headless Chrome.
+- Still to add: `interim.pptx`, downloaded from the artifact's export menu; the final upload after feedback is e9.
+
 ## 2026-12-03 — Ido — e7: second reviewer-bot round, length-matched AUC and near-duplicate check
 - Ido ran the course reviewer bot again on the updated deck (https://chatgpt.com/share/6b1178d7-ae28-83ed-b35e-5715d8440a2c) and asked to apply the recommended items.
 - New checks (pull request 19, branch `ido/e7-checks-2`, `results/metrics/e7_checks.md` sections 5 and 6): AUC with CI for all four models on test pairs whose E and H answers differ by at most 5, 10 or 20 characters. Every model is at 0.48–0.53; the only CI above 0.5 is gpt-5-mini DictaBERT at 20 characters, 0.55 [0.517, 0.585]. No model beats artifacts-only (smallest p 0.218). Dropping the 15 test prompts that have a near-duplicate train prompt (D-042) moves every AUC by at most 0.006 (Nemotron DictaBERT stays 0.615). Test pairs, reporting only (D-041).
