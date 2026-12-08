@@ -32,6 +32,7 @@ If a decision was discussed but not agreed by both, log it as an open question, 
 ## Repo layout
 - `docs/` — project documentation (see above).
 - `slides/` — presentation exports for the current direction (`proposal.pptx`, `proposal.pdf`).
+  - `slides/interim/` holds **two versions of the interim deck**: the original (`interim_deck.html`, `interim.pdf`) and a revised one after the reviewer-bot rounds (`interim_revised_deck.html`, `interim_revised.pdf`). Read `slides/interim/README.md` before editing either; do not delete or overwrite one with the other.
 - `archive/v1-impostor-detection/` — frozen snapshot of the first direction (docs, README, CLAUDE.md, v1 proposal deck). Read-only: do not edit, and do not treat it as current. Older log entries in `docs/` that refer to `slides/proposal.*` now live here.
 - Code and experiment layout (D-020, from the lecturer's GitHub submission guide):
   - `src/` — code: `data/`, `models/`, `training/`, `evaluation/`, `utils/` (e.g. `utils/check_api_keys.py`).

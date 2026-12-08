@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-08 — Oren — Revised interim deck added next to the original (third and fourth reviewer-bot rounds)
+- Oren ran the course reviewer bot twice more on the interim deck (both rounds: "Ready after minor revisions") and asked for the fixes in a **separate, revised deck**, keeping the original unchanged. `slides/interim/` now has two versions: original `interim_deck.html` / `interim.pdf` (untouched) and revised `interim_revised_deck.html` / `interim_revised.pdf` (16 pages, printed with headless Chrome; every slide ends above the footer). Full change list: `slides/interim/README.md`. `CLAUDE.md` (repo layout) points to it.
+- Main changes: joint vs per-generator DictaBERT made explicit (slides 10–11 per-generator, 12–13 joint; the 36% Nemotron error rate on slide 13 is the joint model, per-generator 33%); no claims that a signal is absent; translation confound stated; 280 characters = requested limit; use case reframed as a multilingual-evaluation diagnostic; ΔAUC CIs and success breakdown; hypotheses H1–H5; observational titles on slides 12–13; Nguyen et al. 2026 on slide 5; confirmation-set freeze protocol and translation control on the plan slide.
+- New length-only baseline (logistic regression on character length, same split and bootstrap; script not yet in `src/`): test AUC gpt-5-mini 0.501 [0.476, 0.528], Nemotron 0.598 [0.573, 0.623], joint 0.552 [0.533, 0.570]. DictaBERT minus length-only: gpt-5-mini +0.047 [+0.006, +0.086] p 0.023; Nemotron +0.017 [−0.004, +0.038] p 0.13. Shown on slide 9 of the revised deck.
+- Open (see `docs/OPEN_QUESTIONS.md`): which deck to present; owners and dates of the two new plan rows; D-028 vs the per-generator main results. Not done yet: nonlinear length baseline, length-only script in `src/`, multiple seeds.
+
 ## 2026-12-06 — Ido — Interim deck exported to the repo
 - `slides/interim/interim_deck.html`: the 16 slides of the interim deck artifact (version 1796307783-246e, https://claude.ai/artifact/5yA7awQstw57LHKV2stSGb) in one standalone file; figures point to `visuals/result_figures/`; speaker notes are the hidden `<aside>` blocks.
 - `slides/interim/interim.pdf`: 16 pages, 1920x1080, printed from that file with headless Chrome.
