@@ -7,8 +7,8 @@ Last updated: 2026-12-01 (Oren). The lecturer confirmed there is no course AI bu
 ## 1. Environment
 
 ```bash
-git clone https://github.com/idobrenerm-gif/hebrew-prompt-language-detection.git
-cd hebrew-prompt-language-detection
+git clone https://github.com/idobrenerm-gif/cross-lingual-prompt-detection.git
+cd cross-lingual-prompt-detection
 python3.11 -m venv .venv && source .venv/bin/activate   # or: conda env create -f environment.yml
 pip install -r requirements.txt
 cp .env.example .env        # then fill in your own values

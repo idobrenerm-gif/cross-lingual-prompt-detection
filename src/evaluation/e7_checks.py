@@ -1,4 +1,4 @@
-"""e7: checks asked for by the course reviewer bot (docs/E7_BOT_REVIEW.md), on files we have.
+"""e7: checks asked for by the course reviewer bot, on files we have.
 
 1. Length control: paired accuracy of DictaBERT (d4) and artifacts-only LR (d3) on test pairs,
    split by how the two answers' lengths relate. If a judge only reads "H is longer", it is

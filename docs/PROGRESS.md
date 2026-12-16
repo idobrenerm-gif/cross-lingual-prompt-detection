@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-16 — Ido — Repo cleanup for readers (with Claude)
+- `README.md` rewritten: presentations first, then interim results, a map of the repo and how to run.
+- `slides/` now holds one deck per milestone: `proposal.*` and `interim.*`. `interim.pptx` is new; its slide text matches `interim.html`, which is the revised deck (D-046) with the figures embedded. `interim.pdf` re-printed from it.
+- Removed from `main`, still at commit `e122d3f`: `slides/interim/` (original deck, revision notes, e2 slide), `archive/v1-impostor-detection/`, and `docs/` MODEL_OPTIONS, MODEL_ROLES_MEETING, E7_BOT_REVIEW, E1_RESEARCH_RUN, B3_TRANSLATION_RUN. Older entries still name them.
+- `d4-dictabert/` was a second copy of notebook 03 with the same code plus the run's output; that copy replaces the one in `notebooks/`.
+- No results, data or code logic changed.
+
 ## 2026-12-16 — Ido — Last check of the revised interim deck before the presentation
 - Claude checked the rendered slides and searched the metric files for every 3-decimal number on the slides: all found (the two exceptions are DOI digits). This checks presence, not that each number sits in the right cell.
 - Round-5 edits (`slides/interim/README.md`): slide numbers in the footers, one contradictory phrase on slide 11. PDF re-exported.

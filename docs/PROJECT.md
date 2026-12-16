@@ -3,7 +3,7 @@
 Final project for the course **"Large Language Models and Their Applications"** (Dr. Alexander Apartsin), Bar-Ilan University.
 Team: Ido Brener, Oren Yehezkel.
 
-> Direction history: v1 (Hebrew impostor detection) is archived in `archive/v1-impostor-detection/`. The first prompt-language framing (8 prompt languages, multi-class, D-012 to D-014) was replaced by the lecturer's specification below (sent by email on 2026-11-12, adopted on 2026-11-27 as D-017). **The lecturer's specification is binding**; its full text is in [`docs/LECTURER_SPEC.md`](LECTURER_SPEC.md), and that file wins where this summary differs.
+> Direction history: v1 (Hebrew impostor detection) is in git history only (commit `e122d3f`, folder `archive/v1-impostor-detection/`). The first prompt-language framing (8 prompt languages, multi-class, D-012 to D-014) was replaced by the lecturer's specification below (sent by email on 2026-11-12, adopted on 2026-11-27 as D-017). **The lecturer's specification is binding**; its full text is in [`docs/LECTURER_SPEC.md`](LECTURER_SPEC.md), and that file wins where this summary differs.
 
 ## Course requirements (summary)
 Full checklist with sources: [`docs/ROADMAP.md`](ROADMAP.md). The lecturer's guides are the reference for every milestone: https://www.apartsin.com/teaching/guides/index.html#section-about-genai-llm-courses

@@ -1,6 +1,6 @@
 # Related Work (task e1)
 
-- Written: 2026-12-03 by Ido's Claude, for Oren's task e1 (owner Oren, due 2026-12-04), following `docs/E1_RESEARCH_RUN.md`.
+- Written: 2026-12-03 by Ido's Claude, for Oren's task e1 (owner Oren, due 2026-12-04).
 - Status: **agreed on 2026-12-03 (D-043).** Final 3: Guo et al. 2025 (area 1), Valentini et al. 2026 (area 2), **Sun et al. 2025 (area 3)**. In area 3 the runner-up below was chosen over the proposed output2prompt, which stays in the Gap paragraph. The selection rules below are agreed. Citation counts for Guo, Sun and Valentini were re-checked on Google Scholar on 2026-12-03 (Oren's Claude) and match.
 - Feeds task e2 (comparison table; done on 2026-12-03, see "Comparison table (e2)" below). The lecturer's midterm guide asks for at least 3 papers chosen for being recent, influential or directly related, compared in one table with these columns: title and year, research task, models or methods, datasets, evaluation metrics, main results, limitations, relationship to our project (https://www.apartsin.com/teaching/guides/midterm-presentation.html). Each block below has these fields.
 
@@ -17,7 +17,7 @@
 - All 9 starting candidates from the proposal deck (appendix E3) were found and checked. Corrections: Guo et al. was published at ACL 2025 (the deck says 2024, the arXiv year); Sun et al. 2025 was published at ICML 2025 (the deck gives no venue); Valentini et al. 2026 and Nguyen et al. 2026 are preprints with no citations yet.
 
 ## Proposed selection rules (proposal, not agreed)
-From `docs/E1_RESEARCH_RUN.md` (proposed by Oren's Claude on 2026-12-03): closeness to our question first ("a trace of the prompt language in the output"); recent (2025-2026 preferred; a 2024 paper if foundational and highly cited; older papers as background only); well cited for its age; peer-reviewed beats preprint when closeness is equal; record which models each paper tested.
+Selection rules (proposed by Oren's Claude on 2026-12-03): closeness to our question first ("a trace of the prompt language in the output"); recent (2025-2026 preferred; a 2024 paper if foundational and highly cited; older papers as background only); well cited for its age; peer-reviewed beats preprint when closeness is equal; record which models each paper tested.
 
 ## Long lists
 
@@ -151,7 +151,7 @@ From `docs/E1_RESEARCH_RUN.md` (proposed by Oren's Claude on 2026-12-03): closen
 - **Summary:** Texts from different LLMs are easy to tell apart with a fine-tuned embedding classifier, even after translation or paraphrase. The signal sits mostly in word choice and formatting.
 
 ## Comparison table (e2)
-- Written: 2026-12-03 by Oren (task e2, due 2026-12-06). Slide version for the interim deck: `slides/interim/e2_related_work.html` (standalone 1280x720 slide with speaker notes, to be merged into the deck).
+- Written: 2026-12-03 by Oren (task e2, due 2026-12-06). Slide version: slide 5 of `slides/interim.pdf`.
 - Columns follow the lecturer's midterm guide (8 columns; the board task listed 6, metrics and limitations were added to match the guide; confirmed by Ido, D-044). The last row is our project; its last cell is what we add.
 - Nguyen et al. 2026 is a spoken note only, not a row (one of the two options in D-043). This choice waits for Ido's confirmation (`docs/OPEN_QUESTIONS.md`).
 - Our row uses the interim numbers: `data/README.md` (1,490 prompts, 5,960 answers), `results/metrics/d4_dictabert.md` (joint DictaBERT per generator, test AUC), `results/metrics/d3_baselines.md` (artifacts-only baseline, Nemotron test AUC 0.609).

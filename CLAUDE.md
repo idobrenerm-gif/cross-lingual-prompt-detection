@@ -1,6 +1,6 @@
 # Instructions for Claude (shared by both team members)
 
-This project (repo: `hebrew-prompt-language-detection`) is worked on by two people, **Ido** and **Oren**, each with their own Claude.
+This project (repo: `cross-lingual-prompt-detection`) is worked on by two people, **Ido** and **Oren**, each with their own Claude.
 Chat history is NOT shared and NOT a source of truth. **This repository is the single source of truth.**
 
 ## At the start of every session
@@ -31,9 +31,10 @@ If a decision was discussed but not agreed by both, log it as an open question, 
 
 ## Repo layout
 - `docs/` — project documentation (see above).
-- `slides/` — presentation exports for the current direction (`proposal.pptx`, `proposal.pdf`).
-  - `slides/interim/` holds **two versions of the interim deck**: the original (`interim_deck.html`, `interim.pdf`) and a revised one after the reviewer-bot rounds (`interim_revised_deck.html`, `interim_revised.pdf`). Read `slides/interim/README.md` before editing either; do not delete or overwrite one with the other.
-- `archive/v1-impostor-detection/` — frozen snapshot of the first direction (docs, README, CLAUDE.md, v1 proposal deck). Read-only: do not edit, and do not treat it as current. Older log entries in `docs/` that refer to `slides/proposal.*` now live here.
+- `slides/` — one current deck per milestone, as PDF and PPTX, nothing else: `proposal.*`, `interim.*`. Keep drafts out of `main`; older versions are in git history.
+  - `interim.html` is the source of the interim deck (figures embedded, speaker notes in `<aside>`, arrow keys to navigate). After an edit, re-print the PDF and update the PPTX to match:
+    `chrome --headless=new --no-pdf-header-footer --virtual-time-budget=15000 --print-to-pdf=slides/interim.pdf slides/interim.html`
+- Files removed on 2026-12-16 (v1 archive, deck drafts, one-off run instructions) are at commit `e122d3f`; older log entries still mention them. Example: `git show e122d3f:docs/E7_BOT_REVIEW.md`.
 - Code and experiment layout (D-020, from the lecturer's GitHub submission guide):
   - `src/` — code: `data/`, `models/`, `training/`, `evaluation/`, `utils/` (e.g. `utils/check_api_keys.py`).
   - `notebooks/` — numbered notebooks (`01_data_exploration.ipynb`, ...).
