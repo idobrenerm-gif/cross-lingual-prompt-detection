@@ -353,3 +353,13 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 - Why: the review of 2026-12-14 found that the earlier length check mixed "same length" with "same answer", that the error analysis described the joint model rather than the per-generator models of the main results, and that the length analysis was planned for the day before the freeze.
 - Not covered: the 30 new error labels (`results/metrics/e8_error_groups.md`) are one pass by Claude and have not been read by Ido and Oren (open question).
 
+## D-046 — Interim deck approved for the presentation: written hypotheses, LLM judge as a core task
+- Date: 2026-12-16
+- By: both (Oren's approval of all open points reported by Ido on 2026-12-16)
+- Status: Active
+- Decision:
+  - We present the revised deck (`slides/interim/interim_revised_deck.html`, rounds 1 to 5).
+  - The five hypotheses are worded as on slide 14; number 2 (the judge beats the surface-feature baseline by at least 0.05 AUC, per generator) is the main one and is also on slide 2.
+  - The zero-shot / few-shot LLM judge (Gemini, D-030) is a core task: owner Oren, due 2026-12-24.
+- Why: slide 14 gave the status of hypotheses the deck never stated; the lecturer's final checks ask for a zero/few-shot method.
+- Not covered: f2 (AlephBERT, LoRA), f6 (variations), the Gemini quota and the board dates (`docs/OPEN_QUESTIONS.md`).

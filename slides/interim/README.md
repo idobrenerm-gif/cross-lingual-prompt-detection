@@ -9,7 +9,7 @@ This folder holds **two versions** of the interim deck. Both are kept on purpose
 
 The revised HTML also works as a slideshow in a browser (added 2026-12-14): arrow keys, space or a click move between slides, F is full screen; open it from inside the repo so the figures load. Printing to PDF is unchanged.
 
-Which one to present is an open question (see `docs/OPEN_QUESTIONS.md`). Edit the HTML, then re-print the PDF with headless Chrome:
+We present the **revised** version (D-046). Edit the HTML, then re-print the PDF with headless Chrome:
 
 ```
 chrome --headless=new --no-pdf-header-footer --virtual-time-budget=15000 --print-to-pdf=interim_revised.pdf interim_revised_deck.html
@@ -53,7 +53,15 @@ Round 4 (Ido with Claude, 2026-12-14; **not yet read by Oren**, see `docs/OPEN_Q
 - Slide 8: "boosted trees (not tuned) do not improve on the linear model", instead of a conclusion drawn from them.
 - Slides 9 and 14: "+0.05 excluded" is tied to this 1-seed run; the notes say the CIs cover test-prompt sampling only, not training variance. Slide 14, H3: the gpt-5-mini CI starts at 0.51.
 - Slide 11: the history of the first length check is in the speaker notes only.
-- Slide 13: the labels line says who labelled: a first pass by Claude, our joint review pending. **Update this line after we read the 30 pairs.**
+- Slide 13: the labels line says who labelled: a first pass by Claude, our joint review pending. Updated on 2026-12-16, round 5.
 - Slide 16 notes: the related-work table was checked against the papers' full text; two cells are our reading, not the papers' words (Sun "English only", "10K per model").
+
+Round 5 (Ido with Claude, 2026-12-16). Only the per-generator split on slide 13 changed.
+- Slide numbers added to the footers of slides 2–16 (the text refers to slides by number).
+- Slide 11: the bold "Still mostly length for Nemotron" contradicted the title ("part of the signal, not all of it") and the 0.57 left at matched length; it now reads "Length still drives Nemotron's pair ranking".
+- Slide 13: Ido and Oren read the 30 error pairs together; 2 labels changed (E06, E23). Totals stay 13 / 14 / 2 / 1, the split is now 5 / 8 and 8 / 6 (was 4 / 9 and 9 / 5); the labels line and the notes say so.
+- Slide 15: new core row for the zero-shot / few-shot LLM judge (Gemini, Oren, Dec 24; D-046), taken out of the "if time" row; the freeze row's wording was shortened to make room.
+- Slide 14: the hypotheses were never written out, only named H1–H5 next to their status. The slide is now a table with each hypothesis as a full sentence, its evidence and its status; numbered 1–5 because H already means the Hebrew-prompt condition. It says which ones were not in the proposal. The Built / Found / Next columns are removed (the same content is on slides 6, 9–11 and 15).
+- Slide 2: the block "Evaluation" is now "Main hypothesis and success rule", so the main hypothesis appears before the results. The success rule is unchanged.
 
 Not done (for the final presentation): multiple seeds, the translation-control and confirmation-set experiments themselves, generation-parameter table, exclusions by condition.

@@ -4,6 +4,16 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-16 — Ido — Last check of the revised interim deck before the presentation
+- Claude checked the rendered slides and searched the metric files for every 3-decimal number on the slides: all found (the two exceptions are DOI digits). This checks presence, not that each number sits in the right cell.
+- Round-5 edits (`slides/interim/README.md`): slide numbers in the footers, one contradictory phrase on slide 11. PDF re-exported.
+- Error-review rule (E at least 20% longer, or E a list and H running text) against the first-pass labels: two of the 30 pairs do not fit, E06 (label none, E +28%) and E23 (label length, E only +17%, both running text). E18 and E30 are under 20% but E is a list and H is not, so their label stands. If both are relabelled the totals stay 13 / 14 and the split becomes 5 / 8 and 8 / 6. Both were relabelled in the review (next bullet). The list check was read only for these pairs.
+- Ido and Oren read all 30 error pairs together and set the final labels: 28 kept, 2 changed (E06 to "E longer", E23 to "no visible cue"). Totals stay 13 / 14 / 2 / 1; split 5 / 8 and 8 / 6. Updated: `results/metrics/e8_error_groups.md`, slide 13 and its notes, PDF.
+- Slide 15: the zero-shot / few-shot LLM judge (Gemini, D-030) moved from the "if time" row to its own core row, owner Oren, due 2026-12-24 (D-046). PDF re-exported.
+- Ido noticed that slide 14 tested hypotheses the deck never stated. They are now written out on slide 14, and the main one on slide 2 (sources: the updated proposal deck for 1, 2 and 4; D-034 and the plan for 3 and 5). Approved by Oren (D-046).
+- `ido/e8-review-fixes` goes into `main`, so the repository link on slide 16 shows this deck.
+- Still open: the time limit and timed rehearsal.
+
 ## 2026-12-14 — Ido — Second review of the revised interim deck (mock audience) and round-4 wording fixes
 - Ido asked Claude to review `slides/interim/interim_revised_deck.html` as a critical audience against the lecturer's midterm guide, then to apply only the fixes that need no work or decision by Ido and Oren. Branch `ido/e8-review-fixes`, nothing committed in this session.
 - Checked: every number on slides 6–13 matches `d3_baselines.md`, `d4_dictabert.md`, `e8_checks.md`. All five references exist (ACL Anthology, arXiv); the related-work cells of Guo, Valentini and Sun are supported by the papers' full text, except two that are our reading (Sun "English only", "10K per model").
