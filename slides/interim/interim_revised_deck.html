@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Cross-Lingual Prompt Detection in Hebrew — Interim Presentation (revised)</title>
-<!-- REVISED interim deck (Oren, 2026-12-08): interim_deck.html after two reviewer-bot rounds. The original is interim_deck.html; see slides/interim/README.md. Speaker notes are the <aside> blocks. -->
+<!-- REVISED interim deck (Oren, 2026-12-08): interim_deck.html after two reviewer-bot rounds. The original is interim_deck.html; see slides/interim/README.md. Round 3 (Ido, 2026-12-14): fixes after the deck review, with the e8 checks. Round 4 (Ido with Claude, 2026-12-14): wording fixes and the "Planned" column of slide 3, see slides/interim/README.md; not yet read by Oren. Speaker notes are the <aside> blocks. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&display=swap">
 <style>
 * { box-sizing: border-box; margin: 0; }
@@ -103,7 +103,7 @@ table.res td.hi { font-family: Rubik, Arial, sans-serif; font-weight: 700; color
 .pair .p-tag { font-family: Rubik, Arial, sans-serif; font-size: 24px; font-weight: 700; color: var(--ink); }
 .pair .p-tag.e { color: var(--accent); }
 .pair .p-ans { font-size: 28px; line-height: 1.4; text-align: right; color: var(--ink); background: var(--card); border-radius: 10px; padding: 12px 18px; }
-table.res.plan { font-size: 21px; line-height: 1.22; }
+table.res.plan { font-size: 22px; line-height: 1.22; }
 table.res.plan td { padding: 4px 12px; }
 table.res.rw { table-layout: fixed; }
 table.res.rw td, table.res.rw th { padding: 3px 12px; }
@@ -127,7 +127,15 @@ table.res.rw .us { background: var(--card); color: var(--ink); }
 .rec .r-line { font-size: 26px; line-height: 1.45; color: var(--muted); margin: 0; }
 .rec .r-line b { color: var(--ink); font-weight: 700; }
 
-</style></head><body>
+</style><style id="deck-nav">
+/* Screen only: one slide at a time, scaled to the window. Print (PDF) is unchanged. */
+@media screen {
+  html, body { height: 100%; overflow: hidden; background: #000; }
+  section { display: none; position: absolute; left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%) scale(var(--k, 1)); }
+  section.on { display: flex; }
+}
+</style>
+</head><body>
 <section id="cover" class="dark" data-transition="fade" style="justify-content:center; gap:32px">
 <h1 style="width:1400px">Cross-Lingual Prompt Detection in Hebrew</h1>
 <p class="lead" style="width:1300px">Can a short Hebrew answer from an LLM reveal that it was prompted in English with “Answer in Hebrew”?</p>
@@ -136,23 +144,23 @@ table.res.rw .us { background: var(--card); color: var(--ink); }
 <div class="stat"><p class="num">5,960</p><p class="lbl">generated answers</p></div>
 <div class="stat"><p class="num">2</p><p class="lbl">generators: gpt-5-mini, Nemotron 3.5 Super</p></div>
 </div>
-<p class="meta" style="width:1400px; font-size:28px; color:#e0602f">Interim finding: Nemotron shows a clear length-related signal; neither generator shows reliable detectability beyond surface features yet.</p>
+<p class="meta" style="width:1400px; font-size:28px; color:#e0602f">Interim finding: Nemotron answers a Hebrew prompt about 12% longer, and a judge can read that. For neither generator does the judge reliably beat surface features yet.</p>
 <div style="display:flex; flex-direction:column; gap:10px; padding-top:32px">
 <p class="names">Ido Brener · Oren Yehezkel</p>
-<p class="meta">Interim presentation · December 9, 2026 · Large Language Models and Their Applications · Bar-Ilan University</p>
+<p class="meta">Interim presentation · December 16, 2026 · Large Language Models and Their Applications · Bar-Ilan University</p>
 </div>
-<aside>~20 sec. Team and the one-line question. Since the proposal we built the full dataset, ran baselines and a first fine-tuned judge. The numbers on this slide are the final cleaned dataset (c3).</aside>
+<aside>~20 sec. Team and the one-line question. Since the proposal we built the full dataset, ran baselines and a first fine-tuned judge. The numbers on this slide are the final cleaned dataset. 12%: Nemotron E answers average 147 characters on train and are 17.6 shorter than the H answer of the same prompt.</aside>
 </section>
 
 <section id="project" data-transition="fade">
 <p class="kicker">PART 1 · PROJECT REVIEW</p>
 <h2>Detecting the prompt language from the answer</h2>
 <div class="cols">
-<div class="col">
+<div class="col" style="gap:12px">
 <div class="block"><h3>Use case</h3><p class="body"><b>Multilingual LLM evaluation:</b> a diagnostic for researchers and model auditors: do semantically matched instructions in two languages give systematically different Hebrew answers? Not authorship or intent.</p></div>
 <div class="block"><h3>Task</h3><p class="body"><b>Input:</b> one short Hebrew LLM answer. <b>Output:</b> <b>E</b> (English + “Answer in Hebrew”) or <b>H</b> (same prompt, <b>translated by Claude</b>). Output is an E score (ranked for AUC); generator known.</p></div>
-<div class="block"><h3>Contribution</h3><p class="body">Detectability (test AUC) per generator, <b>gpt-5-mini</b> and <b>Nemotron</b>, against surface-feature baselines.</p></div>
-<div class="block"><h3>Evaluation</h3><p class="body">Test AUC with 95% CI, paired bootstrap against baselines. Success (from the proposal): AUC ≥ 0.60, CI above 0.5, +0.05 over the surface-feature baseline.</p></div>
+<div class="block"><h3>Contribution</h3><p class="body">Per generator (<b>gpt-5-mini</b>, <b>Nemotron</b>): the prompt-language effect on the answer, and its detectability (test AUC) against surface baselines. AUC here measures how far the two conditions differ; it is not a tool for deciding on one answer.</p></div>
+<div class="block"><h3>Main hypothesis and success rule</h3><p class="body"><b>A judge can tell E from H better than surface features can.</b> Success (from the proposal): test AUC ≥ 0.60, 95% CI above 0.5, +0.05 over the surface baseline.</p></div>
 </div>
 <div class="example" style="width:660px">
 <p class="ex-head">REAL PAIR FROM OUR TRAIN SET · gpt-5-mini · brainstorm</p>
@@ -165,7 +173,7 @@ table.res.rw .us { background: var(--card); color: var(--ink); }
 <p class="ex-q">The judge sees only the answer.</p>
 </div>
 </div>
-<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 1</p></div>
+<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 1 · 2</p></div>
 <aside>~1 min. The lecturer's task (email of Nov 12): test several models and measure whether Hebrew text generated from a cross-lingual prompt can be detected. Input is one Hebrew answer; the label is the prompt condition, known because we built the prompts. Both conditions end with the same length limit and "answer in Hebrew" line, so the only intended difference is the language of the whole instruction (D-024). The example is a real pair from train (dolly-10277, gpt-5-mini): the two answers are almost the same, which is exactly why this is hard. Success rule unchanged from the proposal deck. Precisely, the label is a prompt-construction condition: the English instruction vs its LLM translation into Hebrew. So a signal can come from the prompt language or from translation effects in the H prompt; we cannot separate the two fully (Valentini et al., slide 5). The detector cannot show intent, authorship or the exact prompt.</aside>
 </section>
 
@@ -176,13 +184,13 @@ table.res.rw .us { background: var(--card); color: var(--ink); }
 <tr><th style="width:220px"></th><th style="width:300px">Planned</th><th style="width:400px">Now</th><th>Why</th></tr>
 <tr><td class="what">Direction</td><td class="old">Hebrew impostor detection</td><td class="new">Cross-lingual prompt detection</td><td class="why">Lecturer’s feedback on the proposal: intent to impersonate is not in the text; the prompt language is known by construction</td></tr>
 <tr><td class="what">Task types</td><td class="old">4, incl. classification</td><td class="new">3: open QA, brainstorm, short writing</td><td class="why">Classification answers are one or two words, too little text to judge</td></tr>
-<tr><td class="what">Generators</td><td class="old">3 commercial LLMs</td><td class="new">2: gpt-5-mini, Nemotron 3.5 Super</td><td class="why">No student access to Claude as a generator; it only translates and is never a generator or judge. Of 20 free models smoke-tested on 10 prompts, only Nemotron wrote fluent, unbroken Hebrew</td></tr>
-<tr><td class="what">Translator</td><td class="old">Open Hebrew LLM (DictaLM 3.0)</td><td class="new">Claude; Oren blind-checked 30 (meaning kept, task not answered): 30 good</td><td class="why">DictaLM 12B answered 3 of 10 trial prompts instead of translating them</td></tr>
+<tr><td class="what">Generators</td><td class="old">3: gpt-5-mini, Gemini, one open-weight model</td><td class="new">2: gpt-5-mini, Nemotron 3.5 Super</td><td class="why">Claude only translates (no generator access). Of 20 free models tested, Nemotron wrote the best Hebrew; 3 were dropped for E/H length gaps, which may understate detectability</td></tr>
+<tr><td class="what">Translator</td><td class="old">One fixed LLM; first candidate DictaLM 3.0</td><td class="new">Claude; Oren blind-checked 30 (meaning kept, task not answered): 30 good</td><td class="why">DictaLM 12B answered 3 of 10 trial prompts instead of translating them</td></tr>
 <tr><td class="what">Judge</td><td class="old">Joint or per-generator BERT</td><td class="new">DictaBERT, both set-ups run: per generator (main results) and joint</td><td class="why">Per-generator models match the per-generator baselines; the joint model tests a signal shared by both generators</td></tr>
-<tr><td class="what">Data size</td><td class="old">225 prompts</td><td class="new">1,490 prompts, 5,960 answers</td><td class="why">The 200-prompt pilot was too small to decide; wider CIs than we can report</td></tr>
+<tr><td class="what">Data size</td><td class="old">1,500 prompts, 9,000 answers; 70/15/15 split</td><td class="new">1,490 prompts, 5,960 answers; 80/20 split + 5-fold CV</td><td class="why">One generator fewer; 10 prompts dropped in cleaning. Settings are chosen by cross-validation on train, not on a fixed validation set</td></tr>
 </table>
-<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 1</p></div>
-<aside>~1 min. Decisions in the repo: D-012/D-017 (direction), D-035 (task types and size), D-031 (generators), D-026 (translator), D-028 (joint judge), D-034 (scale up after the pilot). What did not change: the paired design, the 280-character limit, the success rule, and the artifacts-only baseline. Pilot lesson (D-034): on 200 prompts gpt-5-mini showed no signal and Nemotron only a length signal. We did not drop Nemotron or change the setup because of its result, since that would bias the study; we report the length signal and add a length-controlled analysis. Check with Oren that the "Planned" column matches the proposal deck as presented. Smoke test of free models (b7, D-031): 10 prompts x 2 conditions per model; we read the Hebrew. Rejected for broken or garbled Hebrew (Qwen, Granite, Laguna, MiniMax), large length gaps between conditions (Mistral Small, Llama 3.3 70B, Nemotron 3 Ultra), or access (errors, queues, paid only). Nemotron 3.5 Super: natural Hebrew, 20 of 20 calls ok. The 30 checked translations: 10 per task type, drawn before translation; Oren saw only English and Hebrew, without our automatic flags.</aside>
+<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 1 · 3</p></div>
+<aside>~1 min. Decisions in the repo: D-012/D-017 (direction), D-035 (task types and size), D-031 (generators), D-026 (translator), D-028 (joint judge), D-034 (scale up after the pilot). What did not change: the paired design, the 280-character limit, the success rule, and the artifacts-only baseline. Pilot lesson (D-034): on 200 prompts gpt-5-mini showed no signal and Nemotron only a length signal. We did not drop Nemotron or change the setup because of its result, since that would bias the study; we report the length signal and add a length-controlled analysis. The "Planned" column: the Direction row is the proposal we presented on Nov 11; the other rows are the updated proposal deck in the repo (slides/proposal.pptx, Dec 1), checked against it on 2026-12-14: four task types, three generators from three developers (OpenAI, Google, one open-weight), a fixed LLM translator, 1,500 prompts and 9,000 answers with a 70/15/15 split (225 was the planned number of test prompts, not the data size). Oren to confirm. Also planned there and changed: a translation audit of 60 pairs by two raters (now 30 pairs, one blind rater) and an LLM judge with 3 + 3 examples (not run yet). Smoke test of free models (b7, D-031): 10 prompts x 2 conditions per model; we read the Hebrew. Rejected for broken or garbled Hebrew (Qwen, Granite, Laguna, MiniMax), large length gaps between conditions (Mistral Small, Llama 3.3 70B, Nemotron 3 Ultra), or access (errors, queues, paid only). Nemotron 3.5 Super: natural Hebrew, 20 of 20 calls ok. Say it plainly if asked: dropping three models for a large length gap between conditions selects on the outcome we measure, so our two generators may be the less detectable ones. We found no third model that met our requirements; we state this as a limitation. The 30 checked translations: 10 per task type, drawn before translation; Oren saw only English and Hebrew, without our automatic flags.</aside>
 </section>
 
 <section id="pipeline" data-transition="fade">
@@ -191,7 +199,7 @@ table.res.rw .us { background: var(--card); color: var(--ink); }
 <div class="flow">
 <div class="step"><p class="s-n">1 · SOURCE</p><h3>Prompts</h3><p class="body">Dolly, No Robots; short, single-turn, 3 task types</p><p class="s-c">8,130 in pool</p></div>
 <div class="step"><p class="s-n">2 · SAMPLE</p><h3>Filter</h3><p class="body">Drop rule-flagged prompts (rhyme, text to translate, reasoning); 500 per task</p><p class="s-c">1,500 prompts</p></div>
-<div class="step"><p class="s-n">3 · TRANSLATE</p><h3>H prompt</h3><p class="body">Claude translates each prompt; E keeps the English. Confound: H also carries Claude's wording</p><p class="s-c">2 conditions</p></div>
+<div class="step"><p class="s-n">3 · TRANSLATE</p><h3>H prompt</h3><p class="body">Claude translates each prompt, as the lecturer's spec asks; E keeps the English. Confound: H also carries Claude's wording</p><p class="s-c">2 conditions</p></div>
 <div class="step"><p class="s-n">4 · GENERATE</p><h3>Answers</h3><p class="body">gpt-5-mini and Nemotron answer both; 280-char limit requested, not enforced; pinned versions</p><p class="s-c">4 per prompt</p></div>
 <div class="step"><p class="s-n">5 · CLEAN, SPLIT</p><h3>Data set</h3><p class="body">Drop incomplete prompts; 80/20 split by prompt id</p><p class="s-c">5,960 answers</p></div>
 <div class="step judge"><p class="s-n">6 · JUDGE</p><h3>E or H?</h3><p class="body">Baselines, DictaBERT; sees only the answer</p><p class="s-c">Test AUC</p></div>
@@ -202,7 +210,7 @@ table.res.rw .us { background: var(--card); color: var(--ink); }
 <p class="r-line"><b>prompt</b> Can you give me 6 popular types of pets? Keep the answer under 280 characters. Answer in Hebrew.</p>
 <p class="r-line"><b>answer</b> <span dir="rtl">כלב, חתול, דג, ציפור, ארנב, אוגר.</span></p>
 </div>
-<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 1</p></div>
+<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 1 · 4</p></div>
 <aside>~1 min. Steps and counts from data/README.md. 1: Dolly (CC BY-SA) and No Robots (CC BY-NC); single-turn, no attached passage, prompt ≤300 characters; 25,011 rows to 8,130 in pool. 2: dropped prompts where translation would change the task (rhymes, acrostics, text to translate) and time-sensitive prompts; 500 per task type, seed fixed. 3: Claude (claude-opus-5-5) translated all 1,500 prompts with one fixed instruction; Claude is never a generator or a judge (D-026). Both conditions end with the same length limit and "answer in Hebrew" line (D-024). 4: one answer per prompt, condition and generator; no system prompt; default sampling pinned; 5,997 of 6,000 came back. 5: 10 prompts dropped with all four answers (2 missing Nemotron answers, 8 with an answer that has no Hebrew letters); 1,490 prompts, 80/20 split by prompt id, stratified by task type; 5 grouped folds on train. 6: the judge gets one answer and outputs a probability of E. The record below is the E answer of the pair shown on the project slide.</aside>
 </section>
 
@@ -219,79 +227,68 @@ table.res.rw .us { background: var(--card); color: var(--ink); }
 <tr><td class="k">Limits</td><td>Corpus level only, no per-text detector</td><td>Prompt language not contrasted</td><td>English only; late-2024 models</td><td class="us">Two generators; LLM-translated prompts</td></tr>
 <tr><td class="k">What we took</td><td><b>Premise:</b> prompt language shifts style; we test it per answer</td><td><b>Risk control:</b> flag Latin text kept in H prompts; translation is an error group</td><td><b>Design:</b> same generator in each pair; surface baselines; scores per generator</td><td class="us"><b>New:</b> prompt language as the target, per answer, in Hebrew</td></tr>
 </table>
-<p class="note"><b>Closest: Nguyen et al. 2026</b> vary the prompt language, answers in English/Norwegian, compared in aggregate; no per-answer classifier, no Hebrew. <b>Unlike the reviewed work</b>, we recover the prompt condition from one Hebrew answer.</p>
-<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 2</p></div>
-<aside>~1 min. One paper per area our question touches: prompt-language effects, translationese, attribution of AI text; closest to our question, recent, well cited (D-043). Guo et al.: English-centric prompting leaves an "accent" in Chinese and French output, measured over whole corpora. That is our premise; we ask whether it shows in a single short Hebrew answer. Valentini et al. (arXiv 2608.17399, the only preprint): LLM output often looks translated. Our main risk, since our Hebrew prompts are themselves LLM-translated; baselines and error analysis check it. Sun et al.: the generator is easy to recognise from its text, 97% with 5 models. For us a confound, so every H/E pair has the same generator and we report per generator. Gap: Guo varies the prompt language but measures corpora, Valentini detects "looks translated", Sun detects the generator; none classifies the prompt language per answer with the output language fixed, none tests Hebrew. Spoken only: Nguyen et al. 2026 (preprint) fix the answer language (English/Norwegian), vary the prompt language and find answers about 40% shorter; our gpt-5-mini shows no length gap and Nemotron a small one, so newer models may leave a weaker trace. Full table: docs/RELATED_WORK.md. Full references on the last slide. The title says "open gap" on purpose: we found no paper with this exact task in our search (24 papers read), but three papers cannot prove nobody did it.</aside>
+<p class="note"><b>Closest: Nguyen et al. 2026</b> vary the prompt language (answers in English/Norwegian), compared in aggregate, no per-answer classifier. <b>Zhang et al. 2024</b> (output2prompt) recover a prompt's content from many outputs; we recover its language from one Hebrew answer.</p>
+<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 2 · 5</p></div>
+<aside>~1 min. One paper per area our question touches: prompt-language effects, translationese, attribution of AI text; closest to our question, recent, well cited (D-043). Guo et al.: English-centric prompting leaves an "accent" in Chinese and French output, measured over whole corpora. That is our premise; we ask whether it shows in a single short Hebrew answer. Valentini et al. (arXiv 2608.17399, the only preprint): LLM output often looks translated. Our main risk, since our Hebrew prompts are themselves LLM-translated; baselines and error analysis check it. Sun et al.: the generator is easy to recognise from its text, 97% with 5 models. For us a confound, so every H/E pair has the same generator and we report per generator. Gap: Guo varies the prompt language but measures corpora, Valentini detects "looks translated", Sun detects the generator; none classifies the prompt language per answer with the output language fixed, none tests Hebrew. Spoken only: Nguyen et al. 2026 (preprint) fix the answer language (English/Norwegian), vary the prompt language and find answers about 40% shorter; our gpt-5-mini shows no length gap and Nemotron a small one, so newer models may leave a weaker trace. Zhang, Morris and Shmatikov (EMNLP 2024, output2prompt): prompt information leaks into outputs and can be inverted, which supports our premise; they target the prompt's content, from many outputs, in English. Full table: docs/RELATED_WORK.md. Full references on the last slide. The title says "open gap" on purpose: we found no paper with this exact task in our search (24 papers read), but three papers cannot prove nobody did it.</aside>
 </section>
 
 <section id="data" data-transition="fade">
 <p class="kicker">PART 3 · DATASET</p>
 <h2>1,490 prompts, 5,960 answers, split by prompt</h2>
 <div class="cols" style="gap:56px">
-<table class="facts" style="width:790px">
-<tr><td class="k">Sources</td><td>Dolly 15k (960 prompts, CC BY-SA) and No Robots (530, CC BY-NC)</td></tr>
-<tr><td class="k">Task types</td><td>Open QA 499 · brainstorm 495 · short writing 496 prompts</td></tr>
+<table class="facts" style="width:850px">
+<tr><td class="k">Sources</td><td>Dolly 15k (960 prompts, CC BY-SA), No Robots (530, CC BY-NC): English instructions, translated; not native Hebrew queries</td></tr>
+<tr><td class="k">Task types</td><td>Open QA 499 · brainstorm 495 · short writing 496 prompts; E and H balanced in every cell</td></tr>
 <tr><td class="k">Labels</td><td>All answers are LLM-generated (synthetic) by design. Each prompt: 2 conditions × 2 generators = 4 answers; 2,980 E and 2,980 H</td></tr>
-<tr><td class="k">Split</td><td>By prompt id: 1,192 train / 298 test prompts, stratified by task; grouped 5-fold CV on train only</td></tr>
-<tr><td class="k">Dropped</td><td>10 of 1,500 prompts: 2 with no Nemotron answer, 8 with an answer not in Hebrew</td></tr>
+<tr><td class="k">Split</td><td>By prompt id: 1,192 train / 298 test prompts, stratified by task; grouped 5-fold CV on train only. The test set was already used for the checks in Part 5: exploratory</td></tr>
+<tr><td class="k">Dropped</td><td>10 of 1,500 prompts: 2 with no Nemotron answer, 8 with an answer not in Hebrew (13 answers: 4 E, 9 H)</td></tr>
 <tr><td class="k">Checks</td><td>No empty answers; no answer repeated across prompts; refusals rare in both conditions; 19 near-duplicate prompt pairs cross the split, dropping them moves AUC ≤ 0.006</td></tr>
 </table>
 <div class="fig" style="flex:1">
-<img src="../../visuals/result_figures/d1_counts.png" alt="Bar chart: answers per condition, generator, task type and split. About 397 train and 99 test answers per cell, equal for H and E." style="width:794px; height:380px">
-<p class="cap">Answers per condition: about 397 train and 99 test in every generator × task cell, the same for H and E.</p>
+<img src="../../visuals/result_figures/d1_length_hist.png" alt="Histograms of answer length in characters per condition, train split. gpt-5-mini: the H and E distributions overlap, medians 154 and 156. Nemotron: the H distribution is shifted to longer answers, medians 164 and 152. Few answers pass 280 characters." style="width:734px; height:332px">
+<p class="cap">Answer length per condition, train. gpt-5-mini: E and H overlap (medians 156, 154). Nemotron: H is shifted right (164 vs 152). Few answers pass the requested 280.</p>
 </div>
 </div>
-<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 3</p></div>
-<aside>~1 min. Prompts from two public instruction datasets, filtered to short answers with no reasoning (D-021, D-035): 500 per task type, translated to Hebrew by Claude (D-026). Each prompt is sent in both forms to both generators with a 280-character limit, so every prompt has all four answers. We dropped prompts rather than single answers so the pairs stay complete (D-036, D-037). The split is by prompt, so the same topic never appears in train and test (D-038); test is 298 prompts, 596 answers per generator. Licenses per source (D-039). Full card: data/README.md. Data quality per generator and condition (results/metrics/e7_checks.md): gpt-5-mini E/H refusal-like answers 22/29, over 280 characters 14/9; Nemotron refusals 8/8, over 280 11/21, line breaks 428/500 (more lists in H). Identical E = H answers: 5 prompts gpt-5-mini, 9 Nemotron. Near-duplicates (d2, embedding cosine >= 0.95) come from paraphrased Dolly prompts, not repeated generation; both answers of a prompt always stay on one side, so there is no label leakage (D-042). Sensitivity check (e7 round 2, results/metrics/e7_checks.md section 6): dropping the 15 test prompts with a near-duplicate train prompt changes each model's AUC by at most 0.006 (Nemotron DictaBERT 0.615 to 0.615, artifacts 0.609 to 0.604; gpt-5-mini DictaBERT 0.548 to 0.543), so the near-duplicates do not inflate our results. A duplicate-aware split for the final runs is still worth considering (open question). Translations: 30 of 30 blind hand-checks good, automatic flags on all 1,500.</aside>
+<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 3 · 6</p></div>
+<aside>~1 min. Prompts from two public instruction datasets, filtered to short answers with no reasoning (D-021, D-035): 500 per task type, translated to Hebrew by Claude (D-026). Each prompt is sent in both forms to both generators with a 280-character limit, so every prompt has all four answers. We dropped prompts rather than single answers so the pairs stay complete (D-036, D-037). The 13 answers with no Hebrew letters, counted from the raw generations on 2026-12-14: gpt-5-mini 3 E and 7 H, Nemotron 1 E and 2 H (emoji-only answers, lists of English names); they are not more common under the English prompt, so dropping them does not remove an "English prompt" cue. The split is by prompt, so the same topic never appears in train and test (D-038); test is 298 prompts, 596 answers per generator. Licenses per source (D-039). Full card: data/README.md. Data quality per generator and condition (results/metrics/e7_checks.md): gpt-5-mini E/H refusal-like answers 22/29, over 280 characters 14/9; Nemotron refusals 8/8, over 280 11/21, line breaks 428/500 (more lists in H). Identical E = H answers: 5 prompts gpt-5-mini, 9 Nemotron. Near-duplicates (d2, embedding cosine >= 0.95) come from paraphrased Dolly prompts, not repeated generation; both answers of a prompt always stay on one side, so there is no label leakage (D-042). Sensitivity check (e7 round 2, results/metrics/e7_checks.md section 6): dropping the 15 test prompts with a near-duplicate train prompt changes each model's AUC by at most 0.006 (Nemotron DictaBERT 0.615 to 0.615, artifacts 0.609 to 0.604; gpt-5-mini DictaBERT 0.548 to 0.543), so the near-duplicates do not inflate our results. A duplicate-aware split for the final runs is still worth considering (open question). Translations: 30 of 30 blind hand-checks good, automatic flags on all 1,500. Counts per cell (the earlier bar chart, d1_counts.png): about 397 train and 99 test answers per condition in every generator x task cell. Representativeness: the prompts are English instructions from US-centric datasets, translated; they are not what Hebrew speakers ask, which we traded for a controlled pairing.</aside>
 </section>
 
 <section id="eda" data-transition="fade">
 <p class="kicker">PART 3 · EXPLORATORY ANALYSIS</p>
-<h2>Nemotron writes longer answers to Hebrew prompts</h2>
+<h2>One surface cue stands out: Nemotron's answer length</h2>
 <div class="cols" style="gap:56px">
-<div class="fig">
-<img src="../../visuals/result_figures/d1_length_paired_diff.png" alt="Mean paired length difference E minus H in characters with 95% CI. Nemotron is negative in every task type, about minus 18 overall; gpt-5-mini is near zero overall." style="width:900px; height:450px">
-<p class="cap">Mean paired length difference E − H (characters as returned), 95% CI, train.</p>
+<div class="fig" style="flex:1">
+<img src="../../visuals/result_figures/d1_length_paired_diff.png" alt="Mean paired length difference E minus H in characters with 95% CI. Nemotron is negative in every task type, about minus 18 overall; gpt-5-mini is near zero overall and minus 4.9 in open QA." style="width:764px; height:330px">
+<p class="cap">Mean paired length difference E − H (characters), 95% CI, train.</p>
 </div>
-<div class="side">
-<div class="reading"><h3>Nemotron</h3><p class="body">Answers to the English prompt are <b>17.6 characters shorter</b> [15.4, 20.0], in every task type (Wilcoxon signed-rank p &lt; 1e-10; CI by bootstrap over prompts).</p><p class="so">So: every Nemotron result is reported next to a length-only baseline (slide 9).</p></div>
-<div class="reading"><h3>gpt-5-mini</h3><p class="body">No overall mean gap: <b>+0.1</b> [−1.9, 2.1] characters.</p><p class="so">So: no mean length difference, but task-dependent or nonlinear length effects are still possible and need a controlled test.</p></div>
+<div class="fig" style="flex:1">
+<img src="../../visuals/result_figures/d1_single_feature_auc.png" alt="AUC of each surface feature alone, per generator. All gpt-5-mini features are near 0.50; the best Nemotron feature is length at about 0.58, below the 0.60 threshold." style="width:764px; height:330px">
+<p class="cap">AUC of each feature alone, train; exploratory, uncorrected.</p>
 </div>
 </div>
-<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 3</p></div>
-<aside>~45 sec. Paired design: for each prompt we subtract the H answer's length from the E answer's, so topic and task cancel out. All label comparisons use the train split only, so the test set does not shape our feature choices (D-040). Nemotron answers to Hebrew prompts are also more often lists (numbered lists 13.1% vs 9.7%). This is why the artifacts-only baseline matters: if a model only learns length, it should not beat it. Length: Python len() of the answer string as the API returned it, no normalization; spaces and punctuation count. Test: Wilcoxon signed-rank on the paired differences; CI by bootstrap over prompts. Full length histograms by generator and condition: d1_length_hist.png.</aside>
-</section>
-
-<section id="eda2" data-transition="fade">
-<p class="kicker">PART 3 · EXPLORATORY ANALYSIS</p>
-<h2>No single surface feature gives the label away</h2>
 <div class="cols" style="gap:56px">
-<div class="fig">
-<img src="../../visuals/result_figures/d1_single_feature_auc.png" alt="AUC of each surface feature alone, per generator. All gpt-5-mini features are near 0.50; the best Nemotron feature is length at about 0.58, below the 0.60 threshold." style="width:960px; height:470px">
-<p class="cap">AUC of each feature alone (0.5 = no signal), train split. Exploratory: many features, no correction for multiple tests.</p>
+<div class="reading" style="flex:1"><p class="body"><b>Nemotron:</b> E answers are <b>17.6 characters shorter</b> [15.4, 20.0] (H about 12% longer), in every task type (p &lt; 1e-10). <b>gpt-5-mini:</b> +0.1 overall; −4.9 [−8.1, −1.7] in open QA.</p><p class="so">So: every result is read next to a length-only baseline (slide 8).</p></div>
+<div class="reading" style="flex:1"><p class="body"><b>Best single feature: 0.58</b> (Nemotron length), below the 0.60 threshold; all gpt-5-mini features at 0.50–0.51. Latin words and fixed openers are as rare in E as in H.</p><p class="so">So: weak alone; the artifacts-only model (slide 8) tests them together.</p></div>
 </div>
-<div class="side">
-<div class="reading"><h3>Best feature: 0.58</h3><p class="body">Nemotron length, below the 0.60 success threshold. Every <b>gpt-5-mini</b> feature is at 0.50–0.51.</p></div>
-<div class="reading"><h3>No easy tells</h3><p class="body">Latin-script tokens appear in about 30% / 20% of answers, almost equally in H and E. Fixed openers such as <span dir="rtl">הנה</span> and <span dir="rtl">להלן</span> are rare: 12 vs 5 of 1,192.</p><p class="so">So: weak alone, but they may still work together; the artifacts-only model (slide 9) tests that.</p></div>
-</div>
-</div>
-<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 3</p></div>
-<aside>~45 sec. We worried the English-prompt condition would leave easy traces: preambles like "here is the answer in Hebrew", English terms, emoji, or mentions of Hebrew. The data says no. Openers: gpt-5-mini 12 H vs 5 E, Nemotron 2 vs 0, out of 1,192 each. English (Latin-script) words: about 30% of gpt-5-mini answers and 20% of Nemotron answers, in both conditions. 14 prompts got the identical answer in both conditions from the same generator.</aside>
+<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 3 · 7</p></div>
+<aside>~1 min. Paired design: for each prompt we subtract the H answer's length from the E answer's, so topic and task cancel out. All label comparisons use the train split only, so the test set does not shape our feature choices (D-040). Test: Wilcoxon signed-rank on the paired differences; CI by bootstrap over prompts. Length: Python len() of the answer as the API returned it. Nemotron answers to Hebrew prompts are also more often lists (numbered lists 13.1% vs 9.7%). gpt-5-mini has no overall gap, but in open QA its E answers are 4.9 characters shorter and the CI excludes zero; a length rule still does not help there (slide 10). Right figure: we worried the English-prompt condition would leave easy traces: preambles like "here is the answer in Hebrew", English terms, emoji. The data says no. Openers: gpt-5-mini 12 H vs 5 E, Nemotron 2 vs 0, out of 1,192 each. Latin-script words: about 30% of gpt-5-mini answers and 20% of Nemotron answers, in both conditions. 14 prompts got the identical answer in both conditions from the same generator. Distributions, not only means: the histogram on the previous slide.</aside>
 </section>
 
 <section id="baseline" data-transition="fade">
 <p class="kicker">PART 4 · BASELINE</p>
-<h2>Four baselines, from answer length to n-grams</h2>
+<h2>Five baselines, from answer length to n-grams</h2>
 <table class="res">
-<tr><th style="width:300px">Model</th><th>Input</th><th style="width:190px">gpt-5-mini</th><th style="width:190px">Nemotron</th><th style="width:150px">Joint</th></tr>
-<tr><td class="m">Length only</td><td>Answer length in characters</td><td class="n">0.501<br>[0.476, 0.528]</td><td class="n">0.598<br>[0.573, 0.623]</td><td class="n">0.552<br>[0.533, 0.570]</td></tr>
-<tr><td class="m">Artifacts only</td><td>12 surface features: length, words, Latin / Hebrew / digit share, emoji, line breaks, markdown, numbered list, commas, final punctuation, over 280</td><td class="n">0.534<br>[0.505, 0.563]</td><td class="hi">0.609<br>[0.581, 0.636]</td><td class="n">0.560<br>[0.539, 0.580]</td></tr>
-<tr><td class="m">TF-IDF characters</td><td>Character 2–5-grams within words</td><td class="n">0.542<br>[0.509, 0.574]</td><td class="n">0.573<br>[0.538, 0.605]</td><td class="n">0.552<br>[0.529, 0.575]</td></tr>
-<tr><td class="m">TF-IDF words</td><td>Word 1–2-grams</td><td class="n">0.510<br>[0.475, 0.545]</td><td class="n">0.546<br>[0.508, 0.581]</td><td class="n">0.515<br>[0.487, 0.542]</td></tr>
+<tr><th style="width:330px">Model</th><th>Input</th><th style="width:300px">gpt-5-mini</th><th style="width:300px">Nemotron</th></tr>
+<tr><td class="m">Length only</td><td>Answer length in characters</td><td class="n">0.501 [0.476, 0.528]</td><td class="n">0.598 [0.573, 0.623]</td></tr>
+<tr><td class="m">Artifacts only</td><td>12 surface features: length, words, Latin / Hebrew / digit share, emoji, line breaks, markdown, numbered list, commas, final punctuation, over 280</td><td class="n">0.534 [0.505, 0.563]</td><td class="hi">0.609 [0.581, 0.636]</td></tr>
+<tr><td class="m">Artifacts, boosted trees</td><td>The same 12 features, nonlinear model</td><td class="n">0.514 [0.472, 0.557]</td><td class="n">0.558 [0.517, 0.600]</td></tr>
+<tr><td class="m">TF-IDF characters</td><td>Character 2–5-grams within words</td><td class="n">0.542 [0.509, 0.574]</td><td class="n">0.573 [0.538, 0.605]</td></tr>
+<tr><td class="m">TF-IDF words</td><td>Word 1–2-grams</td><td class="n">0.510 [0.475, 0.545]</td><td class="n">0.546 [0.508, 0.581]</td></tr>
 </table>
-<p class="note"><b>Setup:</b> logistic regression, settings fixed in advance (not tuned on test); scaling and TF-IDF fitted on train only; one model per generator column (Joint: both). Test AUC, 95% CI over 2,000 prompt resamples. A real judge must beat <b>artifacts-only</b>, not chance.</p>
-<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 4</p></div>
-<aside>~45 sec. All three run on a laptop CPU in about 2 minutes, no API calls (src/evaluation/baselines.py). TF-IDF: min_df 2, sublinear tf, C = 1. Test AUC 95% CIs: artifacts gpt-5-mini [0.505, 0.563], Nemotron [0.581, 0.636], joint [0.539, 0.580]. For Nemotron, artifacts-only beats TF-IDF characters by +0.036 (p 0.039) and words by +0.063 (p 0.001): surface features carry most of the Nemotron signal. For gpt-5-mini no baseline differs from another. Paired bootstrap over prompts. Full table: results/metrics/d3_baselines.md. Length-only (added 2026-12-08 after the third bot review): logistic regression on character length, same split and bootstrap. Artifacts minus length-only: gpt-5-mini +0.032 (p 0.11), Nemotron +0.011 (p 0.14): for Nemotron, length is almost all of the artifacts signal. A linear length model cannot catch nonlinear or task-dependent length effects.</aside>
+<p class="note"><b>Setup:</b> logistic regression (boosted trees: library defaults), settings fixed in advance, not tuned on test; scaling and TF-IDF fitted on train only; one model per generator. Test AUC, 95% CI over 2,000 prompt resamples.</p>
+<p class="note"><b>Reading:</b> for Nemotron, length alone gives 0.60 and the other features add +0.011 (p 0.14). Boosted trees (not tuned) do not improve on the linear model. The bar for a real judge is <b>artifacts-only</b>, not chance.</p>
+<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 4 · 8</p></div>
+<aside>~45 sec. All run on a laptop CPU in a few minutes, no API calls (src/evaluation/baselines.py; length-only and boosted trees: src/evaluation/e8_checks.py, results/metrics/e8_checks.md). TF-IDF: min_df 2, sublinear tf, C = 1. Boosted trees: sklearn HistGradientBoostingClassifier with default settings; train CV 0.524 / 0.555, so the lower test score is not a test-set accident: with about 2,400 training answers the nonlinear model overfits. Joint models (both generators pooled): length 0.552 [0.533, 0.570], artifacts 0.560 [0.539, 0.580], boosted trees 0.524, TF-IDF characters 0.552, words 0.515. For Nemotron, artifacts-only beats TF-IDF characters by +0.036 (p 0.039) and words by +0.063 (p 0.001): surface features carry most of the Nemotron signal. For gpt-5-mini no baseline differs reliably from another (artifacts minus length +0.032, p 0.11). Paired bootstrap over prompts. Full table: results/metrics/d3_baselines.md.</aside>
 </section>
 
 <section id="results" data-transition="fade">
@@ -299,96 +296,113 @@ table.res.rw .us { background: var(--card); color: var(--ink); }
 <h2>DictaBERT does not beat surface features yet</h2>
 <div class="cols" style="gap:48px">
 <div class="fig">
-<img src="../../visuals/result_figures/d4_auc_by_method.png" alt="Test AUC with 95% CI per method and generator. Artifacts only: gpt-5-mini 0.53, Nemotron 0.61. TF-IDF characters: 0.54, 0.57. TF-IDF words: 0.51, 0.55. DictaBERT: 0.55, 0.61." style="width:960px; height:492px">
+<img src="../../visuals/result_figures/d4_auc_by_method.png" alt="Test AUC with 95% CI per method and generator. Length only: gpt-5-mini 0.50, Nemotron 0.60. Artifacts with logistic regression: 0.53, 0.61. Artifacts with boosted trees: 0.51, 0.56. TF-IDF characters: 0.54, 0.57. TF-IDF words: 0.51, 0.55. DictaBERT: 0.55, 0.61." style="width:800px; height:459px">
 <p class="cap">Test AUC with 95% CI per generator; dashed line: success threshold 0.60.</p>
 </div>
 <div class="side">
-<div class="reading"><h3>Nemotron: surface features</h3><p class="body">BERT 0.615 [0.585, 0.645] ≈ artifacts 0.609: +0.006 [−0.017, +0.027], p 0.62. No reliable improvement detected.</p></div>
-<div class="reading"><h3>gpt-5-mini: weak</h3><p class="body">0.548 [0.518, 0.579]: above chance; vs artifacts +0.014 [−0.024, +0.053], p 0.48.</p></div>
-<div class="reading"><h3>Success rule: not met</h3><p class="body">Needed +0.05 over artifacts. AUC ≥ 0.60: Nemotron only; CI above 0.5: both.</p></div>
+<div class="reading"><h3>Nemotron: equal to surface features</h3><p class="body">BERT 0.615 [0.585, 0.645] vs artifacts 0.609: +0.006 [−0.017, +0.027], p 0.62. In this run (1 seed) the +0.05 margin is <b>excluded</b> for Nemotron.</p></div>
+<div class="reading"><h3>gpt-5-mini: weak, unresolved</h3><p class="body">0.548 [0.518, 0.579], above chance; vs artifacts +0.014 [−0.024, +0.053], p 0.48: +0.05 is <b>not excluded</b>.</p></div>
+<div class="reading"><h3>Success rule: not met</h3><p class="body">Needed +0.05 over artifacts. AUC ≥ 0.60: Nemotron only, CI spans 0.60. CI above 0.5: both.</p></div>
 </div>
 </div>
-<p class="note" style="margin-top:-12px"><b>DictaBERT</b> (Hebrew-pretrained), 3 epochs, lr 2e-5, batch 16, <b>1 seed (preliminary)</b>, <b>one model per generator</b> (joint: slides 12–13).</p>
-<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 5</p></div>
-<aside>~1 min. First fine-tuned judge (d4): dicta-il/dictabert, 3 epochs, lr 2e-5, batch 16, max length 128, one seed, about 10 minutes on a Colab T4. Same split and protocol as the baselines. Joint model on both generators: 0.584 [0.560, 0.608], above artifacts (+0.024, p 0.022). The joint model scored per generator (D-028): gpt-5-mini 0.555, Nemotron 0.610, same conclusion. The main table shows the per-generator models so they compare like-for-like with the per-generator baselines; slides 12-13 use the joint model. Versus the length-only baseline: gpt-5-mini DictaBERT +0.047 [+0.006, +0.086], p 0.023 (so something beyond a linear length rule); Nemotron +0.017 [-0.004, +0.038], p 0.13. Of 15 comparisons only those against TF-IDF words survive Bonferroni; the rest are suggestive. By task type, short writing CIs include or touch 0.5; brainstorm and open QA carry the signal (Nemotron brainstorm 0.670). Next: tuning, repeated seeds, length-controlled analysis (f1, f7). Per-generator models here are trained and tested on one generator each; the joint model is trained on both and scored on each generator's test answers. CIs: 2,000 bootstrap resamples of test prompts, all answers of a prompt together; differences use the same resamples for both models (paired). Values per point: artifacts 0.534 / 0.609, TF-IDF chars 0.542 / 0.573, TF-IDF words 0.510 / 0.546, DictaBERT 0.548 / 0.615 (gpt-5-mini / Nemotron).</aside>
+<p class="note" style="margin-top:-12px"><b>DictaBERT</b> (Hebrew-pretrained), 3 epochs, lr 2e-5, batch 16, <b>1 seed (preliminary)</b>, <b>one model per generator</b>. A joint model scores 0.584 but carries Nemotron's length rule over to gpt-5-mini, so every slide uses the per-generator models.</p>
+<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 5 · 9</p></div>
+<aside>~1 min. First fine-tuned judge (d4): dicta-il/dictabert, 3 epochs, lr 2e-5, batch 16, max length 128, one seed, about 10 minutes on a Colab T4. Same split and protocol as the baselines. Sharper than "not established": for Nemotron the whole 95% CI of DictaBERT minus artifacts is below +0.05, so with this model our own success margin is ruled out; for gpt-5-mini the upper bound is +0.053, so it is open. One untuned seed is weak evidence that no stronger judge exists: tuning and seeds are in the plan. The CIs cover the sampling of test prompts only, not the variation between training runs, so "excluded" holds for this trained model, not for DictaBERT in general. Joint model on both generators: 0.584 [0.560, 0.608], above joint artifacts (+0.024, p 0.022); scored per generator: gpt-5-mini 0.555, Nemotron 0.610. Why we do not lead with it: on gpt-5-mini pairs it is right 0.82 when H is longer and 0.41 when E is longer, Nemotron's rule carried over (results/metrics/e7_checks.md, d5_error_groups.md). Versus the length-only baseline: gpt-5-mini DictaBERT +0.047 [+0.006, +0.086], p 0.023; Nemotron +0.017 [-0.004, +0.038], p 0.13. Versus boosted trees: gpt-5-mini +0.034 (p 0.20), Nemotron +0.057 (p 0.017). Many comparisons, no correction here: only those against TF-IDF words survive Bonferroni. CIs: 2,000 bootstrap resamples of test prompts, all answers of a prompt together; differences use the same resamples for both models (paired).</aside>
+</section>
+
+<section id="bytask" data-transition="fade">
+<p class="kicker">PART 5 · RESULTS BY TASK TYPE</p>
+<h2>The signal sits in brainstorm and open QA</h2>
+<div class="cols" style="gap:48px">
+<div class="fig">
+<img src="../../visuals/result_figures/e8_auc_by_task.png" alt="DictaBERT test AUC with 95% CI by task type. Brainstorm: gpt-5-mini 0.57, Nemotron 0.67. Open QA: 0.58, 0.62. Short writing: 0.49, 0.56. All tasks: 0.55, 0.61." style="width:900px; height:467px">
+<p class="cap">DictaBERT test AUC with 95% CI by task type; one model per generator.</p>
+</div>
+<div class="side">
+<div class="reading"><h3>Short writing: near chance</h3><p class="body">gpt-5-mini 0.49 [0.44, 0.55], Nemotron 0.56 [0.51, 0.62]. Possible reason, not measured: creative answers may differ as much between two runs as between prompt languages.</p></div>
+<div class="reading"><h3>Nemotron brainstorm: 0.67</h3><p class="body">[0.61, 0.73]; artifacts-only 0.65, length-only 0.63. Its lists are 19 characters longer under a Hebrew prompt.</p></div>
+<div class="reading"><h3>gpt-5-mini open QA: 0.58</h3><p class="body">[0.54, 0.63]. E answers are 4.9 characters shorter here, yet length-only gives 0.48: not a length effect.</p></div>
+</div>
+</div>
+<p class="note" style="margin-top:-12px">About 99 test prompts per task type, so the CIs are wide: differences between task types are suggestive, not tested.</p>
+<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 5 · 10</p></div>
+<aside>~45 sec. The lecturer asked which tasks make detection possible; this is the per-group view the guide asks for. Numbers from results/metrics/d4_dictabert.md, d3_baselines.md and e8_checks.md. gpt-5-mini DictaBERT: brainstorm 0.570 [0.513, 0.629], open QA 0.585 [0.542, 0.629], short writing 0.491 [0.437, 0.545]; artifacts-only 0.546 / 0.559 / 0.504. Nemotron DictaBERT: 0.670 [0.609, 0.730], 0.620 [0.573, 0.667], 0.563 [0.511, 0.616]; artifacts-only 0.654 / 0.619 / 0.556; length-only 0.630 / 0.599 / 0.567. So in every cell DictaBERT stays close to artifacts-only. The short-writing explanation is a hypothesis; repeat generations (noise floor) would test it; they are in the plan's "if time" row, so it may stay an open point. gpt-5-mini open QA length-only 0.478 [0.433, 0.521]: the length rule learned on all tasks points the wrong way there.</aside>
 </section>
 
 <section id="lengthcheck" data-transition="fade">
 <p class="kicker">PART 5 · LENGTH CHECK</p>
-<h2>At similar lengths, detection falls to near chance</h2>
-<table class="res">
-<tr><th style="width:470px">Test pairs, by answer length</th><th>gpt-5-mini · DictaBERT</th><th>Nemotron · DictaBERT</th><th style="width:330px">Nemotron · artifacts only</th></tr>
-<tr><td class="m">H answer longer (by &gt;10 chars)</td><td class="n">0.65 [0.55, 0.74] · 89</td><td class="n">0.93 [0.88, 0.96] · 173</td><td class="n">0.95 · 173</td></tr>
-<tr><td class="m">Same length (within 10 chars)</td><td class="hi">0.51 [0.41, 0.60] · 98</td><td class="hi">0.45 [0.33, 0.57] · 62</td><td class="n">0.48 · 62</td></tr>
-<tr><td class="m">E answer longer (by &gt;10 chars)</td><td class="n">0.64 [0.55, 0.73] · 111</td><td class="n">0.19 [0.10, 0.29] · 63</td><td class="n">0.06 · 63</td></tr>
-<tr><td class="m">All test pairs</td><td class="n">0.60 · 298</td><td class="n">0.67 · 298</td><td class="n">0.66 · 298</td></tr>
-</table>
-<p class="note">Paired accuracy (a ranking measure, not AUC): share of pairs where the E answer scores higher; 0.5 = chance; 95% CI, number of pairs. Per-generator models.</p>
-<p class="note"><b>AUC, all four models on the same length-matched pairs</b> (within 10 chars): gpt-5-mini 0.48–0.53, Nemotron 0.49–0.51; none beats artifacts-only (all p &gt; 0.2). Same at 5 and 20 chars. Small subsets (62 / 98 pairs), low power: a sensitivity check, not proof.</p>
-<div class="cols" style="gap:56px">
-<div class="reading" style="flex:1"><h3>Nemotron: consistent with length</h3><p class="body">Right when H is longer, wrong when E is longer, near chance at equal length: the same pattern as the artifacts model.</p></div>
-<div class="reading" style="flex:1"><h3>gpt-5-mini: no simple length rule</h3><p class="body">Right about as often whichever answer is longer, near chance when lengths match. Signal beyond length not established.</p></div>
+<h2>Length is part of Nemotron's signal, not all of it</h2>
+<div class="cols" style="gap:48px">
+<div class="fig" style="width:940px; flex:none">
+<img src="../../visuals/result_figures/e8_length_matched_auc.png" alt="Ordinary test AUC and length-matched AUC with 95% CI. gpt-5-mini: length only 0.50 and 0.51, artifacts 0.53 and 0.52, DictaBERT 0.55 and 0.54. Nemotron: length only 0.60 and 0.51, artifacts 0.61 and 0.56, DictaBERT 0.61 and 0.57." style="width:900px; height:338px">
+<p class="cap">Hollow: ordinary test AUC. Filled: only E and H answers within 10 characters of each other, taken from any two test prompts. 95% CI.</p>
 </div>
-<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 5</p></div>
-<aside>~1 min. New since the bot review (e7). A first look at f9 on files we already had: the d4 DictaBERT and d3 artifacts-only test scores, pairs split by the length gap between the E and H answers (src/evaluation/e7_checks.py, results/metrics/e7_checks.md). Test pairs, reporting only (D-041); the equal-length groups are small (62 and 98 pairs), so the CIs are wide. Reading: for Nemotron, everything DictaBERT gets right is explained by "H is longer". For gpt-5-mini there is no length rule (0.65 and 0.64 either way), so it picks up something that goes with a length gap, maybe content differences, but nothing when the two answers are the same length. The joint model is worse: on gpt-5-mini it is right 0.82 when H is longer and 0.41 when E is longer, Nemotron's rule carried over. So far no signal beyond length for either generator. Second check (e7, round 2): AUC of all four models on exactly the same matched pairs, tolerances 5, 10 and 20 characters (gpt-5-mini 60/98/167 pairs, Nemotron 40/62/110). Every AUC is 0.48-0.53 except gpt-5-mini DictaBERT at 20 characters (0.55 [0.52, 0.59]), and no model beats artifacts-only on the same pairs (smallest p 0.22). Matched pairs are a subset (about a third of gpt-5-mini pairs, a fifth of Nemotron's), so they may not represent the full test set. f9 makes this final: prespecified tolerance, task mix of matched pairs, length as a covariate.</aside>
+<div class="side">
+<div class="reading"><h3>Nemotron: 0.61 → 0.57</h3><p class="body">Length-only drops to 0.51: the control works. DictaBERT keeps 0.57 [0.53, 0.60], and so does artifacts-only (0.56): what is left is still surface.</p></div>
+<div class="reading"><h3>gpt-5-mini: 0.55 → 0.54</h3><p class="body">[0.51, 0.58]: its weak signal is not length. vs artifacts +0.03, p 0.24.</p></div>
+</div>
+</div>
+<p class="note"><b>Length still drives Nemotron's pair ranking:</b> within a prompt, DictaBERT ranks the pair right in 93% of pairs where H is longer and in 19% where E is longer. Same picture at 5 and 20 characters. Exploratory test set: to confirm on the untouched set (slide 15).</p>
+<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 5 · 11</p></div>
+<aside>~1 min. Two ways to hold length equal, and they answer different questions. First check (e7, results/metrics/e7_checks.md): keep only prompts whose own E and H answers are within 10 characters, 98 gpt-5-mini and 62 Nemotron pairs; DictaBERT paired accuracy 0.51 [0.41, 0.60] and 0.45 [0.33, 0.57], AUC 0.51 / 0.49. But those are the prompts where the prompt language changed little: for Nemotron 23% of them are near-identical answers (character similarity 0.8 or more) against 2% of the other pairs; for gpt-5-mini 8% against 1%. So that check mixes "same length" with "same answer", on a small subset. New check (e8, src/evaluation/e8_checks.py, results/metrics/e8_checks.md): every test answer takes part; we only compare an E answer and an H answer whose lengths are within 10 characters, from any two prompts (about 10% of all E x H pairs). With no tolerance it is exactly the ordinary AUC. Nemotron: length-only 0.598 to 0.508, artifacts 0.609 to 0.558 [0.522, 0.593], DictaBERT 0.615 to 0.566 [0.527, 0.601]; DictaBERT minus artifacts +0.008, p 0.76; DictaBERT minus length-only +0.058 [0.016, 0.097], p 0.007. gpt-5-mini: DictaBERT 0.548 to 0.544 [0.507, 0.582]; minus artifacts +0.028 [-0.018, 0.077], p 0.24; minus length-only +0.039, p 0.038. Tolerances 5 and 20 give the same numbers within 0.01. Honest limits: this check was designed after we saw the first one, on the same exploratory test set, with several comparisons; tolerances were fixed before looking. The plan makes it final with a prespecified tolerance and length as a covariate, and the confirmation set repeats it once.</aside>
 </section>
 
 <section id="successes" data-transition="fade">
 <p class="kicker">PART 5 · WHAT THE JUDGE GETS RIGHT</p>
-<h2>Confident correct pairs: E is often the shorter answer</h2>
+<h2>Correct pairs: Nemotron by length, gpt-5-mini without it</h2>
 <div class="pairs">
 <div class="pair">
 <p class="p-head">NEMOTRON · OPEN QA · test pair, correct</p>
 <p class="p-prompt">What years did World War II take place?</p>
-<p class="p-tag e">E answer · 30 chars · E score 0.69</p>
+<p class="p-tag e">E answer · 30 chars · E score 0.70</p>
 <p class="p-ans" dir="rtl">מלחמת העולם השנייה: <span dir="ltr">1939–1945</span>.</p>
-<p class="p-tag">H answer · 98 chars · E score 0.49</p>
+<p class="p-tag">H answer · 98 chars · E score 0.51</p>
 <p class="p-ans" dir="rtl">מלחמת העולם השנייה החלה ב-1 בספטמבר 1939 והסתיימה ב-2 בספטמבר 1945, כך שנמשכה בין השנים <span dir="ltr">1939–1945</span>.</p>
 </div>
 <div class="pair">
-<p class="p-head">GPT-5-MINI · OPEN QA · test pair, correct</p>
-<p class="p-prompt">What year was Genghis Khan born?</p>
-<p class="p-tag e">E answer · 74 chars · E score 0.62</p>
-<p class="p-ans" dir="rtl">נולד בקירוב בשנת 1162; יש אי־ודאות היסטורית וחלק מהמקורות מציינים גם 1167.</p>
-<p class="p-tag">H answer · 120 chars · E score 0.47</p>
-<p class="p-ans" dir="rtl">ג'ינגיס חאן (טמוג׳ין) נולד בקירוב בשנת 1162; התאריך המדויק אינו ידוע וישנם גם מקורות המציעים טווחים שונים (כ־<span dir="ltr">1162–1167</span>).</p>
+<p class="p-head">GPT-5-MINI · BRAINSTORM · test pair, correct</p>
+<p class="p-prompt">Give me a list of animals you might raise for milk.</p>
+<p class="p-tag e">E answer · 90 chars · E score 0.65</p>
+<p class="p-ans" dir="rtl">חיות שאפשר לגדל לחלב: פרה, עז, כבשה, בופלו מים, גמל, יאק, חמור, סוס, אייל הצפון (ריינדיר).</p>
+<p class="p-tag">H answer · 99 chars · E score 0.50</p>
+<p class="p-ans" dir="rtl">פרות, עזים, כבשים, בופלו (שור־מים), גמלים, יאקים, סוסות, חמורים, אלפקות/למות, איילי הצפון (ריינדיר)</p>
 </div>
 </div>
-<p class="note"><b>Joint DictaBERT</b> (the model trained on both generators). Illustrative, not prevalence, and consistent with a length shortcut, not proof of how the model decides: in the 30 most confident correct pairs per generator, H is the longer answer in <b>29 of 30</b> (Nemotron) and <b>21 of 30</b> (gpt-5-mini). Longer H answers also add detail. E score = the model's output for E, not a calibrated probability.</p>
-<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 5</p></div>
-<aside>~45 sec. Score = the joint DictaBERT's probability of "English prompt". These are two of its most confident correct test pairs (dolly-5185 Nemotron, dolly-5759 gpt-5-mini), picked among short answers so they fit the slide. The pattern: with a Hebrew prompt the model restates the subject and adds detail (full dates, Genghis Khan's birth name); with the English prompt plus "Answer in Hebrew" it answers more tersely. That is the same length cue we saw in the EDA and in the errors, so successes and failures tell one story: today's judge mostly reads length. Overall the joint model ranks 365 of 596 test pairs correctly. These are test examples, shown for reporting only, not used for tuning (D-041).</aside>
+<p class="note"><b>Per-generator DictaBERT.</b> Illustrative, not prevalence, and not proof of how the model decides. In the 30 most confident correct pairs of each model, H is the longer answer in <b>30 of 30</b> (Nemotron) and <b>12 of 30</b> (gpt-5-mini, where 18 of the 30 are brainstorm lists). E score = the model's output for E, not a calibrated probability.</p>
+<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 5 · 12</p></div>
+<aside>~45 sec. Score = each generator's own DictaBERT, probability of "English prompt". Left: one of Nemotron's most confident correct test pairs (dolly-5185, rank 18 of 199): with a Hebrew prompt the model restates the subject and adds full dates; with the English prompt plus "Answer in Hebrew" it answers tersely. That is the length cue of the EDA. Right: one of gpt-5-mini's most confident correct pairs (dolly-13967, rank 10 of 178), picked among short answers so it fits the slide: the two answers have the same length and content; the E answer restates the question and uses singular nouns, the H answer plural ones. We cannot say this is what the model reads; it shows that gpt-5-mini's correct pairs carry no length cue. An earlier version of this slide used the joint model, where H was the longer answer in 21 of gpt-5-mini's 30: that was Nemotron's rule carried over, not gpt-5-mini's own. Overall the per-generator models rank 178 of 298 (gpt-5-mini) and 199 of 298 (Nemotron) test pairs correctly. Test examples, shown for reporting only, not used for tuning (D-041).</aside>
 </section>
 
 <section id="errors" data-transition="fade">
 <p class="kicker">PART 5 · ERROR ANALYSIS</p>
-<h2>30 errors, four observed failure patterns</h2>
-<p class="note"><b>Joint DictaBERT, all test pairs:</b> 40% of gpt-5-mini and 36% of Nemotron pairs ranked wrong (per-generator models: 40% / 33%, slide 11). <b>Below:</b> its 30 most confident errors, a selected sample: counts find failure modes, not rates.</p>
+<h2>30 errors: length inversions and pairs with no cue</h2>
+<p class="note"><b>Per-generator DictaBERT, all test pairs:</b> 40% of gpt-5-mini and 33% of Nemotron pairs ranked wrong. <b>Below:</b> the 15 most confident errors of each model, a selected sample: counts find failure modes, not rates.</p>
 <table class="res">
-<tr><th style="width:330px">Pattern</th><th style="width:150px">n (GPT / Nem.)</th><th>Real example</th><th style="width:420px">What we do</th></tr>
-<tr><td class="m">Length or format inversion</td><td class="n">13 (8 / 5)</td><td>E gives “63,360 inches (1 mile = 5,280 feet…)”, H only the number; the model calls the longer one H</td><td>Length-controlled analysis; per-generator models</td></tr>
-<tr><td class="m">Near-identical pair</td><td class="n">10 (4 / 6)</td><td>Same content and length (pickleball, inch to cm): little visible evidence</td><td>Report: low observable distinction</td></tr>
-<tr><td class="m">Content divergence</td><td class="n">4 (2 / 2)</td><td>E refuses a policy message, H complies</td><td>4 of 30 here; count it over all errors</td></tr>
-<tr><td class="m">Translation side effect</td><td class="n">3 (1 / 2)</td><td>“Pokemon Go” kept in Latin in the H prompt, so the H answer has the Latin letters</td><td>Flagged (11% of test prompts); AUC unchanged without them (0.551 vs 0.548)</td></tr>
+<tr><th style="width:310px">Pattern</th><th style="width:190px">n (GPT / Nem.)</th><th>Real example</th><th style="width:300px">Effect on a user</th><th style="width:310px">What we do</th></tr>
+<tr><td class="m">E answer longer or more structured</td><td class="n">13 (5 / 8)</td><td>E: five numbered tweets, 548 chars; H: five plain lines, 242. The longer one is called H</td><td>The judge acts as a length detector</td><td>Length-matched evaluation</td></tr>
+<tr><td class="m">Parallel content, no visible cue</td><td class="n">14 (8 / 6)</td><td>The same Romanian sights, 167 vs 166 chars; a coffee poem, 90 vs 93</td><td>Nothing to detect: a floor on the error rate</td><td>Report as a limit; floor not measured</td></tr>
+<tr><td class="m">Name lost in transliteration</td><td class="n">2 (1 / 1)</td><td>“Puha, New Zealand” as <span dir="rtl">פוהה</span>: E describes the village, H a Māori kelp bag</td><td>Wrong label from the prompt's script</td><td>Flag transliterated names; count over all errors</td></tr>
+<tr><td class="m">Content divergence</td><td class="n">1 (1 / 0)</td><td>E refuses a policy message, H complies</td><td>Rare, unrelated to prompt language</td><td>Count over all errors</td></tr>
 </table>
-<p class="note"><b>Beyond the 30:</b> in the joint model's gpt-5-mini errors, E is the longer answer 68% of the time vs 37% when it is right: consistent with carrying over Nemotron's length shortcut. <b>Labels:</b> one per pair, reviewed jointly (not independent); random sample planned.</p>
-<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 5</p></div>
-<aside>~1 min. 228 of 596 test pairs are paired errors: the H answer gets a higher "English prompt" score than the E answer. We read both prompts and both answers for the 30 most confident ones and gave each one main cause; Ido and Oren agreed on the groups (D-041). Length is the main cause: 25 of the 30 have the longer answer on the E side. The gpt-5-mini-only model shows no such gap (48% vs 50%), so the joint model's gpt-5-mini score is partly borrowed from Nemotron. Latin letters are not the cue: in 4 errors the E answer has far more Latin letters and still loses. Any fix is chosen and checked on train CV before it touches test (D-038, D-040). Labelling rule: we read both prompts and both answers and gave one main cause, the one that best explains the score gap; causes can overlap (E21 is also a length inversion). Ido (with Claude) proposed the groups; Ido and Oren reviewed and agreed them (D-041); no second independent labelling yet. Error rate per cell (results/metrics/e7_checks.md): gpt-5-mini 38-42% in every task type; Nemotron 29-30% in brainstorm and open QA, 49% in short writing. Translation check: Nemotron 0.616 vs 0.615 without the Latin-flagged prompts.</aside>
+<p class="note"><b>Beyond the 30:</b> in all Nemotron errors E is the longer answer 68% of the time, vs 11% when the model is right. gpt-5-mini: 48% vs 50%, no length pattern. <b>Labels:</b> one main pattern per pair, a first pass by Claude, then reviewed together by both of us (2 of 30 changed); a random train sample is planned.</p>
+<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 5 · 13</p></div>
+<aside>~1 min. 216 of 596 test pairs are paired errors of the per-generator models (119 gpt-5-mini, 97 Nemotron): the H answer gets a higher "English prompt" score than the E answer. We read both prompts and both answers of the 5 most confident errors in each generator x task cell and gave each one main pattern (results/metrics/e8_error_groups.md, e8_error_sample.md). Why it happens: Nemotron's model learned "longer answer = Hebrew prompt", which is true on average, so it fails exactly where E is the longer or more list-like answer: in its sample E is longer in 15 of 15. gpt-5-mini's own model has no such rule, so its confident errors are mostly pairs with nothing to tell apart: in its sample E is longer in 8 of 15. An earlier version of this slide (d5) read the joint model's errors: there 8 of the 13 length inversions were gpt-5-mini pairs, because the joint model applies Nemotron's rule to gpt-5-mini; with each generator's own model it is 5 and 8. Name lost in transliteration: "Sue Kunitomi Embrey" in Hebrew letters, the H answer does not recognise her (d5 counted this pair as content divergence). Labelling status: the d5 groups were agreed by Ido and Oren (D-041); these 30 were a first pass by Claude, then read pair by pair by Ido and Oren together on 2026-12-16: 28 kept, 2 changed (E06 to "E longer", E is 28% longer; E23 to "no visible cue", E is only 17% longer). Rule used: E at least 20% longer than H, or E a list and H running text. The review was joint, not independent, so there is no agreement score. Error rate by task: results/metrics/e7_checks.md (joint model: gpt-5-mini 38-42% in every task type; Nemotron 29-30% in brainstorm and open QA, 49% in short writing). Translation check: AUC without the 11% of test prompts whose Hebrew translation kept Latin words is unchanged (gpt-5-mini 0.551 vs 0.548, Nemotron 0.616 vs 0.615). Any fix is chosen and checked on train CV before it touches test (D-038, D-040).</aside>
 </section>
 
 <section id="wrap" data-transition="fade">
 <p class="kicker">PART 5 · WHERE WE STAND</p>
-<h2>Evidence beyond surface features remains inconclusive</h2>
-<div class="cols">
-<div class="col"><div class="block"><h3>Built</h3><p class="body">A controlled, paired Hebrew dataset: <b>1,490 prompts × 4 answers</b>, split by prompt, checked for leakage. Four baselines and fine-tuned DictaBERT models on the same split and protocol.</p></div></div>
-<div class="col"><div class="block"><h3>Found</h3><p class="body"><b>Nemotron</b> AUC 0.61, largely tied to surface features. <b>gpt-5-mini</b> 0.55, weak; a simple length rule does not explain it. Neither reliably beats artifacts-only; length-matched pairs are near chance. Success rule not met.</p></div></div>
-<div class="col"><div class="block"><h3>Next</h3><p class="body">Confirm on <b>new, untouched prompts</b>; control for <b>translation</b>; repeat seeds; finish the length analysis (a first check is done, slide 11); cross-generator transfer.</p></div></div>
-</div>
-<div class="rec" style="margin-top:20px">
-<p class="r-head">HYPOTHESES · CURRENT EVIDENCE</p>
-<p class="r-line"><b>H1</b> above chance: supported on the exploratory test set · <b>H2</b> beats surface artifacts: not established · <b>H3</b> survives similar length: not established · <b>H4</b> transfers across generators: not yet tested · <b>H5</b> holds with another translation method: not yet tested</p>
-</div>
-<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 5</p></div>
-<aside>~30 sec. The one-sentence summary before the plan. Claims we make: a controlled difference between two prompt conditions exists for Nemotron, and it is answer length. Claims we do not make yet: a signal independent of length, transfer to new generators, or anything about natural Hebrew text in the wild. If the final answer is "no reliable trace beyond length", the dataset, the protocol and the per-generator detectability numbers are the contribution.</aside>
+<h2>A weak trace, not yet beyond surface features</h2>
+<table class="res">
+<tr><th style="width:130px"></th><th style="width:540px">Hypothesis (tested per generator)</th><th>Evidence so far (DictaBERT, test AUC)</th><th style="width:400px">Status</th></tr>
+<tr><td class="m">1</td><td class="m">The judge separates E from H answers better than chance</td><td>Nemotron 0.615 [0.585, 0.645]<br>gpt-5-mini 0.548 [0.518, 0.579]</td><td class="m" style="font-family:inherit">Supported, exploratory test set</td></tr>
+<tr><td class="m">2 · main</td><td class="m">The judge beats the surface-feature baseline by at least 0.05 AUC</td><td>Difference: Nemotron +0.006 [−0.017, +0.027]<br>gpt-5-mini +0.014 [−0.024, +0.053]</td><td class="hi" style="font-family:inherit">Not established; Nemotron: +0.05 excluded in this 1-seed run</td></tr>
+<tr><td class="m">3</td><td class="m">The signal remains when E and H answers have similar length</td><td>Length-matched: Nemotron 0.566 [0.527, 0.601]<br>gpt-5-mini 0.544 [0.507, 0.582]</td><td class="m" style="font-family:inherit">First check supports it; to confirm</td></tr>
+<tr><td class="m">4</td><td class="m">A judge trained on one generator works on the other</td><td>No run yet</td><td class="m" style="font-family:inherit">Not tested; due Dec 28</td></tr>
+<tr><td class="m">5</td><td class="m">The effect remains when the Hebrew prompt comes from another translation</td><td>No run yet</td><td class="m" style="font-family:inherit">Not tested; due Dec 24</td></tr>
+</table>
+<p class="note"><b>Success rule: not met.</b> 1 and 2 come from the proposal; 3 and 5 were added during the project as controls for length and translation; 4 was planned as a descriptive transfer test.</p>
+<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 5 · 14</p></div>
+<aside>~45 sec. The five hypotheses in full; say number 2 aloud, it is the main one and it is already on slide 2. They are numbered 1–5, not H1–H5, because H is the Hebrew-prompt condition. Sources: 1 and 2 are the success rule and the primary comparison of the updated proposal deck (slides/proposal.pptx); 4 is its transfer experiment, planned there as descriptive; 3 follows the pilot length signal (D-034); 5 was added to the plan on 2026-12-08. Say it plainly if asked: 3 and 5 were not in the proposal. Claims we make: the prompt condition changes Nemotron's answers (longer, more detailed, more list-like under a Hebrew prompt), a judge can read that at AUC 0.61, and about half of that margin over chance survives length matching, but a 12-feature surface model reads it just as well. gpt-5-mini leaves a weak trace (0.55) that is not length and that no model separates reliably from surface features. Claims we do not make yet: a signal beyond surface features, transfer to new generators, anything about natural Hebrew text in the wild, or whether the Nemotron effect comes from the Hebrew language of the prompt or from Claude's translation wording. If the final answer is "no reliable trace beyond surface features", the dataset, the protocol and the per-generator detectability numbers are the contribution.</aside>
 </section>
 
 <section id="plan" data-transition="fade">
@@ -396,33 +410,60 @@ table.res.rw .us { background: var(--card); color: var(--ink); }
 <h2>From here to the final presentation on January 13</h2>
 <table class="res plan">
 <tr><th>Task and scope</th><th style="width:150px">Owner</th><th style="width:120px">Due</th><th style="width:360px">Expected output</th><th style="width:470px">Risk → fallback</th></tr>
-<tr><td class="m">Core: tune DictaBERT, grouped-CV search, 3 seeds (f1)</td><td>Ido</td><td class="n">Dec 15</td><td>AUC mean ± SD over seeds, bootstrap CI</td><td>Colab GPU limits → Kaggle or Mac MPS</td></tr>
-<tr><td class="m">Core: untouched confirmation set, ~300 new prompts, near-duplicates clustered before the split</td><td>Both</td><td class="n">Dec 20</td><td>Final test; current test = exploratory</td><td>Too few for target CI width → report as pilot</td></tr>
-<tr><td class="m">Core: translation control, ~100 prompts: English paraphrase, second Hebrew translation</td><td>Oren</td><td class="n">Dec 24</td><td>AUC per prompt source</td><td>Underpowered → pilot, claims limited to it</td></tr>
-<tr><td class="m">Core: transfer gpt-5-mini ↔ Nemotron on prompt-disjoint splits; ΔAUC CIs; detectability score (f4, f5, f7)</td><td>Ido</td><td class="n">Dec 28</td><td>One score per generator, CI, Holm-corrected</td><td>gpt-5-mini stays near chance → report the null with its CI</td></tr>
-<tr><td class="m">If time: more judges (AlephBERT, LoRA, Gemini), prompt placement, Russian (f2, f3, f6)</td><td>Ido, Oren</td><td class="n">Dec 28</td><td>New rows in the same test table</td><td>Dropped first if late</td></tr>
-<tr><td class="m">Core: signal beyond length? Length-matched pairs, length as covariate, repeat runs (f9)</td><td>Both</td><td class="n">Dec 30</td><td>AUC on length-matched test pairs</td><td>Too few pairs after matching → length as a covariate</td></tr>
-<tr><td class="m">Core: error analysis by task type on all errors; freeze results (f8, f10)</td><td>Oren, Both</td><td class="n">Dec 31</td><td>Error table, frozen metric files</td><td>Late reruns → slides use frozen files only</td></tr>
-<tr><td class="m">Final presentation Jan 13; repo submission (g1–g6, h1–h7)</td><td>Both</td><td class="n">Jan 27</td><td>PPT + PDF deck; repo: data card, env, scripts, rerun steps</td><td>Rerun fails → pinned env + Colab notebook</td></tr>
+<tr><td class="m">Core: length question, final: fixed tolerance, length as covariate</td><td>Both</td><td class="n">Dec 18</td><td>Length-matched AUC per generator</td><td>Too few matched answers → length as a covariate only</td></tr>
+<tr><td class="m">Core: tune DictaBERT, grouped-CV search, 3 seeds</td><td>Ido</td><td class="n">Dec 20</td><td>AUC mean ± SD over seeds, bootstrap CI</td><td>Colab GPU limits → Kaggle or Mac MPS</td></tr>
+<tr><td class="m">Core: generate now: ~300 untouched prompts (confirmation), ~100 (translation control)</td><td>Both</td><td class="n">Dec 20</td><td>Raw answers stored, not scored</td><td>Nemotron free endpoint retired → generate it first; else gpt-5-mini only</td></tr>
+<tr><td class="m">Core: translation control: English paraphrase, second Hebrew translation</td><td>Oren</td><td class="n">Dec 24</td><td>Paired length gap (main), AUC per prompt source</td><td>AUC underpowered at ~100 prompts → claims limited to the length gap</td></tr>
+<tr><td class="m">Core: LLM judge (Gemini), zero-shot and few-shot</td><td>Oren</td><td class="n">Dec 24</td><td>AUC per generator, same test set</td><td>API quota → smaller test sample</td></tr>
+<tr><td class="m">Core: transfer gpt-5-mini ↔ Nemotron, prompt-disjoint; detectability score</td><td>Ido</td><td class="n">Dec 28</td><td>One score per generator, CI, Holm-corrected</td><td>gpt-5-mini stays near chance → report the null with its CI</td></tr>
+<tr><td class="m">If time: noise floor (repeat generations); extra judges; suffix placement; Russian</td><td>Ido, Oren</td><td class="n">Dec 28</td><td>New rows in the same test table</td><td>Dropped first if late</td></tr>
+<tr><td class="m">Core: error analysis on train out-of-fold errors: random sample, two annotators</td><td>Oren</td><td class="n">Dec 29</td><td>Error table with rates, by task type</td><td>Labelling too slow → smaller random sample</td></tr>
+<tr><td class="m">Core: freeze all in a dated commit (Dec 31), then score the confirmation set once</td><td>Both</td><td class="n">Jan 2</td><td>Final test table; current test = exploratory</td><td>Same CI width as today → gpt-5-mini may stay unresolved; report it</td></tr>
+<tr><td class="m">Final presentation Jan 13; repo submission</td><td>Both</td><td class="n">Jan 27</td><td>PPT + PDF deck; repo: data card, env, scripts, rerun steps</td><td>Rerun fails → pinned env + Colab notebook</td></tr>
 </table>
-<p class="note" style="font-size:22px"><b>Confirmation protocol:</b> before scoring, freeze models, features, metrics, success rule and hypotheses in a dated commit; score once; no changes after. Codes f/g/h = task IDs in docs/ROADMAP.md.</p>
-<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 6</p></div>
-<aside>~1 min. Every row comes from the shared roadmap (docs/ROADMAP.md) and is driven by what we found: the length cue in the EDA, successes and errors is why the length-matched test (f9) is in the plan; the weak gpt-5-mini signal is why we report a detectability score with a CI per generator instead of chasing one number. Open choice: which small LLM for LoRA (open question, Ido). Russian prompts follow D-034. Results freeze on Dec 31 so the final deck uses only frozen numbers. Last row: final presentation Jan 13, repository submission Jan 27. Say aloud: core first (is there a signal beyond length, and how sure are we); extra judges and prompt variations only if time allows. Priority follows the reviewer-bot advice: the length question decides how to read every other result, so it comes before more models. A first length check is already done (slide 11, length check); f9 makes it final with length-matched pairs and length as a covariate.</aside>
+<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Part 6 · 15</p></div>
+<aside>~1 min. Every row is driven by what we found. Order = priority: the length question first, since it decides how to read every other result (a first answer is on slide 11); then the judge, because one untuned seed is weak evidence. The new answers are generated early because the Nemotron free endpoint can be retired without notice (D-031), but the confirmation set is scored only once, after everything is frozen in a dated commit: models, features, metrics, success rule, hypotheses. Honest expectation: about 300 new prompts give the same CI width as today's test set (about ±0.02 to ±0.04 on an AUC difference), so the +0.05 question for gpt-5-mini may stay open; we say so in advance. Translation control: with about 100 prompts AUC is underpowered (CI about ±0.06), but Nemotron's paired length gap of 17.6 characters would have a CI of about ±8, so the length gap is the main outcome. No third generator: of the 20 free models we smoke-tested none other met our requirements (fluent Hebrew, stable access, D-031), so two generators stay a stated limitation. LLM judge: the zero-shot / few-shot method required for the final (at least 3 methods); not run yet; few-shot examples come from train only. Error analysis moves to train out-of-fold errors so the confirmation set stays untouched. Task IDs (f1-f10, g, h) are in docs/ROADMAP.md. Dates agreed by both on 2026-12-14 (D-045); the length row moved from Dec 30 to Dec 18. Last row: final presentation Jan 13, repository submission Jan 27.</aside>
 </section>
 
 <section id="refs" data-transition="fade">
 <p class="kicker">BACKUP · REFERENCES</p>
 <h2>References</h2>
-<div class="col" style="gap:20px">
+<div class="col" style="gap:12px">
 <p class="note">Yanzhu Guo, Simone Conia, Zelin Zhou, Min Li, Saloni Potdar, Henry Xiao. <b>Do Large Language Models have an English Accent? Evaluating and Improving the Naturalness of Multilingual LLMs.</b> ACL 2025 (Long Papers), pp. 3823–3838. doi:10.18653/v1/2025.acl-long.193</p>
 <p class="note">Maria Valentini, Téa Wright, Julisa Granados, Eliana Colunga, Katharina von der Wense. <b>An Investigation of Translationese in the Generations of Multilingual Large Language Models.</b> Preprint, arXiv:2608.17399, 2026; listed as accepted to COLM 2026.</p>
 <p class="note">Mingjie Sun, Yida Yin, Zhiqiu Xu, J. Zico Kolter, Zhuang Liu. <b>Idiosyncrasies in Large Language Models.</b> ICML 2025, PMLR 267, pp. 57854–57885.</p>
 <p class="note">Thi Thanh Nhan Nguyen, Mai Khoi Tieu, Michael A. Riegler, Pål Halvorsen, Thu Nguyen. <b>Investigating the Influence of Prompt and Response Languages on LLM Content Generation.</b> Preprint, arXiv:2608.26186, 2026.</p>
-<p class="note"><b>Data and models:</b> databricks-dolly-15k (rev. bdd27f4d, CC BY-SA 3.0); HuggingFaceH4/no_robots (rev. e6f9a4ac, CC BY-NC 4.0); translator claude-opus-5-5; generators gpt-5-mini-2025-08-07 and nemotron-3.5-super-120b-a12b; judge dicta-il/dictabert.</p>
-<p class="note"><b>Code, data card, configs:</b> github.com/idobrenerm-gif/cross-lingual-prompt-detection</p>
+<p class="note">Collin Zhang, John X. Morris, Vitaly Shmatikov. <b>Extracting Prompts by Inverting LLM Outputs.</b> EMNLP 2024.</p>
+<p class="note"><b>Data and models:</b> databricks-dolly-15k (rev. bdd27f4d, CC BY-SA 3.0); HuggingFaceH4/no_robots (rev. e6f9a4ac, CC BY-NC 4.0); translator claude-opus-5-5; generators gpt-5-mini-2025-08-07 and nemotron-3.5-super-120b-a12b; judge dicta-il/dictabert. <b>Code, data card, configs:</b> github.com/idobrenerm-gif/cross-lingual-prompt-detection</p>
 </div>
-<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Backup</p></div>
-<aside>Backup slide, not presented. Author lists, venues and pages checked on the paper pages on 2026-12-03 (ACL Anthology, arXiv, PMLR). Valentini et al.: the arXiv comment says "Accepted to COLM 2026"; we still call it a preprint because the proceedings are not out. Nguyen et al. is the one-line note on the related-work slide.</aside>
+<div class="footer"><p>Cross-Lingual Prompt Detection · Interim</p><p>Backup · 16</p></div>
+<aside>Backup slide, not presented. Author lists, venues and pages checked on the paper pages on 2026-12-03 (ACL Anthology, arXiv, PMLR). Valentini et al.: the arXiv comment says "Accepted to COLM 2026"; we still call it a preprint because the proceedings are not out. Nguyen et al. and Zhang et al. are the one-line note on the related-work slide; Zhang et al. from docs/RELATED_WORK.md (aclanthology.org/2024.emnlp-main.819), first names not re-checked on 2026-12-14. Related-work table checked against the papers' full text (arXiv HTML) on 2026-12-14: all cells of Guo, Valentini and Sun are supported (Valentini: Gemini 60.2%, Llama 37.6% of German output classified as translated; Sun: Table 6 BERT 91.1 vs LLM2vec 97.1, Table 9 markdown only 73.1). Two cells are our reading, not the papers' words: Sun "English only" (the paper does not say it; its UltraChat prompts are English) and "10K per model" (the paper says 10K training and 1K validation texts). Valentini's Pashto data is Wikipedia and OLDI Seed, not Europarl. The ACL Anthology page of Zhang et al. gives the name as John Xavier Morris.</aside>
 </section>
 
+<script>
+// Slide navigation: arrows / space / PageUp / PageDown / Home / End, click left or right half, F = full screen.
+(function () {
+  var S = [].slice.call(document.querySelectorAll("section")), i = 0;
+  function show(n) {
+    i = Math.min(S.length - 1, Math.max(0, n));
+    S.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+    history.replaceState(null, "", "#" + S[i].id);
+  }
+  function fit() { document.documentElement.style.setProperty("--k", Math.min(innerWidth / 1920, innerHeight / 1080)); }
+  addEventListener("resize", fit);
+  addEventListener("keydown", function (e) {
+    var k = e.key;
+    if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || k === " ") show(i + 1);
+    else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp") show(i - 1);
+    else if (k === "Home") show(0);
+    else if (k === "End") show(S.length - 1);
+    else if (k === "f" || k === "F") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+    else return;
+    e.preventDefault();
+  });
+  addEventListener("click", function (e) { show(i + (e.clientX < innerWidth / 2 ? -1 : 1)); });
+  fit();
+  show(Math.max(0, S.findIndex(function (s) { return "#" + s.id === location.hash; })));
+})();
+</script>
 </body></html>

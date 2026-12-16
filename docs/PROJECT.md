@@ -10,7 +10,7 @@ Full checklist with sources: [`docs/ROADMAP.md`](ROADMAP.md). The lecturer's gui
 
 - Solve a novel, relevant task with LLMs / GenAI; generate synthetic training and test data.
 - Compare several methods: at least one trained / fine-tuned model **and** zero-shot / few-shot variants, plus baselines.
-- Milestones: proposal (presented 2026-11-11), interim (2026-12-09), final (2027-01-13), GitHub submission (2027-01-27, to be confirmed on Moodle).
+- Milestones: proposal (presented 2026-11-11), interim (2026-12-16; first planned for 2026-12-09), final (2027-01-13), GitHub submission (2027-01-27, to be confirmed on Moodle).
 
 ## Motivation
 LLMs are often prompted in one language and asked to answer in another. A foreign actor who wants Hebrew content (e.g. an influence operation) is likely to write the prompt in English or in their own language and ask the model to answer in Hebrew. If cross-lingual prompting leaves a detectable trace in the Hebrew output, it is an attribution signal beyond "is this AI-generated?".
