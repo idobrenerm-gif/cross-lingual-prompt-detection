@@ -92,7 +92,7 @@ Status: `todo` / `done`.
 | e4 | done | Ido | 2026-12-07 | Interim presentation | Build the data and results slides |
 | e5 | done | Ido | 2026-12-07 | Interim presentation | Build the plan slide |
 | e6 | done | Ido | 2026-12-08 | Interim presentation | Assemble the deck with a pipeline diagram |
-| e7 | todo | Both | 2026-12-08 | Interim presentation | Bot review and a timed rehearsal |
+| e7 | done | Both | 2026-12-08 | Interim presentation | Bot review and a timed rehearsal |
 | e8 | todo | Both | 2026-12-09 | Interim presentation | Interim presentation (Zoom) |
 | e9 | todo | Oren | 2026-12-11 | Interim presentation | Fix after feedback and upload the deck |
 | f1 | todo | Ido | 2026-12-15 | Models and experiments | Fully train DictaBERT |
@@ -119,4 +119,4 @@ Status: `todo` / `done`.
 | h6 | todo | Both | 2027-01-25 | Repository submission | Final check: secrets, contributions, bot |
 | h7 | todo | Both | 2027-01-27 | Repository submission | Submit |
 
-<!-- status-sync: last synced 2026-12-04 -->
+<!-- status-sync: last synced 2026-12-17 -->
