@@ -384,6 +384,27 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 - Why: the lecturer's feedback of 2026-12-16 (`docs/LECTURER_SPEC.md`).
 - Not covered: the confirmation set, the translation control and the split of the load (`docs/OPEN_QUESTIONS.md`).
 
+## D-049 — LLM judge setup (f3): Gemini Helium through the Antigravity CLI, 6 examples, full test set
+- Date: 2026-12-30
+- By: both (chosen by Oren; Ido's approval stated by Oren on 2026-12-30)
+- Status: Active. Details the judge of D-030
+- Decision:
+  - The zero-shot / few-shot judge is `gemini-helium-medium`, run through the Antigravity CLI on Oren's paid Google AI Pro plan.
+  - Few-shot uses 6 examples, 3 train pairs with 3 examples per label (the board said 5).
+  - Both modes are scored on the full c3 test set, 1,192 answers (the board said 300).
+- Why: Google's $300 trial credit no longer pays for Gemini for new trials, and the free API tier is too small; the plan costs nothing extra (D-030, free routes). An even number of examples keeps the labels balanced. The full test set allows a comparison with the other methods on the same answers and gives narrower intervals.
+- Not covered: a second, stronger Gemini model as a robustness check (`docs/OPEN_QUESTIONS.md`).
+
+## D-050 — Definition of the detectability score (f7)
+- Date: 2026-12-30
+- By: both (proposed by Ido in f7, confirmed by Oren on 2026-12-30)
+- Status: Active
+- Decision:
+  - The detectability score of a generator is the test AUC of one method, the same for both generators: the method with the highest mean AUC on fold 0 of train, trained on folds 1-4 (`src/evaluation/detectability.py`). Test AUCs never choose the method.
+  - By this rule the method is DictaBERT with the d4 seed. Scores: `gpt-5-mini` 0.548 [0.518, 0.578], Nemotron 0.615 [0.585, 0.645] (`results/metrics/f7_detectability.md`).
+  - Reported with the score: the choice is close (mean fold-0 AUC 0.575 against 0.571 for the 12 surface features). With the mean of 3 DictaBERT seeds (0.570) the surface features would be chosen, with scores 0.534 and 0.609; the conclusion is the same.
+- Why: the rule was fixed before the f1, f2 and f3 results. Taking the best test AUC per generator would be too optimistic, and one method for both keeps the two scores comparable.
+
 ## D-051 — f14: generate a confirmation set of 600 new prompts
 - Date: 2026-12-30
 - By: both (stated by Ido on 2026-12-30, who said that Oren approves; proposed by Ido's Claude)
@@ -393,7 +414,6 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
   - Nobody trains on these answers or reads them before the detectors are frozen. Checks before that are technical only: status, served model, settings, counts.
 - Why: the c3 test set has already been scored by 9 methods and used for the error analysis, so a new claim needs answers that no choice has seen.
 - Not covered: which detectors are scored and what counts as success (f15), and the translation control.
-- Numbering: D-049 and D-050 are on `main` and not yet on this branch.
 
 ## D-052 — Improve the prompt-aware detector before the test set is used
 - Date: 2026-12-30

@@ -101,8 +101,8 @@ Status: `todo` / `done`.
 | f1 | done | Ido | 2026-12-29 | Models and experiments | Close DictaBERT as a comparison model (3 seeds) |
 | f2 | done | Ido | 2026-12-31 | Models and experiments | Train Qwen with DPO-like training (LoRA) |
 | f3 | done | Oren | 2026-12-29 | Models and experiments | Test Gemini as an LLM judge without training |
-| f4 | todo | Ido | 2027-01-01 | Models and experiments | DPO model: joint vs per generator, with a score per generator |
-| f5 | todo | Ido | 2027-01-02 | Models and experiments | Test transfer across generator models |
+| f4 | done | Ido | 2027-01-01 | Models and experiments | DPO model: joint vs per generator, with a score per generator |
+| f5 | done | Ido | 2027-01-02 | Models and experiments | Test transfer across generator models |
 | f6 | todo | Ido | 2027-01-02 | Models and experiments | Variations: instruction placement, another source language |
 | f7 | done | Ido | 2027-01-04 | Models and experiments | Statistical tests and a detectability score per model |
 | f8 | todo | Oren | 2027-01-03 | Models and experiments | Error analysis by task type |
@@ -111,7 +111,7 @@ Status: `todo` / `done`.
 | f11 | done | Ido | 2026-12-28 | Models and experiments | Compute perplexity per answer and test whether it separates E from H |
 | f12 | todo | Ido | 2027-01-03 | Models and experiments | Prompt-aware detector: decide which of the two prompt versions produced the answer |
 | f13 | todo | Ido | 2027-01-03 | Models and experiments | Embedding classifier: logistic regression on multilingual-e5-base |
-| f14 | todo | Ido | 2027-01-02 | Models and experiments | Proposed: generate a confirmation set of 600 new prompts |
+| f14 | done | Ido | 2027-01-02 | Models and experiments | Generate a confirmation set of 600 new prompts |
 | f15 | todo | Both | 2027-01-04 | Models and experiments | Proposed: score the frozen detectors once on the confirmation set |
 | f16 | done | Ido | 2026-12-31 | Models and experiments | Improvement 1: likelihood ratio with a stronger language model |
 | f17 | todo | Ido | 2027-01-01 | Models and experiments | Improvement 2: token-level likelihood features instead of the mean only |

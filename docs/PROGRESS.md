@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-30 — Ido — f14 answers generated, branch merged into `main` (with Claude)
+- `data/raw/generations/f14_confirm/`: gpt-5-mini 1,200 of 1,200 ok, Nemotron 1,197 of 1,200. The three missing Nemotron answers (`dolly-10698` E, `dolly-13543` H, `no_robots-670132d3...` E) kept reaching the 4,096-token limit with an empty answer, so the retries were stopped and the settings were not changed. How to treat those prompts is part of the f15 rules (`docs/OPEN_QUESTIONS.md`).
+- Technical checks only, nobody read the answers (D-051): one ok answer per sample id, all prompts from `f14_inputs.jsonl`, every answer ended with `stop`, one served model and one settings hash per generator, equal to c2 (`5718bb7cd46175a1`, `59f16a4365063205`). Per generator 4 answers have no Hebrew letters; 13 (gpt-5-mini) and 16 (Nemotron) are over 280 characters. Not cleaned yet.
+- f6: gpt-5-mini 596 of 596 ok; Nemotron is still running on Ido's Mac. Those answers are not in the repo yet.
+- Merged `main` into `ido/f12-f14-detectors` (both sides of the four docs files kept) and opened the pull request. README points to the results after the interim; notebooks 02 and 03 clone the renamed repo.
+- Next: commit the f6 answers after a technical check, then f17. Oren: 30 translations in `data/samples/f14_review_check_1.csv` and the f15 rules.
+
 ## 2026-12-30 — Ido — f16: stronger language models improve the prompt-aware detector (with Claude)
 - Oren ran the scoring notebook on Colab (branch `oren/f16-scores`, commit `6896851`). Checked: 4,768 lines per model, sample ids equal to the train part, no missing or non-finite values.
 - Comparison on the c3 train part, out of fold; the test set was not used. Results: `results/metrics/f16_llr_models.md`.
@@ -58,6 +65,17 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - Later the same day, at Ido's request, the open tasks were split again: generation and training to Ido, statistics and analysis to Oren (f6, f14 to Ido; f10, g4 to Oren; f9 and f15 shared, with the parts written on the board). f8 now also depends on f6 and f12, and f9 on f12. Oren has not confirmed yet (`docs/OPEN_QUESTIONS.md`).
 - Next: f12 and f13.
 
+## 2026-12-30 — Ido — f4 and f5: DPO results on test (with Claude)
+- Ido ran `notebooks/07_dpo_f4_f5_colab.ipynb` once on Colab (T4), settings unchanged. Scores: `results/experiment_logs/f2_dpo/*_final_both*`; report: `results/metrics/f4_f5_transfer.md`. The trained adapters are kept by Ido, outside the repo.
+- The retrained per-generator models match f2: same test AUC (0.506 and 0.565), Spearman of the scores 1.000 and 0.993.
+- f4, joint minus own: gpt-5-mini 0.499 vs 0.506 (-0.007 [-0.032, +0.017]), Nemotron 0.566 vs 0.565 (+0.001 [-0.014, +0.016]). One joint DPO model does as well as two separate ones; on gpt-5-mini neither is above chance. DictaBERT (d4) shows the same pattern.
+- f5, DPO transfer: gpt-5-mini to Nemotron 0.544 [0.512, 0.576] (Holm p 0.058), Nemotron to gpt-5-mini 0.497 [0.472, 0.523]. No significant loss against the own model, but there was little to lose.
+- Exploratory, added after seeing the results, one-off with `dpo_analysis.matched_auc` (answers within 10 characters): every DPO model is at chance on both generators, 0.503 to 0.508, all intervals include 0.5. So the DPO signal on Nemotron, and its apparent transfer, are explained by answer length (H answers are longer there, and the score falls with length).
+- Correction to the entry below: with DPO in the table the Holm p of the surface features (joint minus own, Nemotron) is 0.0504 instead of 0.042, so no f4 difference is significant.
+- Conclusion: no evidence of a cue shared by the two generators beyond length.
+- Limits: one training seed, one small model; the joint model saw twice as many pairs.
+- f4 and f5 are checked off on the board. Next: review and merge the pull request.
+
 ## 2026-12-30 — Ido — f4 and f5: code, notebook and the results that need no training (with Claude)
 - Branch `ido/f4-f5-transfer`. New `src/evaluation/transfer.py`, `tests/test_transfer.py` and `notebooks/07_dpo_f4_f5_colab.ipynb`; `src/training/dpo_c3.py` got `--score-both` (scores the held-out answers of both generators) and `--save-adapter`. Partial results: `results/metrics/f4_f5_transfer.md`.
 - **The DPO models of f4 and f5 are not trained yet.** One notebook run covers both tasks: three models (gpt-5-mini, Nemotron, both), f2 settings, each scored on the test answers of both generators. The per-generator models are trained again because the f2 models were not kept; the f2 scores stay the reported ones, and the agreement of the two runs is reported.
@@ -68,6 +86,19 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - DictaBERT transfer was not run; the board asks for DPO and perplexity only.
 - Checked: all tests pass; a local trial of the joint model on 10 prompts of train, scored on fold 0, ran end to end. The notebook itself has not run on Colab.
 - Next: Ido runs the notebook once, then rerun `transfer.py` and check off f4 and f5.
+
+## 2026-12-30 — Oren — f3 robustness check planned: one more judge model, Gemini Neon (rules written before the run)
+- Question: does the f3 result (Gemini Helium at chance) hold for a second model? Chosen by Oren; not confirmed by Ido yet (`docs/OPEN_QUESTIONS.md`).
+- Setup: `gemini-4-neon-medium`; prompt, 6 examples, effort level and test set (1,192 answers, zero-shot and few-shot) as for Helium (D-049). Only the model changes.
+- Rules: this is the only extra judge model. Both models are reported whatever the result. Zero-shot runs first; if the weekly plan quota runs out, the missing mode is reported as not run. Neon stays a robustness check: it does not replace Helium.
+- Before the run, 4 calls on one train prompt confirmed that the model works; no test answer was judged. Branch `oren/f3-neon`.
+
+## 2026-12-30 — Oren — f7: definition of the detectability score confirmed
+- Oren confirmed the score as defined and run by Ido (D-050); the question is closed in `docs/OPEN_QUESTIONS.md`. No code or results changed.
+
+## 2026-12-30 — Oren — f3 closed: judge setup approved, pull request merged
+- Ido approved the f3 setup (D-049) and merged pull request 22. f3 is marked done in `docs/ROADMAP.md`.
+- Still open: whether to add a stronger Gemini model as a robustness check (`docs/OPEN_QUESTIONS.md`).
 
 ## 2026-12-30 — Ido — f2 final run on test, and f7 with all methods (with Claude)
 - Ido ran `notebooks/06_dpo_f2_final_colab.ipynb` once, settings unchanged. DPO test AUC: gpt-5-mini 0.506 [0.475, 0.537], Nemotron 0.565 [0.539, 0.590]. Scores: `results/experiment_logs/f2_dpo/*_final*`. The weak hint for gpt-5-mini on fold 0 did not hold on test.
