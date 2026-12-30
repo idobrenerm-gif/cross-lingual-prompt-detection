@@ -4,6 +4,10 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-30 — Oren — f3 closed: judge setup approved, pull request merged
+- Ido approved the f3 setup (D-049) and merged pull request 22. f3 is marked done in `docs/ROADMAP.md`.
+- Still open: whether to add a stronger Gemini model as a robustness check (`docs/OPEN_QUESTIONS.md`).
+
 ## 2026-12-30 — Ido — f2 final run on test, and f7 with all methods (with Claude)
 - Ido ran `notebooks/06_dpo_f2_final_colab.ipynb` once, settings unchanged. DPO test AUC: gpt-5-mini 0.506 [0.475, 0.537], Nemotron 0.565 [0.539, 0.590]. Scores: `results/experiment_logs/f2_dpo/*_final*`. The weak hint for gpt-5-mini on fold 0 did not hold on test.
 - The branch `ido/f7-statistics` now contains f1 and f3 (Oren) and `main`. `results/metrics/f7_detectability.md` and the figure cover all 9 methods on the same 1,192 test answers.

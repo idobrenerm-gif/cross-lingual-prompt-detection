@@ -383,3 +383,14 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
   - Results are frozen on 2027-01-05; the other dates are in `docs/ROADMAP.md`.
 - Why: the lecturer's feedback of 2026-12-16 (`docs/LECTURER_SPEC.md`).
 - Not covered: the confirmation set, the translation control and the split of the load (`docs/OPEN_QUESTIONS.md`).
+
+## D-049 — LLM judge setup (f3): Gemini Helium through the Antigravity CLI, 6 examples, full test set
+- Date: 2026-12-30
+- By: both (chosen by Oren; Ido's approval stated by Oren on 2026-12-30)
+- Status: Active. Details the judge of D-030
+- Decision:
+  - The zero-shot / few-shot judge is `gemini-helium-medium`, run through the Antigravity CLI on Oren's paid Google AI Pro plan.
+  - Few-shot uses 6 examples, 3 train pairs with 3 examples per label (the board said 5).
+  - Both modes are scored on the full c3 test set, 1,192 answers (the board said 300).
+- Why: Google's $300 trial credit no longer pays for Gemini for new trials, and the free API tier is too small; the plan costs nothing extra (D-030, free routes). An even number of examples keeps the labels balanced. The full test set allows a comparison with the other methods on the same answers and gives narrower intervals.
+- Not covered: a second, stronger Gemini model as a robustness check (`docs/OPEN_QUESTIONS.md`).
