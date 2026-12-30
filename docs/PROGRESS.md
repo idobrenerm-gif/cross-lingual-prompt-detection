@@ -4,6 +4,16 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-30 — Ido — f2 final run on test, and f7 with all methods (with Claude)
+- Ido ran `notebooks/06_dpo_f2_final_colab.ipynb` once, settings unchanged. DPO test AUC: gpt-5-mini 0.506 [0.475, 0.537], Nemotron 0.565 [0.539, 0.590]. Scores: `results/experiment_logs/f2_dpo/*_final*`. The weak hint for gpt-5-mini on fold 0 did not hold on test.
+- The branch `ido/f7-statistics` now contains f1 and f3 (Oren) and `main`. `results/metrics/f7_detectability.md` and the figure cover all 9 methods on the same 1,192 test answers.
+- No method beats the 12 surface features on either generator. A gain of 0.05 is excluded for every method, except DictaBERT on gpt-5-mini, where the interval just reaches it (+0.014 [-0.023, +0.052]).
+- On Nemotron, DPO (-0.045), TF-IDF words, untrained perplexity and both Gemini judges are significantly below the surface features after Holm correction.
+- On gpt-5-mini, DictaBERT is the only method above chance after Holm correction (0.548, p 0.029).
+- Detectability score, by the rule fixed in advance (DictaBERT, d4 seed): gpt-5-mini 0.548 [0.518, 0.578], Nemotron 0.615 [0.585, 0.645]; difference +0.067 [+0.026, +0.108].
+- The choice of method is close: mean fold-0 AUC 0.575 for DictaBERT and 0.571 for the surface features. With the mean of the 3 seeds DictaBERT gets 0.570 and the surface features would be chosen (scores 0.534 and 0.609). The conclusion is the same either way. The rule was not changed after the results.
+- Next: Oren confirms the score definition; merge the open pull requests.
+
 ## 2026-12-30 — Ido — f2: DPO-like training on folds 1-4, results on fold 0 (with Claude)
 - Ido ran `notebooks/04_dpo_f2_colab.ipynb` (T4, about 13 minutes per generator, the lecturer's settings, one seed). Scores: `results/experiment_logs/f2_dpo/`. Analysis: `src/evaluation/dpo_analysis.py`, report `results/metrics/f2_dpo_fold0.md`. The test set was not used. Committed on `ido/f7-statistics`, because the analysis uses the f7 code.
 - AUC on 240 unseen prompts: gpt-5-mini 0.531 [0.498, 0.564], Nemotron 0.570 [0.541, 0.599]. On prompts seen in training: 0.853 and 0.808, so the model partly memorises.

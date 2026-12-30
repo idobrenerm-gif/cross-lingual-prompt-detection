@@ -39,7 +39,7 @@ BASELINE = "artifacts_lr"
 N_BOOT = 10_000
 SEED = pa.SEED
 # method: (label, test scores, fold-0 scores). Fold-0 scores of the baselines are computed here.
-# The f2 and f3 names are the ones we expect; a judge without training has no fold-0 file.
+# A judge without training has no fold-0 file.
 METHODS = {
     "length_lr": ("Length only + LR", "e8_checks_length_lr_{g}_test.jsonl", None),
     "artifacts_lr": ("12 surface features + LR", "d3_baselines_artifacts_lr_{g}_test.jsonl", None),
@@ -49,8 +49,8 @@ METHODS = {
     "dictabert": ("DictaBERT, fine-tuned", f"f1_dictabert_{{g}}_test_seed{SEED}.jsonl",
                   f"f1_dictabert_{{g}}_fold0_seed{SEED}.jsonl"),
     "dpo": ("Qwen, DPO-like training", DPO / "{g}_final_scores.jsonl", DPO / "{g}_lr1e-05_ep3_fold0_scores.jsonl"),
-    "llm_zero_shot": ("Gemini judge, zero-shot", "f3_gemini_zero_shot_{g}_test.jsonl", None),
-    "llm_few_shot": ("Gemini judge, few-shot", "f3_gemini_few_shot_{g}_test.jsonl", None),
+    "llm_zero_shot": ("Gemini judge, zero-shot", "f3_judge_zero_shot_{g}_test.jsonl", None),
+    "llm_few_shot": ("Gemini judge, few-shot", "f3_judge_few_shot_{g}_test.jsonl", None),
 }
 TRAINED_HERE = ("length_lr", "artifacts_lr", "tfidf_char_lr", "tfidf_word_lr")
 
