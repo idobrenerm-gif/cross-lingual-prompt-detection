@@ -7,7 +7,7 @@ Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 
 ## Open
 
-- [2026-12-30, Oren] f3: is one Gemini model at one effort level (`gemini-helium-medium`) enough for the final, or add a stronger one (e.g. Gemini Carbon) as a robustness check? Any added model must be reported next to this one, not instead of it. — owner: Ido + Oren
+- [2026-12-30, Oren] f3: is one Gemini model at one effort level (`gemini-helium-medium`) enough for the final, or add a stronger one (e.g. Gemini Carbon) as a robustness check? Any added model must be reported next to this one, not instead of it. — owner: Ido + Oren Update 2026-12-30 (Oren): Oren is running `gemini-4-neon-medium` as the one extra model, rules in `docs/PROGRESS.md`; Ido to confirm that it goes into the final.
 - [2026-12-30, Ido] Suggestions by Claude after f11, not decided: limit f6 to instruction placement (no Russian), and limit f5 to scoring the f4 models on the other generator. (The f3 quota point is settled, D-049.) — owner: Ido + Oren
 - [2026-12-26, Ido] Left over from the new direction (points (a) to (c) are decided in D-048):
   - (d) Two core rows of the interim plan slide are not on the board and their dates have passed: new answers for the confirmation set (2026-12-20, scored by 2027-01-02) and the translation control (2026-12-24). Keep, reschedule or drop? Without the control, "cross-lingual prompt" stays confounded with "translated prompt" and must be stated as a limitation.
