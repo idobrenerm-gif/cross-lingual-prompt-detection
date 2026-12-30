@@ -101,8 +101,8 @@ Status: `todo` / `done`.
 | f1 | done | Ido | 2026-12-29 | Models and experiments | Close DictaBERT as a comparison model (3 seeds) |
 | f2 | done | Ido | 2026-12-31 | Models and experiments | Train Qwen with DPO-like training (LoRA) |
 | f3 | done | Oren | 2026-12-29 | Models and experiments | Test Gemini as an LLM judge without training |
-| f4 | todo | Ido | 2027-01-01 | Models and experiments | DPO model: joint vs per generator, with a score per generator |
-| f5 | todo | Ido | 2027-01-02 | Models and experiments | Test transfer across generator models |
+| f4 | done | Ido | 2027-01-01 | Models and experiments | DPO model: joint vs per generator, with a score per generator |
+| f5 | done | Ido | 2027-01-02 | Models and experiments | Test transfer across generator models |
 | f6 | todo | Oren | 2027-01-02 | Models and experiments | Variations: instruction placement, another source language |
 | f7 | done | Ido | 2027-01-04 | Models and experiments | Statistical tests and a detectability score per model |
 | f8 | todo | Oren | 2027-01-03 | Models and experiments | Error analysis by task type |

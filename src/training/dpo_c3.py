@@ -14,6 +14,9 @@ settings that way (D-041), then run once with `--final` (all of train, scored on
 
     python -m src.training.dpo_c3 --generator nemotron --limit 50            # small trial
     python -m src.training.dpo_c3 --generator nemotron --out results/metrics/f2_dpo_nemotron
+
+f4 and f5 use `--score-both` (the held-out answers of both generators are scored, whichever
+generator the model was trained on) and `--save-adapter` (the f2 models were not kept).
 """
 from __future__ import annotations
 
@@ -98,24 +101,35 @@ def main() -> int:
     ap.add_argument("--batch-size", type=int, default=2)
     ap.add_argument("--seed", type=int, default=pa.SEED)
     ap.add_argument("--final", action="store_true", help="train on all of train and score the test set")
+    ap.add_argument("--score-both", action="store_true", help="score the held-out answers of both generators")
+    ap.add_argument("--save-adapter", type=Path, help="folder for the trained LoRA adapter")
     ap.add_argument("--out", type=Path, help="output prefix (.json, and _scores.jsonl per answer)")
     args = ap.parse_args()
 
-    train = split_by_generator(load(C3 / "train.jsonl"))[args.generator]
+    score_on = "joint" if args.score_both else args.generator
+    by_gen = split_by_generator(load(C3 / "train.jsonl"))
+    train = by_gen[args.generator]
     if args.final:
-        held = split_by_generator(load(C3 / "test.jsonl"))[args.generator]
+        held = split_by_generator(load(C3 / "test.jsonl"))[score_on]
     else:
-        held = [r for r in train if r["fold"] == HELD_OUT_FOLD]
+        held = [r for r in by_gen[score_on] if r["fold"] == HELD_OUT_FOLD]
         train = [r for r in train if r["fold"] != HELD_OUT_FOLD]
     train, held = (limit_prompts(x, args.limit, args.seed) for x in (train, held))
 
     model, tokenizer, seconds, steps = train_model(make_pairs(train), args)
-    report = {"model": MODEL, "settings": {k: v for k, v in vars(args).items() if k != "out"},
+    if args.save_adapter:
+        model.save_pretrained(args.save_adapter)
+    report = {"model": MODEL, "settings": {k: v for k, v in vars(args).items() if k not in ("out", "save_adapter")},
               "train_seconds": round(seconds), "steps": steps}
     start = time.time()
     scores = dpo_scores(held, model, tokenizer)
     report["score_seconds"] = round(time.time() - start)
-    report["test" if args.final else "held_out_fold"] = summary(held, scores)
+    split = "test" if args.final else "held_out_fold"
+    report[split] = summary(held, scores)
+    if args.score_both:
+        for g in sorted({r["generator"] for r in held}):
+            idx = [i for i, r in enumerate(held) if r["generator"] == g]
+            report[f"{split}_{g}"] = summary([held[i] for i in idx], scores[idx])
     seen = limit_prompts(train, 50, args.seed)  # did it learn anything at all?
     report["seen_in_training"] = summary(seen, dpo_scores(seen, model, tokenizer))
     print(json.dumps(report, indent=1))
