@@ -37,3 +37,71 @@ try to perform error analysis, what tasks, prompts make detectability
 possible
 
 Write me back if you have any questions
+
+---
+
+# Feedback after the interim presentation (2026-12-16)
+
+These are the lecturer's suggestions, not a replacement for the specification above. Added by Ido on 2026-12-26.
+
+**Said during the presentation** (as summarized in Ido's email to the lecturer the same day, not verbatim): move away from BERT, since it focuses on a text's meaning rather than its wording, and look into perplexity instead.
+
+**Email from Dr. Apartsin to Ido, 2026-12-16** (thread "Perplexity material following our interim presentation"; verbatim, only the signature and quoted message are left out, and code fences were added):
+
+1. You can compute the "probability" of each sentence given the model: perplexity
+It could be that Hebrew-prompted and English-prompted have different perplexity values
+
+```python
+import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+name = "Qwen/Qwen2.5-0.5B"
+
+tokenizer = AutoTokenizer.from_pretrained(name)
+model = AutoModelForCausalLM.from_pretrained(
+    name, device_map="auto"
+).eval()
+
+@torch.inference_mode()
+def perplexity(sentence):
+    inputs = tokenizer(
+        sentence, return_tensors="pt"
+    ).to(model.device)
+
+    loss = model(**inputs, labels=inputs.input_ids).loss
+    return loss.exp().item()
+
+print(perplexity("The cat is sitting on the mat."))
+```
+
+2. You actually could train a model to produce different probabilities using DPO-like training
+
+```python
+from datasets import Dataset
+from trl import DPOTrainer, DPOConfig
+from peft import LoraConfig
+
+dataset = Dataset.from_dict({
+    "chosen": positive_sentences,
+    "rejected": negative_sentences
+})
+
+trainer = DPOTrainer(
+    model="Qwen/Qwen2.5-0.5B",
+    train_dataset=dataset,
+    args=DPOConfig(
+        output_dir="./qwen-dpo",
+        learning_rate=1e-5,
+        num_train_epochs=3,
+        per_device_train_batch_size=2
+    ),
+    peft_config=LoraConfig(
+        r=16,
+        target_modules="all-linear",
+        task_type="CAUSAL_LM"
+    )
+)
+
+trainer.train()
+trainer.save_model("./qwen-dpo")
+```

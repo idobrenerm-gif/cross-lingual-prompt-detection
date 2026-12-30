@@ -8,7 +8,7 @@ Every check below comes from the lecturer's guides (https://www.apartsin.com/tea
 | Milestone | Date |
 |---|---|
 | Proposal presentation | 2026-11-11 |
-| Interim presentation | 2026-12-09 |
+| Interim presentation | 2026-12-16 |
 | Final presentation | 2027-01-13 |
 | GitHub submission | 2027-01-27 |
 
@@ -20,9 +20,9 @@ Every check below comes from the lecturer's guides (https://www.apartsin.com/tea
 | Pilot | 2026-11-29 to 2026-12-02 | interim |
 | Building the dataset | 2026-12-02 to 2026-12-05 | interim |
 | Analysis and first models | 2026-12-04 to 2026-12-07 | interim |
-| Interim presentation | 2026-12-04 to 2026-12-11 | interim |
-| Models and experiments | 2026-12-10 to 2026-12-31 | final |
-| Final presentation | 2027-01-01 to 2027-01-13 | final |
+| Interim presentation | 2026-12-04 to 2026-12-27 | interim |
+| Models and experiments | 2026-12-10 to 2027-01-05 | final |
+| Final presentation | 2027-01-06 to 2027-01-13 | final |
 | Repository submission | 2027-01-14 to 2027-01-27 | repo |
 
 ## What the lecturer checks
@@ -45,9 +45,10 @@ Every check below comes from the lecturer's guides (https://www.apartsin.com/tea
 | final | Clear final project definition | Slides 1-2: definition, achievements, novelty |
 | final | Achievements vs future work, and novelty | Slides 1-2: definition, achievements, novelty |
 | final | Reproducible methodology incl. failed attempts | Slides 3-4: methodology and results; Check the result is not trivial; repeat runs |
-| final | At least 3 methods incl. fine-tuned and zero/few-shot | Fully train DictaBERT; Train AlephBERT and a LoRA model; Test GPT and Claude as judges without training |
+| final | At least 3 methods incl. fine-tuned and zero/few-shot | Compute perplexity per answer and test whether it separates E from H; Close DictaBERT as a comparison model (3 seeds); Train Qwen with DPO-like training (LoRA); Test Gemini as an LLM judge without training |
+| final | Lecturer's interim feedback: perplexity and DPO-like training | Compute perplexity per answer and test whether it separates E from H; Train Qwen with DPO-like training (LoRA) |
 | final | Detectability score per model with statistical tests | Statistical tests and a detectability score per model |
-| final | Joint vs per-model classifier, cross-model transfer | Compare one joint classifier vs one per model; Test transfer across generator models |
+| final | Joint vs per-model classifier, cross-model transfer | DPO model: joint vs per generator, with a score per generator; Test transfer across generator models |
 | final | Lecturer's variations: placement and another language | Variations: instruction placement, another source language |
 | final | Captioned graphs with best, baseline and variance | Final figures and tables; Freeze all results in files |
 | final | Conclusions, error analysis, next steps | Slide 5: conclusions; Error analysis by task type |
@@ -59,6 +60,8 @@ Every check below comes from the lecturer's guides (https://www.apartsin.com/tea
 | repo | No secrets, contributions, bot check | Set up API keys and prepare the repo for code; Final check: secrets, contributions, bot |
 
 ## Tasks
+
+Dates and tasks e8 to g4 follow the board as updated on 2026-12-26 after the lecturer's interim feedback. They are Ido's proposal and wait for Oren's confirmation (`docs/OPEN_QUESTIONS.md`, 2026-12-26).
 
 Status: `todo` / `done`.
 
@@ -93,22 +96,23 @@ Status: `todo` / `done`.
 | e5 | done | Ido | 2026-12-07 | Interim presentation | Build the plan slide |
 | e6 | done | Ido | 2026-12-08 | Interim presentation | Assemble the deck with a pipeline diagram |
 | e7 | done | Both | 2026-12-08 | Interim presentation | Bot review and a timed rehearsal |
-| e8 | done | Both | 2026-12-09 | Interim presentation | Interim presentation (Zoom) |
-| e9 | todo | Oren | 2026-12-11 | Interim presentation | Fix after feedback and upload the deck |
-| f1 | todo | Ido | 2026-12-15 | Models and experiments | Fully train DictaBERT |
-| f2 | todo | Ido | 2026-12-18 | Models and experiments | Train AlephBERT and a LoRA model |
-| f3 | todo | Oren | 2026-12-18 | Models and experiments | Test Gemini as an LLM judge without training |
-| f4 | todo | Ido | 2026-12-20 | Models and experiments | Train one joint BERT judge and report a score per generator |
-| f5 | todo | Ido | 2026-12-22 | Models and experiments | Test transfer across generator models |
-| f6 | todo | Oren | 2026-12-24 | Models and experiments | Variations: instruction placement, another source language |
-| f7 | todo | Ido | 2026-12-28 | Models and experiments | Statistical tests and a detectability score per model |
-| f8 | todo | Oren | 2026-12-29 | Models and experiments | Error analysis by task type |
-| f9 | todo | Both | 2026-12-30 | Models and experiments | Check the result is not trivial; repeat runs |
-| f10 | todo | Both | 2026-12-31 | Models and experiments | Freeze all results in files |
-| g1 | todo | Oren | 2027-01-03 | Final presentation | Final figures and tables |
-| g2 | todo | Oren | 2027-01-05 | Final presentation | Slides 1-2: definition, achievements, novelty |
-| g3 | todo | Ido | 2027-01-06 | Final presentation | Slides 3-4: methodology and results |
-| g4 | todo | Both | 2027-01-07 | Final presentation | Slide 5: conclusions |
+| e8 | done | Both | 2026-12-16 | Interim presentation | Interim presentation (Zoom) |
+| e9 | todo | Oren | 2026-12-27 | Interim presentation | Fix after feedback and upload the deck |
+| f1 | todo | Ido | 2026-12-29 | Models and experiments | Close DictaBERT as a comparison model (3 seeds) |
+| f2 | todo | Ido | 2026-12-31 | Models and experiments | Train Qwen with DPO-like training (LoRA) |
+| f3 | todo | Oren | 2026-12-29 | Models and experiments | Test Gemini as an LLM judge without training |
+| f4 | todo | Ido | 2027-01-01 | Models and experiments | DPO model: joint vs per generator, with a score per generator |
+| f5 | todo | Ido | 2027-01-02 | Models and experiments | Test transfer across generator models |
+| f6 | todo | Oren | 2027-01-02 | Models and experiments | Variations: instruction placement, another source language |
+| f7 | todo | Ido | 2027-01-04 | Models and experiments | Statistical tests and a detectability score per model |
+| f8 | todo | Oren | 2027-01-03 | Models and experiments | Error analysis by task type |
+| f9 | todo | Both | 2027-01-04 | Models and experiments | Check the result is not trivial; repeat runs |
+| f10 | todo | Both | 2027-01-05 | Models and experiments | Freeze all results in files |
+| f11 | todo | Ido | 2026-12-28 | Models and experiments | Compute perplexity per answer and test whether it separates E from H |
+| g1 | todo | Oren | 2027-01-06 | Final presentation | Final figures and tables |
+| g2 | todo | Oren | 2027-01-07 | Final presentation | Slides 1-2: definition, achievements, novelty |
+| g3 | todo | Ido | 2027-01-08 | Final presentation | Slides 3-4: methodology and results |
+| g4 | todo | Both | 2027-01-08 | Final presentation | Slide 5: conclusions |
 | g5 | todo | Both | 2027-01-11 | Final presentation | Bot review and two timed rehearsals |
 | g6 | todo | Both | 2027-01-13 | Final presentation | Final presentation |
 | h1 | todo | Ido | 2027-01-16 | Repository submission | Organize folders and install files |

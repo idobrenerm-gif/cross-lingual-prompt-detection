@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-26 — Ido — Lecturer's interim feedback recorded, board and roadmap updated (with Claude)
+- The interim presentation took place on 2026-12-16 (e8 done). The lecturer's feedback and his email of the same day are in `docs/LECTURER_SPEC.md`: move from BERT to perplexity, and optionally train a model with DPO-like training.
+- The shared board was updated to a proposed plan: new task f11 (perplexity), f2 is now DPO-like training of Qwen2.5-0.5B, f1 is reduced to a comparison model, f4, f5 and f9 adapted, new dates for e9 to g4. `docs/ROADMAP.md` mirrors it.
+- Not agreed by both yet, so nothing was added to `docs/DECISIONS.md` and `docs/PROJECT.md` is unchanged. The points for Oren are in `docs/OPEN_QUESTIONS.md` (2026-12-26).
+- No code, data or results changed; perplexity and DPO have not been run.
+- Next: Oren confirms or changes the plan; then f11.
+
 ## 2026-12-16 — Ido — Repo cleanup for readers (with Claude)
 - `README.md` rewritten: presentations first, then interim results, a map of the repo and how to run.
 - `slides/` now holds one deck per milestone: `proposal.*` and `interim.*`. `interim.pptx` is new; its slide text matches `interim.html`, which is the revised deck (D-046) with the figures embedded. `interim.pdf` re-printed from it.
