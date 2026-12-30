@@ -1,0 +1,168 @@
+{
+ "settings": {
+  "model": "dicta-il/dictabert",
+  "epochs": 3,
+  "lr": 2e-05,
+  "batch_size": 16,
+  "max_length": 128
+ },
+ "seeds": [
+  20261202,
+  20261203,
+  20261204
+ ],
+ "results": {
+  "fold0": {
+   "nemotron": {
+    "runs": [
+     {
+      "auc": 0.614,
+      "ci95": [
+       0.58,
+       0.649
+      ],
+      "paired_accuracy": 0.677,
+      "n_answers": 480,
+      "n_prompts": 240
+     },
+     {
+      "auc": 0.603,
+      "ci95": [
+       0.572,
+       0.637
+      ],
+      "paired_accuracy": 0.673,
+      "n_answers": 480,
+      "n_prompts": 240
+     },
+     {
+      "auc": 0.611,
+      "ci95": [
+       0.578,
+       0.643
+      ],
+      "paired_accuracy": 0.681,
+      "n_answers": 480,
+      "n_prompts": 240
+     }
+    ],
+    "auc_mean": 0.609,
+    "auc_sd": 0.006,
+    "paired_accuracy_mean": 0.677
+   },
+   "gpt-5-mini": {
+    "runs": [
+     {
+      "auc": 0.535,
+      "ci95": [
+       0.507,
+       0.566
+      ],
+      "paired_accuracy": 0.588,
+      "n_answers": 480,
+      "n_prompts": 240
+     },
+     {
+      "auc": 0.536,
+      "ci95": [
+       0.507,
+       0.567
+      ],
+      "paired_accuracy": 0.554,
+      "n_answers": 480,
+      "n_prompts": 240
+     },
+     {
+      "auc": 0.519,
+      "ci95": [
+       0.489,
+       0.551
+      ],
+      "paired_accuracy": 0.567,
+      "n_answers": 480,
+      "n_prompts": 240
+     }
+    ],
+    "auc_mean": 0.53,
+    "auc_sd": 0.01,
+    "paired_accuracy_mean": 0.57
+   }
+  },
+  "test": {
+   "nemotron": {
+    "runs": [
+     {
+      "auc": 0.615,
+      "ci95": [
+       0.585,
+       0.645
+      ],
+      "paired_accuracy": 0.671,
+      "n_answers": 596,
+      "n_prompts": 298
+     },
+     {
+      "auc": 0.614,
+      "ci95": [
+       0.583,
+       0.645
+      ],
+      "paired_accuracy": 0.681,
+      "n_answers": 596,
+      "n_prompts": 298
+     },
+     {
+      "auc": 0.618,
+      "ci95": [
+       0.587,
+       0.648
+      ],
+      "paired_accuracy": 0.685,
+      "n_answers": 596,
+      "n_prompts": 298
+     }
+    ],
+    "auc_mean": 0.616,
+    "auc_sd": 0.002,
+    "paired_accuracy_mean": 0.679
+   },
+   "gpt-5-mini": {
+    "runs": [
+     {
+      "auc": 0.548,
+      "ci95": [
+       0.518,
+       0.579
+      ],
+      "paired_accuracy": 0.599,
+      "n_answers": 596,
+      "n_prompts": 298
+     },
+     {
+      "auc": 0.545,
+      "ci95": [
+       0.519,
+       0.572
+      ],
+      "paired_accuracy": 0.606,
+      "n_answers": 596,
+      "n_prompts": 298
+     },
+     {
+      "auc": 0.536,
+      "ci95": [
+       0.508,
+       0.564
+      ],
+      "paired_accuracy": 0.542,
+      "n_answers": 596,
+      "n_prompts": 298
+     }
+    ],
+    "auc_mean": 0.543,
+    "auc_sd": 0.006,
+    "paired_accuracy_mean": 0.582
+   }
+  }
+ }
+}

@@ -20,6 +20,14 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - After Holm correction no method is above chance on gpt-5-mini yet; no method beats the surface features on either generator.
 - Next: run again when f1, f2 and f3 arrive. The expected file names are in `METHODS` in the script.
 
+## 2026-12-30 — Oren — f1: DictaBERT with 3 seeds, results (with Claude)
+- Oren ran `notebooks/05_dictabert_f1_colab.ipynb` in his own Colab: all 12 runs finished, with the seeds, settings and code unchanged. Results: `results/metrics/f1_dictabert.md` and `.json`; a score per answer: `results/predictions/f1_dictabert_*` (12 files).
+- Test AUC, mean over 3 seeds (SD): gpt-5-mini 0.543 (0.006), Nemotron 0.616 (0.002). The single d4 run got 0.548 and 0.615; the first seed here is the d4 seed and gives the same scores.
+- Fold 0 of train, trained on folds 1-4: gpt-5-mini 0.530 (0.010), Nemotron 0.609 (0.006). These are the numbers to compare with f2.
+- The SD covers the training seed only. The bootstrap interval over prompts is much wider, about ±0.03 for each run. On gpt-5-mini the fold 0 interval of one of the 3 seeds includes 0.5 (0.519 [0.489, 0.551]).
+- Checked: sample ids and labels in the 12 prediction files match the c3 data, and the AUCs recomputed from them match the report.
+- Next: Ido compares f2 with DictaBERT on fold 0 and reruns f7 with these files.
+
 ## 2026-12-30 — Ido — f1: DictaBERT 3-seed script and Colab notebook (with Claude)
 - New `src/training/bert_seeds.py`, `tests/test_bert_seeds.py` and `notebooks/05_dictabert_f1_colab.ipynb`, branch `ido/f1-dictabert-seeds` (on top of `ido/f2-dpo`).
 - d4 settings, 3 seeds per generator, reported as mean and SD. Scored on test (as in d4) and on fold 0 of train, so f2 can be compared with DictaBERT before the test set is used.
