@@ -4,6 +4,15 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-30 — Ido — f2: DPO-like training script and a 50-pair trial (with Claude)
+- New `src/training/dpo_c3.py` and `tests/test_dpo_c3.py`, branch `ido/f2-dpo` (on top of `ido/f11-perplexity`). New packages `trl` and `peft`; installing them moved `transformers` from 5.25.0 to 5.27.1.
+- E is "chosen", H is "rejected". Every answer gets the same fixed prefix, because without a prompt trl uses the words both answers share at the start. Score = log-probability in the trained model minus the original model.
+- By default the script trains on folds 1-4 of train and scores fold 0; the test set is read only with `--final`.
+- Trial on Nemotron, 50 train pairs, the lecturer's settings (LoRA r=16, learning rate 1e-5, 3 epochs, batch 2): AUC 0.999 on the pairs it was trained on, 0.528 [0.438, 0.616] on 50 unseen prompts. The pipeline works and the model memorises a small set; the trial is too small to say anything about the signal. The test set was not used.
+- Time on Ido's Mac (M5, 16 GB): about 1.7 s per step, so roughly 40 to 50 minutes per generator.
+- New `notebooks/04_dpo_f2_colab.ipynb`: trains on folds 1-4 (952 pairs) and scores fold 0 for each generator, results in `results/experiment_logs/f2_dpo/`. Its cells were checked locally with a stand-in model; it has not run on Colab yet.
+- Next: Ido runs the notebook, then choose the settings on fold 0 and run `--final` once.
+
 ## 2026-12-30 — Ido — f11: perplexity with untrained Qwen2.5-0.5B (with Claude)
 - New `src/evaluation/perplexity.py` and `tests/test_perplexity.py`, branch `ido/f11-perplexity`. Results: `results/metrics/f11_perplexity.md`; a score per answer: `results/predictions/f11_perplexity_scores.jsonl` (5,960 answers).
 - Scores agree with the lecturer's one-by-one code on 40 random answers (loss differs by less than 0.0001).

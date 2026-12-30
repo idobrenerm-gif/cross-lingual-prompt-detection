@@ -23,5 +23,9 @@ umap-learn
 torch
 transformers
 
+# DPO-like training with LoRA (f2)
+trl
+peft
+
 # Tests
 pytest
