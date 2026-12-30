@@ -98,13 +98,13 @@ Status: `todo` / `done`.
 | e7 | done | Both | 2026-12-08 | Interim presentation | Bot review and a timed rehearsal |
 | e8 | done | Both | 2026-12-16 | Interim presentation | Interim presentation (Zoom) |
 | e9 | done | Oren | 2026-12-27 | Interim presentation | Fix after feedback and upload the deck |
-| f1 | todo | Ido | 2026-12-29 | Models and experiments | Close DictaBERT as a comparison model (3 seeds) |
-| f2 | todo | Ido | 2026-12-31 | Models and experiments | Train Qwen with DPO-like training (LoRA) |
-| f3 | todo | Oren | 2026-12-29 | Models and experiments | Test Gemini as an LLM judge without training |
+| f1 | done | Ido | 2026-12-29 | Models and experiments | Close DictaBERT as a comparison model (3 seeds) |
+| f2 | done | Ido | 2026-12-31 | Models and experiments | Train Qwen with DPO-like training (LoRA) |
+| f3 | done | Oren | 2026-12-29 | Models and experiments | Test Gemini as an LLM judge without training |
 | f4 | todo | Ido | 2027-01-01 | Models and experiments | DPO model: joint vs per generator, with a score per generator |
 | f5 | todo | Ido | 2027-01-02 | Models and experiments | Test transfer across generator models |
 | f6 | todo | Oren | 2027-01-02 | Models and experiments | Variations: instruction placement, another source language |
-| f7 | todo | Ido | 2027-01-04 | Models and experiments | Statistical tests and a detectability score per model |
+| f7 | done | Ido | 2027-01-04 | Models and experiments | Statistical tests and a detectability score per model |
 | f8 | todo | Oren | 2027-01-03 | Models and experiments | Error analysis by task type |
 | f9 | todo | Both | 2027-01-04 | Models and experiments | Check the result is not trivial; repeat runs |
 | f10 | todo | Both | 2027-01-05 | Models and experiments | Freeze all results in files |
