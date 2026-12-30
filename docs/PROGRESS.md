@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-30 — Ido — f7: statistics and detectability score, code ready before the final results (with Claude)
+- New `src/evaluation/detectability.py` and `tests/test_detectability.py`, branch `ido/f7-statistics` (on top of `ido/f1-dictabert-seeds`). Provisional results: `results/metrics/f7_detectability.md`, figure `visuals/result_figures/f7_auc_by_method.png`.
+- Rules fixed before the f1, f2 and f3 results: the score of a generator is the test AUC of one method, the same for both generators, chosen by mean AUC on fold 0 of train. Bootstrap over prompts against chance and against the surface features, exact McNemar per prompt, Holm correction.
+- Provisional, without DictaBERT, DPO and Gemini: the chosen method is the 12 surface features, with scores 0.534 [0.506, 0.562] (gpt-5-mini) and 0.609 [0.581, 0.638] (Nemotron). Nemotron is easier to detect: +0.075 [+0.035, +0.116].
+- After Holm correction no method is above chance on gpt-5-mini yet; no method beats the surface features on either generator.
+- Next: run again when f1, f2 and f3 arrive. The expected file names are in `METHODS` in the script.
+
 ## 2026-12-30 — Ido — f1: DictaBERT 3-seed script and Colab notebook (with Claude)
 - New `src/training/bert_seeds.py`, `tests/test_bert_seeds.py` and `notebooks/05_dictabert_f1_colab.ipynb`, branch `ido/f1-dictabert-seeds` (on top of `ido/f2-dpo`).
 - d4 settings, 3 seeds per generator, reported as mean and SD. Scored on test (as in d4) and on fold 0 of train, so f2 can be compared with DictaBERT before the test set is used.

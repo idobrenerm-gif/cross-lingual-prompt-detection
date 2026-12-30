@@ -7,6 +7,7 @@ Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 
 ## Open
 
+- [2026-12-30, Ido] f7, for Oren to confirm: (a) the detectability score as defined in `src/evaluation/detectability.py` (one method for both generators, chosen on fold 0 of train); (b) for f3, sample whole prompts, so that both answers to a prompt are judged, and save `results/predictions/f3_gemini_zero_shot_{generator}_test.jsonl` and `f3_gemini_few_shot_{generator}_test.jsonl` with `sample_id` and `score_en_suffix` (higher = more likely English prompt; a graded score is better than yes/no). — owner: Oren
 - [2026-12-30, Ido] Suggestions by Claude after f11, not decided: limit f6 to instruction placement (no Russian), and limit f5 to scoring the f4 models on the other generator. Also to settle for f3: the free Gemini tier (20 requests per day, see 2026-12-01 below) is too small for 300 answers in two settings. — owner: Ido + Oren
 - [2026-12-26, Ido] Left over from the new direction (points (a) to (c) are decided in D-048):
   - (d) Two core rows of the interim plan slide are not on the board and their dates have passed: new answers for the confirmation set (2026-12-20, scored by 2027-01-02) and the translation control (2026-12-24). Keep, reschedule or drop? Without the control, "cross-lingual prompt" stays confounded with "translated prompt" and must be stated as a limitation.
