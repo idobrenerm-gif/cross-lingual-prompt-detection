@@ -394,3 +394,13 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 - Why: the c3 test set has already been scored by 9 methods and used for the error analysis, so a new claim needs answers that no choice has seen.
 - Not covered: which detectors are scored and what counts as success (f15), and the translation control.
 - Numbering: D-049 and D-050 are on `main` and not yet on this branch.
+
+## D-052 — Improve the prompt-aware detector before the test set is used
+- Date: 2026-12-30
+- By: both (stated by Ido on 2026-12-30, who said that Oren approves; options proposed by Ido's Claude)
+- Status: Active
+- Decision:
+  - Three attempts to improve f12, one after the other: a stronger language model for the likelihood ratio (f16), token-level likelihood features (f17), and DictaBERT fine-tuned on the prompt and the answer together (f18).
+  - All work and all choices use the c3 train part only. Every attempt is reported, including those that do not help.
+  - After f18 one version is chosen and frozen. Then f12 and f13 are closed with a single run on the test set, and the frozen version goes to f15.
+- Why: a better result is the main goal, and f12 uses a small untrained model and only the total and the mean per answer. The more versions are tried, the more optimistic the train numbers get, so the test set stays closed and the confirmation set (D-051) is the final check.

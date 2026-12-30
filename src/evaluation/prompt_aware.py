@@ -78,16 +78,20 @@ def conditional_logprobs(pairs: list[tuple[str, str]], tokenizer, model, batch_s
     return out
 
 
-def cached_llr(rows: list[dict], path: Path) -> np.ndarray:
+def load_default():
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+    model = AutoModelForCausalLM.from_pretrained(px.MODEL, dtype=torch.float32).to(device).eval()
+    return AutoTokenizer.from_pretrained(px.MODEL), model
+
+
+def cached_llr(rows: list[dict], path: Path, load_model=load_default) -> np.ndarray:
     """[total, per token] log-likelihood ratio (English minus Hebrew prompt) per answer."""
     if not path.exists():
-        import torch
-        from transformers import AutoModelForCausalLM, AutoTokenizer
-
         sent = {(r["prompt_id"], r["condition"]): r["prompt_text"] for r in rows}
-        device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
-        tokenizer = AutoTokenizer.from_pretrained(px.MODEL)
-        model = AutoModelForCausalLM.from_pretrained(px.MODEL, dtype=torch.float32).to(device).eval()
+        tokenizer, model = load_model()
         pairs = [(sent[(r["prompt_id"], c)], r["response"]) for c in (pa.POSITIVE, pa.NEGATIVE) for r in rows]
         result = conditional_logprobs(pairs, tokenizer, model)
         with path.open("w", encoding="utf-8") as f:
@@ -126,13 +130,14 @@ def swap_within_prompts(rows: list[dict], y: np.ndarray, rng: np.random.Generato
     return np.array([1 - v if flip[r["prompt_id"]] else v for r, v in zip(rows, y)])
 
 
-def analyse(rows: list[dict], blocks: dict[str, np.ndarray]) -> tuple[dict, dict]:
-    """Report and out-of-fold scores for the answers of one generator."""
+def analyse(rows: list[dict], blocks: dict[str, np.ndarray], sets: dict = SETS,
+            base: str = "surface") -> tuple[dict, dict]:
+    """Report and out-of-fold scores for the answers of one generator. `base` is the first of `sets`."""
     y, folds = labels(rows), np.array([r["fold"] for r in rows])
     ids = [r["sample_id"] for r in rows]
     lengths = d.by_prompt(rows, {r["sample_id"]: len(r["response"]) for r in rows})
     report, scores = {}, {}
-    for name, parts in SETS.items():
+    for name, parts in sets.items():
         x, tune = np.hstack([blocks[p] for p in parts]), "e5" in parts
         s = scores[name] = oof_scores(x, y, folds, tune)
         pairs = d.by_prompt(rows, dict(zip(ids, s)))
@@ -148,9 +153,8 @@ def analyse(rows: list[dict], blocks: dict[str, np.ndarray]) -> tuple[dict, dict
                         "matched": {"auc": matched, "ci95": matched_ci},
                         "shuffled": {"mean": float(np.mean(null)), "min": min(null), "max": max(null)},
                         "by_task_type": by_task(rows, s)}
-        if name != "surface":
-            base = d.by_prompt(rows, dict(zip(ids, scores["surface"])))
-            report[name]["vs_surface"] = d.difference(pairs, base)
+        if name != base:
+            report[name][f"vs_{base}"] = d.difference(pairs, d.by_prompt(rows, dict(zip(ids, scores[base]))))
         print(f"{rows[0]['generator']} {name}: {auc:.3f}", flush=True)
     return report, scores
 

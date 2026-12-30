@@ -4,12 +4,19 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
-## 2026-12-30 — Ido — f6: placement variation ready, nothing generated yet (with Claude)
+## 2026-12-30 — Ido — f16: code and notebook for stronger language models, not run yet (with Claude)
+- First of the three improvements of D-052. New `src/evaluation/llr_models.py`, `tests/test_llr_models.py` and `notebooks/08_llr_models_f16_colab.ipynb`. **No result yet: none of the three models has been run.**
+- Models, fixed before the run: Qwen2.5-7B, DictaLM 2.0 (7B, Hebrew) and DictaLM 3.0 1.7B (Hebrew). The two 7B models run in 8 bits to fit a T4. Candidates, the rule that picks one and the tests are in the docstring of `llr_models.py`. Train only.
+- `prompt_aware.py`: `cached_llr` takes any model and `analyse` any feature sets. `perplexity.answer_losses` now stops on a non-finite loss.
+- Checked: the f12 AUCs are unchanged; scoring 3 prompts again with Qwen2.5-0.5B gives the saved values; the comparison ran end to end on made-up scores, which were not kept; the tokenizers of the three models split every train answer the same way after both prompts. Not checked: 8-bit loading and the notebook itself, which need a GPU.
+- Next: push the branch (the notebook clones it), Ido runs the notebook once on Colab and unzips the result, then `python -m src.evaluation.llr_models --out results/metrics/f16_llr_models`.
+
+## 2026-12-30 — Ido — f6: placement variation ready, generation queued (with Claude)
 - New `configs/prompt_template_start.yaml`: "Answer in Hebrew." / "ענה בעברית." comes before the prompt instead of at the end, in both conditions; the wording and the length instruction do not change. No change to `src/data/generate.py` (it already takes `--template`); a test checks that only the place differs.
-- `data/processed/f6_inputs.jsonl`: the 298 c3 test prompts, so each answer can be compared with the c2 answer to the same prompt. 596 answers per generator. Proposed by Claude, to be confirmed by Ido before generation. No detector or setting may be chosen from these answers.
+- `data/processed/f6_inputs.jsonl`: the 298 c3 test prompts, so each answer can be compared with the c2 answer to the same prompt. 596 answers per generator. Proposed by Claude, approved by Ido the same day. No detector or setting may be chosen from these answers.
 - Checked: dry run and tests; the settings hashes of the main setup are unchanged, so the running f14 generation is not affected.
 - Russian is not prepared: still an open question (`docs/OPEN_QUESTIONS.md`).
-- Next: after the f14 generation ends (both use the same NVIDIA limit) and Ido approves:
+- Generation is queued on Ido's Mac: for each generator it starts when f14 ends there (both use the same NVIDIA limit). Command:
   `python -m src.data.generate run --inputs data/processed/f6_inputs.jsonl --run-name f6_start --template configs/prompt_template_start.yaml`
 
 ## 2026-12-30 — Ido — f14: confirmation set translated, generation running (with Claude)
