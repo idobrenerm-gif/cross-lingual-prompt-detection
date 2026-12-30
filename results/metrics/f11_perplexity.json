@@ -1,0 +1,910 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B",
+ "results": {
+  "gpt-5-mini": {
+   "direction": "E lower",
+   "train": {
+    "median_ppl_E": 99.47352217924261,
+    "median_ppl_H": 101.7700137182061,
+    "paired": {
+     "mean": -0.020640453859060406,
+     "ci95": [
+      -0.05302648613674496,
+      0.012838162206375818
+     ],
+     "share_e_higher": 0.4848993288590604,
+     "p": 0.11863095147982972
+    },
+    "auc": {
+     "auc": 0.508,
+     "ci95": [
+      0.495,
+      0.52
+     ],
+     "paired_accuracy": 0.513,
+     "n_answers": 2384,
+     "n_prompts": 1192
+    },
+    "spearman_length": -0.06480369107285301
+   },
+   "test": {
+    "median_ppl_E": 106.78783334007899,
+    "median_ppl_H": 108.0993811676292,
+    "paired": {
+     "mean": -0.06787691946308726,
+     "ci95": [
+      -0.128983330033557,
+      -0.0077891555369127355
+     ],
+     "share_e_higher": 0.4463087248322148,
+     "p": 0.00675623734736561
+    },
+    "auc": {
+     "auc": 0.522,
+     "ci95": [
+      0.498,
+      0.547
+     ],
+     "paired_accuracy": 0.554,
+     "n_answers": 596,
+     "n_prompts": 298
+    },
+    "spearman_length": 0.024194404603831474,
+    "by_task_type": {
+     "brainstorm": {
+      "auc": 0.505,
+      "ci95": [
+       0.465,
+       0.542
+      ],
+      "paired_accuracy": 0.485,
+      "n_answers": 198,
+      "n_prompts": 99
+     },
+     "open_qa": {
+      "auc": 0.509,
+      "ci95": [
+       0.469,
+       0.549
+      ],
+      "paired_accuracy": 0.59,
+      "n_answers": 200,
+      "n_prompts": 100
+     },
+     "short_writing": {
+      "auc": 0.568,
+      "ci95": [
+       0.511,
+       0.623
+      ],
+      "paired_accuracy": 0.586,
+      "n_answers": 198,
+      "n_prompts": 99
+     }
+    }
+   },
+   "vs": {
+    "artifacts_lr": {
+     "diff": -0.012,
+     "ci95": [
+      -0.048,
+      0.024
+     ],
+     "p": 0.538
+    },
+    "tfidf_char_lr": {
+     "diff": -0.02,
+     "ci95": [
+      -0.06,
+      0.022
+     ],
+     "p": 0.363
+    },
+    "tfidf_word_lr": {
+     "diff": 0.012,
+     "ci95": [
+      -0.031,
+      0.054
+     ],
+     "p": 0.569
+    },
+    "dictabert": {
+     "diff": -0.026,
+     "ci95": [
+      -0.067,
+      0.014
+     ],
+     "p": 0.202
+    },
+    "length_lr": {
+     "diff": 0.021,
+     "ci95": [
+      -0.01,
+      0.051
+     ],
+     "p": 0.204
+    }
+   }
+  },
+  "nemotron": {
+   "direction": "E higher",
+   "train": {
+    "median_ppl_E": 89.11293518696921,
+    "median_ppl_H": 85.52168760703107,
+    "paired": {
+     "mean": 0.039233390100671145,
+     "ci95": [
+      0.002994244945469796,
+      0.07834616763842282
+     ],
+     "share_e_higher": 0.5125838926174496,
+     "p": 0.07195694909059777
+    },
+    "auc": {
+     "auc": 0.516,
+     "ci95": [
+      0.502,
+      0.53
+     ],
+     "paired_accuracy": 0.516,
+     "n_answers": 2384,
+     "n_prompts": 1192
+    },
+    "spearman_length": -0.09329039960001474
+   },
+   "test": {
+    "median_ppl_E": 94.05432115625634,
+    "median_ppl_H": 86.84001345932478,
+    "paired": {
+     "mean": 0.10560888590604031,
+     "ci95": [
+      0.03376551174496647,
+      0.18024897307046983
+     ],
+     "share_e_higher": 0.5570469798657718,
+     "p": 0.010673174182577029
+    },
+    "auc": {
+     "auc": 0.533,
+     "ci95": [
+      0.505,
+      0.561
+     ],
+     "paired_accuracy": 0.56,
+     "n_answers": 596,
+     "n_prompts": 298
+    },
+    "spearman_length": -0.07821219346966041,
+    "by_task_type": {
+     "brainstorm": {
+      "auc": 0.562,
+      "ci95": [
+       0.504,
+       0.618
+      ],
+      "paired_accuracy": 0.5,
+      "n_answers": 198,
+      "n_prompts": 99
+     },
+     "open_qa": {
+      "auc": 0.533,
+      "ci95": [
+       0.486,
+       0.582
+      ],
+      "paired_accuracy": 0.615,
+      "n_answers": 200,
+      "n_prompts": 100
+     },
+     "short_writing": {
+      "auc": 0.501,
+      "ci95": [
+       0.442,
+       0.562
+      ],
+      "paired_accuracy": 0.566,
+      "n_answers": 198,
+      "n_prompts": 99
+     }
+    }
+   },
+   "vs": {
+    "artifacts_lr": {
+     "diff": -0.076,
+     "ci95": [
+      -0.112,
+      -0.043
+     ],
+     "p": 0.0
+    },
+    "tfidf_char_lr": {
+     "diff": -0.04,
+     "ci95": [
+      -0.08,
+      0.0
+     ],
+     "p": 0.051
+    },
+    "tfidf_word_lr": {
+     "diff": -0.013,
+     "ci95": [
+      -0.058,
+      0.031
+     ],
+     "p": 0.562
+    },
+    "dictabert": {
+     "diff": -0.082,
+     "ci95": [
+      -0.115,
+      -0.049
+     ],
+     "p": 0.0
+    },
+    "length_lr": {
+     "diff": -0.065,
+     "ci95": [
+      -0.099,
+      -0.034
+     ],
+     "p": 0.0
+    }
+   }
+  },
+  "joint": {
+   "direction": "E higher",
+   "train": {
+    "median_ppl_E": 94.01976254376537,
+    "median_ppl_H": 93.71127379596777,
+    "paired": {
+     "mean": 0.009296468120805371,
+     "ci95": [
+      -0.015615865866191275,
+      0.03625579831166106
+     ],
+     "share_e_higher": 0.4974832214765101,
+     "p": 0.6650064119725305
+    },
+    "auc": {
+     "auc": 0.504,
+     "ci95": [
+      0.494,
+      0.514
+     ],
+     "paired_accuracy": 0.501,
+     "n_answers": 4768,
+     "n_prompts": 1192
+    },
+    "spearman_length": -0.08536637041339962
+   },
+   "test": {
+    "median_ppl_E": 98.24545596895761,
+    "median_ppl_H": 97.57365219932741,
+    "paired": {
+     "mean": 0.01886598322147652,
+     "ci95": [
+      -0.03242150213926175,
+      0.06739963603187919
+     ],
+     "share_e_higher": 0.4563758389261745,
+     "p": 0.9365583090124106
+    },
+    "auc": {
+     "auc": 0.506,
+     "ci95": [
+      0.486,
+      0.525
+     ],
+     "paired_accuracy": 0.503,
+     "n_answers": 1192,
+     "n_prompts": 298
+    },
+    "spearman_length": -0.030564729146480483,
+    "by_task_type": {
+     "brainstorm": {
+      "auc": 0.53,
+      "ci95": [
+       0.498,
+       0.561
+      ],
+      "paired_accuracy": 0.508,
+      "n_answers": 396,
+      "n_prompts": 99
+     },
+     "open_qa": {
+      "auc": 0.513,
+      "ci95": [
+       0.479,
+       0.547
+      ],
+      "paired_accuracy": 0.512,
+      "n_answers": 400,
+      "n_prompts": 100
+     },
+     "short_writing": {
+      "auc": 0.469,
+      "ci95": [
+       0.429,
+       0.509
+      ],
+      "paired_accuracy": 0.49,
+      "n_answers": 396,
+      "n_prompts": 99
+     }
+    }
+   },
+   "vs": {
+    "artifacts_lr": {
+     "diff": -0.054,
+     "ci95": [
+      -0.077,
+      -0.031
+     ],
+     "p": 0.0
+    },
+    "tfidf_char_lr": {
+     "diff": -0.046,
+     "ci95": [
+      -0.075,
+      -0.019
+     ],
+     "p": 0.002
+    },
+    "tfidf_word_lr": {
+     "diff": -0.009,
+     "ci95": [
+      -0.041,
+      0.022
+     ],
+     "p": 0.619
+    },
+    "dictabert": {
+     "diff": -0.078,
+     "ci95": [
+      -0.104,
+      -0.053
+     ],
+     "p": 0.0
+    },
+    "length_lr": {
+     "diff": -0.046,
+     "ci95": [
+      -0.067,
+      -0.023
+     ],
+     "p": 0.0
+    }
+   }
+  }
+ },
+ "caliper_auc": [
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 5,
+   "model": "dictabert",
+   "share_of_pairs": 0.064,
+   "auc": 0.541,
+   "ci95": [
+    0.499,
+    0.581
+   ],
+   "minus_artifacts_lr": 0.026,
+   "diff_ci95_artifacts_lr": [
+    -0.026,
+    0.08
+   ],
+   "p_artifacts_lr": 0.342,
+   "minus_length_lr": 0.037,
+   "diff_ci95_length_lr": [
+    -0.006,
+    0.081
+   ],
+   "p_length_lr": 0.09
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 5,
+   "model": "perplexity",
+   "share_of_pairs": 0.064,
+   "auc": 0.536,
+   "ci95": [
+    0.497,
+    0.572
+   ],
+   "minus_artifacts_lr": 0.021,
+   "diff_ci95_artifacts_lr": [
+    -0.027,
+    0.07
+   ],
+   "p_artifacts_lr": 0.4,
+   "minus_length_lr": 0.032,
+   "diff_ci95_length_lr": [
+    -0.01,
+    0.075
+   ],
+   "p_length_lr": 0.123
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 5,
+   "model": "length_lr",
+   "share_of_pairs": 0.064,
+   "auc": 0.504,
+   "ci95": [
+    0.482,
+    0.524
+   ],
+   "minus_artifacts_lr": -0.011,
+   "diff_ci95_artifacts_lr": [
+    -0.053,
+    0.029
+   ],
+   "p_artifacts_lr": 0.587,
+   "minus_length_lr": null,
+   "diff_ci95_length_lr": null,
+   "p_length_lr": null
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 10,
+   "model": "dictabert",
+   "share_of_pairs": 0.122,
+   "auc": 0.544,
+   "ci95": [
+    0.507,
+    0.582
+   ],
+   "minus_artifacts_lr": 0.028,
+   "diff_ci95_artifacts_lr": [
+    -0.018,
+    0.077
+   ],
+   "p_artifacts_lr": 0.241,
+   "minus_length_lr": 0.039,
+   "diff_ci95_length_lr": [
+    0.002,
+    0.076
+   ],
+   "p_length_lr": 0.038
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 10,
+   "model": "perplexity",
+   "share_of_pairs": 0.122,
+   "auc": 0.532,
+   "ci95": [
+    0.498,
+    0.567
+   ],
+   "minus_artifacts_lr": 0.017,
+   "diff_ci95_artifacts_lr": [
+    -0.029,
+    0.063
+   ],
+   "p_artifacts_lr": 0.461,
+   "minus_length_lr": 0.027,
+   "diff_ci95_length_lr": [
+    -0.011,
+    0.064
+   ],
+   "p_length_lr": 0.141
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 10,
+   "model": "length_lr",
+   "share_of_pairs": 0.122,
+   "auc": 0.506,
+   "ci95": [
+    0.488,
+    0.521
+   ],
+   "minus_artifacts_lr": -0.01,
+   "diff_ci95_artifacts_lr": [
+    -0.047,
+    0.025
+   ],
+   "p_artifacts_lr": 0.559,
+   "minus_length_lr": null,
+   "diff_ci95_length_lr": null,
+   "p_length_lr": null
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 20,
+   "model": "dictabert",
+   "share_of_pairs": 0.235,
+   "auc": 0.548,
+   "ci95": [
+    0.513,
+    0.584
+   ],
+   "minus_artifacts_lr": 0.035,
+   "diff_ci95_artifacts_lr": [
+    -0.008,
+    0.08
+   ],
+   "p_artifacts_lr": 0.125,
+   "minus_length_lr": 0.039,
+   "diff_ci95_length_lr": [
+    0.005,
+    0.074
+   ],
+   "p_length_lr": 0.027
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 20,
+   "model": "perplexity",
+   "share_of_pairs": 0.235,
+   "auc": 0.53,
+   "ci95": [
+    0.498,
+    0.562
+   ],
+   "minus_artifacts_lr": 0.017,
+   "diff_ci95_artifacts_lr": [
+    -0.025,
+    0.058
+   ],
+   "p_artifacts_lr": 0.457,
+   "minus_length_lr": 0.021,
+   "diff_ci95_length_lr": [
+    -0.014,
+    0.054
+   ],
+   "p_length_lr": 0.208
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": 20,
+   "model": "length_lr",
+   "share_of_pairs": 0.235,
+   "auc": 0.509,
+   "ci95": [
+    0.494,
+    0.525
+   ],
+   "minus_artifacts_lr": -0.004,
+   "diff_ci95_artifacts_lr": [
+    -0.038,
+    0.03
+   ],
+   "p_artifacts_lr": 0.786,
+   "minus_length_lr": null,
+   "diff_ci95_length_lr": null,
+   "p_length_lr": null
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": "none",
+   "model": "dictabert",
+   "share_of_pairs": 1.0,
+   "auc": 0.548,
+   "ci95": [
+    0.519,
+    0.577
+   ],
+   "minus_artifacts_lr": 0.014,
+   "diff_ci95_artifacts_lr": [
+    -0.024,
+    0.053
+   ],
+   "p_artifacts_lr": 0.474,
+   "minus_length_lr": 0.047,
+   "diff_ci95_length_lr": [
+    0.009,
+    0.086
+   ],
+   "p_length_lr": 0.02
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": "none",
+   "model": "perplexity",
+   "share_of_pairs": 1.0,
+   "auc": 0.522,
+   "ci95": [
+    0.498,
+    0.546
+   ],
+   "minus_artifacts_lr": -0.012,
+   "diff_ci95_artifacts_lr": [
+    -0.046,
+    0.023
+   ],
+   "p_artifacts_lr": 0.538,
+   "minus_length_lr": 0.021,
+   "diff_ci95_length_lr": [
+    -0.01,
+    0.051
+   ],
+   "p_length_lr": 0.189
+  },
+  {
+   "generator": "gpt-5-mini",
+   "tolerance": "none",
+   "model": "length_lr",
+   "share_of_pairs": 1.0,
+   "auc": 0.501,
+   "ci95": [
+    0.475,
+    0.528
+   ],
+   "minus_artifacts_lr": -0.032,
+   "diff_ci95_artifacts_lr": [
+    -0.072,
+    0.006
+   ],
+   "p_artifacts_lr": 0.103,
+   "minus_length_lr": null,
+   "diff_ci95_length_lr": null,
+   "p_length_lr": null
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 5,
+   "model": "dictabert",
+   "share_of_pairs": 0.05,
+   "auc": 0.567,
+   "ci95": [
+    0.523,
+    0.607
+   ],
+   "minus_artifacts_lr": 0.013,
+   "diff_ci95_artifacts_lr": [
+    -0.035,
+    0.061
+   ],
+   "p_artifacts_lr": 0.643,
+   "minus_length_lr": 0.063,
+   "diff_ci95_length_lr": [
+    0.015,
+    0.109
+   ],
+   "p_length_lr": 0.013
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 5,
+   "model": "perplexity",
+   "share_of_pairs": 0.05,
+   "auc": 0.524,
+   "ci95": [
+    0.487,
+    0.564
+   ],
+   "minus_artifacts_lr": -0.029,
+   "diff_ci95_artifacts_lr": [
+    -0.08,
+    0.021
+   ],
+   "p_artifacts_lr": 0.245,
+   "minus_length_lr": 0.021,
+   "diff_ci95_length_lr": [
+    -0.023,
+    0.066
+   ],
+   "p_length_lr": 0.366
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 5,
+   "model": "length_lr",
+   "share_of_pairs": 0.05,
+   "auc": 0.503,
+   "ci95": [
+    0.479,
+    0.529
+   ],
+   "minus_artifacts_lr": -0.05,
+   "diff_ci95_artifacts_lr": [
+    -0.097,
+    -0.009
+   ],
+   "p_artifacts_lr": 0.02,
+   "minus_length_lr": null,
+   "diff_ci95_length_lr": null,
+   "p_length_lr": null
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 10,
+   "model": "dictabert",
+   "share_of_pairs": 0.096,
+   "auc": 0.566,
+   "ci95": [
+    0.527,
+    0.601
+   ],
+   "minus_artifacts_lr": 0.008,
+   "diff_ci95_artifacts_lr": [
+    -0.036,
+    0.051
+   ],
+   "p_artifacts_lr": 0.762,
+   "minus_length_lr": 0.058,
+   "diff_ci95_length_lr": [
+    0.016,
+    0.097
+   ],
+   "p_length_lr": 0.007
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 10,
+   "model": "perplexity",
+   "share_of_pairs": 0.096,
+   "auc": 0.528,
+   "ci95": [
+    0.494,
+    0.562
+   ],
+   "minus_artifacts_lr": -0.029,
+   "diff_ci95_artifacts_lr": [
+    -0.073,
+    0.017
+   ],
+   "p_artifacts_lr": 0.225,
+   "minus_length_lr": 0.02,
+   "diff_ci95_length_lr": [
+    -0.019,
+    0.058
+   ],
+   "p_length_lr": 0.324
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 10,
+   "model": "length_lr",
+   "share_of_pairs": 0.096,
+   "auc": 0.508,
+   "ci95": [
+    0.488,
+    0.528
+   ],
+   "minus_artifacts_lr": -0.049,
+   "diff_ci95_artifacts_lr": [
+    -0.087,
+    -0.014
+   ],
+   "p_artifacts_lr": 0.005,
+   "minus_length_lr": null,
+   "diff_ci95_length_lr": null,
+   "p_length_lr": null
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 20,
+   "model": "dictabert",
+   "share_of_pairs": 0.186,
+   "auc": 0.569,
+   "ci95": [
+    0.536,
+    0.601
+   ],
+   "minus_artifacts_lr": 0.011,
+   "diff_ci95_artifacts_lr": [
+    -0.029,
+    0.051
+   ],
+   "p_artifacts_lr": 0.61,
+   "minus_length_lr": 0.058,
+   "diff_ci95_length_lr": [
+    0.022,
+    0.093
+   ],
+   "p_length_lr": 0.003
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 20,
+   "model": "perplexity",
+   "share_of_pairs": 0.186,
+   "auc": 0.531,
+   "ci95": [
+    0.499,
+    0.563
+   ],
+   "minus_artifacts_lr": -0.027,
+   "diff_ci95_artifacts_lr": [
+    -0.068,
+    0.016
+   ],
+   "p_artifacts_lr": 0.234,
+   "minus_length_lr": 0.02,
+   "diff_ci95_length_lr": [
+    -0.016,
+    0.052
+   ],
+   "p_length_lr": 0.289
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": 20,
+   "model": "length_lr",
+   "share_of_pairs": 0.186,
+   "auc": 0.511,
+   "ci95": [
+    0.499,
+    0.524
+   ],
+   "minus_artifacts_lr": -0.046,
+   "diff_ci95_artifacts_lr": [
+    -0.079,
+    -0.015
+   ],
+   "p_artifacts_lr": 0.002,
+   "minus_length_lr": null,
+   "diff_ci95_length_lr": null,
+   "p_length_lr": null
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": "none",
+   "model": "dictabert",
+   "share_of_pairs": 1.0,
+   "auc": 0.615,
+   "ci95": [
+    0.585,
+    0.646
+   ],
+   "minus_artifacts_lr": 0.006,
+   "diff_ci95_artifacts_lr": [
+    -0.016,
+    0.028
+   ],
+   "p_artifacts_lr": 0.609,
+   "minus_length_lr": 0.017,
+   "diff_ci95_length_lr": [
+    -0.004,
+    0.037
+   ],
+   "p_length_lr": 0.107
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": "none",
+   "model": "perplexity",
+   "share_of_pairs": 1.0,
+   "auc": 0.533,
+   "ci95": [
+    0.502,
+    0.561
+   ],
+   "minus_artifacts_lr": -0.076,
+   "diff_ci95_artifacts_lr": [
+    -0.11,
+    -0.042
+   ],
+   "p_artifacts_lr": 0.0,
+   "minus_length_lr": -0.065,
+   "diff_ci95_length_lr": [
+    -0.1,
+    -0.033
+   ],
+   "p_length_lr": 0.0
+  },
+  {
+   "generator": "nemotron",
+   "tolerance": "none",
+   "model": "length_lr",
+   "share_of_pairs": 1.0,
+   "auc": 0.598,
+   "ci95": [
+    0.574,
+    0.622
+   ],
+   "minus_artifacts_lr": -0.011,
+   "diff_ci95_artifacts_lr": [
+    -0.026,
+    0.003
+   ],
+   "p_artifacts_lr": 0.111,
+   "minus_length_lr": null,
+   "diff_ci95_length_lr": null,
+   "p_length_lr": null
+  }
+ ]
+}

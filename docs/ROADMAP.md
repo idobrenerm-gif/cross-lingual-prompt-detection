@@ -61,7 +61,7 @@ Every check below comes from the lecturer's guides (https://www.apartsin.com/tea
 
 ## Tasks
 
-Dates and tasks e8 to g4 follow the board as updated on 2026-12-26 after the lecturer's interim feedback. They are Ido's proposal and wait for Oren's confirmation (`docs/OPEN_QUESTIONS.md`, 2026-12-26).
+Dates and tasks e8 to g4 follow the board as updated on 2026-12-26 after the lecturer's interim feedback. They were confirmed on 2026-12-30 (D-048).
 
 Status: `todo` / `done`.
 
@@ -97,7 +97,7 @@ Status: `todo` / `done`.
 | e6 | done | Ido | 2026-12-08 | Interim presentation | Assemble the deck with a pipeline diagram |
 | e7 | done | Both | 2026-12-08 | Interim presentation | Bot review and a timed rehearsal |
 | e8 | done | Both | 2026-12-16 | Interim presentation | Interim presentation (Zoom) |
-| e9 | todo | Oren | 2026-12-27 | Interim presentation | Fix after feedback and upload the deck |
+| e9 | done | Oren | 2026-12-27 | Interim presentation | Fix after feedback and upload the deck |
 | f1 | todo | Ido | 2026-12-29 | Models and experiments | Close DictaBERT as a comparison model (3 seeds) |
 | f2 | todo | Ido | 2026-12-31 | Models and experiments | Train Qwen with DPO-like training (LoRA) |
 | f3 | todo | Oren | 2026-12-29 | Models and experiments | Test Gemini as an LLM judge without training |
@@ -108,7 +108,7 @@ Status: `todo` / `done`.
 | f8 | todo | Oren | 2027-01-03 | Models and experiments | Error analysis by task type |
 | f9 | todo | Both | 2027-01-04 | Models and experiments | Check the result is not trivial; repeat runs |
 | f10 | todo | Both | 2027-01-05 | Models and experiments | Freeze all results in files |
-| f11 | todo | Ido | 2026-12-28 | Models and experiments | Compute perplexity per answer and test whether it separates E from H |
+| f11 | done | Ido | 2026-12-28 | Models and experiments | Compute perplexity per answer and test whether it separates E from H |
 | g1 | todo | Oren | 2027-01-06 | Final presentation | Final figures and tables |
 | g2 | todo | Oren | 2027-01-07 | Final presentation | Slides 1-2: definition, achievements, novelty |
 | g3 | todo | Ido | 2027-01-08 | Final presentation | Slides 3-4: methodology and results |

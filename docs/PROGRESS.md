@@ -4,6 +4,24 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-30 — Ido — f11: perplexity with untrained Qwen2.5-0.5B (with Claude)
+- New `src/evaluation/perplexity.py` and `tests/test_perplexity.py`, branch `ido/f11-perplexity`. Results: `results/metrics/f11_perplexity.md`; a score per answer: `results/predictions/f11_perplexity_scores.jsonl` (5,960 answers).
+- Scores agree with the lecturer's one-by-one code on 40 random answers (loss differs by less than 0.0001).
+- Test AUC: gpt-5-mini 0.522 [0.498, 0.547], Nemotron 0.533 [0.505, 0.561], joint 0.506 [0.486, 0.525]. Train AUC: 0.508, 0.516, 0.504. The direction was chosen on train.
+- The direction is opposite in the two generators (E lower in gpt-5-mini, E higher in Nemotron); on gpt-5-mini train the difference is not distinguishable from zero.
+- Nemotron: below DictaBERT by 0.082 and below the length baseline by 0.065. gpt-5-mini: no significant difference from any earlier model.
+- Length explains little: Spearman with length is between -0.09 and +0.02, and the length-matched test AUC (within 10 characters) is 0.532 and 0.528, with intervals that include 0.5.
+- `e8_checks.caliper_auc` now accepts any model's scores; its e8 results are unchanged.
+- Conclusions:
+  - Untrained perplexity is a weak score for one answer. It answers the lecturer's first suggestion and is the reference point for f2.
+  - The numbers do not show that BERT is unsuitable: DictaBERT still has the highest test AUC for both generators (0.548 / 0.615; one untuned seed). It does not significantly beat the 12 surface features either (+0.014 / +0.006), so a weak signal in the data is a more likely limit than the encoder.
+  - The opposite directions are a reason to train f2 per generator first and jointly only in f4.
+- Expectation for f2, written before running it: about DictaBERT level (0.55 / 0.61), since it learns from the same 1,192 prompt pairs per generator. A clear gain on gpt-5-mini would be the interesting result, because length does not help there. With 298 test prompts a gain of 0.02 to 0.03 cannot be shown.
+- Notes for f2: score an answer by log-probability in the trained model minus the original model; report the length-matched AUC, because Nemotron's H answers are longer; make all choices on train.
+- Exploratory, not pursued (D-047): summing DictaBERT scores over 20 test answers of one condition and a known generator gives AUC of about 0.73 (gpt-5-mini) and 0.91 (Nemotron; length alone 0.86). One-off simulation on test predictions, no script in the repo, not for the slides.
+- Decisions D-047 and D-048 recorded; `docs/PROJECT.md` updated. f11 is checked off on the board.
+- Next: f2, starting with a run on 50 train pairs (needs `trl` and `peft`).
+
 ## 2026-12-26 — Ido — Lecturer's interim feedback recorded, board and roadmap updated (with Claude)
 - The interim presentation took place on 2026-12-16 (e8 done). The lecturer's feedback and his email of the same day are in `docs/LECTURER_SPEC.md`: move from BERT to perplexity, and optionally train a model with DPO-like training.
 - The shared board was updated to a proposed plan: new task f11 (perplexity), f2 is now DPO-like training of Qwen2.5-0.5B, f1 is reduced to a comparison model, f4, f5 and f9 adapted, new dates for e9 to g4. `docs/ROADMAP.md` mirrors it.

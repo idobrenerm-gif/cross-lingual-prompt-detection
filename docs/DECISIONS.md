@@ -201,7 +201,7 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
 ## D-028 — One joint BERT judge for all generators
 - Date: 2026-12-01
 - By: both (stated by Ido for both on 2026-12-01)
-- Status: Active
+- Status: Superseded by D-048
 - Decision: The fine-tuned BERT judge is trained once, jointly on all generators (the lecturer's question 3.1). The per-generator detectability number is the joint judge's score on each generator's test subset. Training one judge per generator is not part of the plan; task f4 changes accordingly on the board.
 - Why: The lecturer asks for one of the two options, not a comparison; a joint judge needs less data per generator.
 
@@ -363,3 +363,23 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
   - The zero-shot / few-shot LLM judge (Gemini, D-030) is a core task: owner Oren, due 2026-12-24.
 - Why: slide 14 gave the status of hypotheses the deck never stated; the lecturer's final checks ask for a zero/few-shot method.
 - Not covered: f2 (AlephBERT, LoRA), f6 (variations), the Gemini quota and the board dates (`docs/OPEN_QUESTIONS.md`).
+
+## D-047 — The question is the effect of the prompt language, judged on a single answer
+- Date: 2026-12-30
+- By: both (stated by Ido on 2026-12-30, who said that he and Oren are aligned)
+- Status: Active
+- Decision:
+  - The project asks whether the language of the prompt leaves a detectable difference in one Hebrew answer. Influence operations are no longer the motivation.
+  - The unit stays a single answer. Detection from several answers together was considered after f11 and is not pursued.
+- Why: the research question is the difference caused by the prompt language, not finding who is behind a set of texts.
+
+## D-048 — Methods and dates after the interim feedback: perplexity and DPO-like training
+- Date: 2026-12-30
+- By: both (stated by Ido on 2026-12-30: he and Oren are aligned on everything)
+- Status: Active. Supersedes D-028; changes the DictaBERT tuning and freeze dates of D-045 and the f3 date of D-046
+- Decision: points (a) to (c) of the open question of 2026-12-26 are accepted:
+  - Perplexity with Qwen2.5-0.5B (f11, done) and DPO-like training of the same model with LoRA (f2), which replaces AlephBERT and the plain LoRA classifier. DictaBERT stays as a comparison model with 3 seeds and the current settings (f1).
+  - f4 compares joint and per-generator training of the DPO model.
+  - Results are frozen on 2027-01-05; the other dates are in `docs/ROADMAP.md`.
+- Why: the lecturer's feedback of 2026-12-16 (`docs/LECTURER_SPEC.md`).
+- Not covered: the confirmation set, the translation control and the split of the load (`docs/OPEN_QUESTIONS.md`).

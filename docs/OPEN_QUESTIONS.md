@@ -7,13 +7,11 @@ Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 
 ## Open
 
-- [2026-12-26, Ido] New direction after the lecturer's interim feedback (`docs/LECTURER_SPEC.md`, "Feedback after the interim presentation"). Proposed, not agreed yet; the board and `docs/ROADMAP.md` already show it. Oren to confirm or change:
-  - (a) Methods: add perplexity with Qwen2.5-0.5B (new task f11) and DPO-like training with LoRA (f2, replaces AlephBERT and the plain LoRA classifier). DictaBERT stays only as a comparison model, 3 seeds with the current settings, no wide tuning (f1; changes the tuning row of D-045).
-  - (b) f4 becomes joint vs per-generator training of the DPO model. D-028 (one joint BERT judge) would need to be superseded.
-  - (c) Dates: results frozen on 2027-01-05 instead of 2026-12-31 (D-045); LLM judge (f3) due 2026-12-29 instead of 2026-12-24 (D-046); the other dates are in `docs/ROADMAP.md`.
-  - (d) Two core rows of the interim plan slide are not on the board and their dates have passed: new answers for the confirmation set (2026-12-20, scored by 2027-01-02) and the translation control (2026-12-24). Keep, reschedule or drop?
-  - (e) Load: Ido has six tasks between 2026-12-28 and 2027-01-04. Move one to Oren?
-  — owner: Oren
+- [2026-12-30, Ido] Suggestions by Claude after f11, not decided: limit f6 to instruction placement (no Russian), and limit f5 to scoring the f4 models on the other generator. Also to settle for f3: the free Gemini tier (20 requests per day, see 2026-12-01 below) is too small for 300 answers in two settings. — owner: Ido + Oren
+- [2026-12-26, Ido] Left over from the new direction (points (a) to (c) are decided in D-048):
+  - (d) Two core rows of the interim plan slide are not on the board and their dates have passed: new answers for the confirmation set (2026-12-20, scored by 2027-01-02) and the translation control (2026-12-24). Keep, reschedule or drop? Without the control, "cross-lingual prompt" stays confounded with "translated prompt" and must be stated as a limitation.
+  - (e) Load: Ido has several tasks between 2026-12-29 and 2027-01-04. Move one to Oren?
+  — owner: Ido + Oren
 - [2026-12-16, Ido] Repo cleanup (`docs/PROGRESS.md`, same date): the v1 archive and the original interim deck were removed from `main`, which changes the earlier rule to keep both. They stay at commit `e122d3f`. OK with Oren? — owner: Oren
 - [2026-12-14, Ido] Plan slide vs the lecturer's final checks: slide 15 has "more judges; suffix placement; Russian" in the "if time, dropped first" row, but `docs/ROADMAP.md` ("What the lecturer checks", final) asks for at least 3 methods incl. fine-tuned and zero/few-shot, and for the lecturer's variations (placement, another source language); the updated proposal deck also planned an LLM judge with 3 + 3 examples. Move the zero/few-shot LLM judge (f3) to a core row and name the minimum method set for the final? What happens to f2 (AlephBERT, LoRA) and f6 (variations)? The dates in `docs/ROADMAP.md` (interim 2026-12-09, f1–f10) no longer match slide 15. — owner: Ido + Oren Update 2026-12-16 (Ido): the LLM judge (f3) is now a core row on slide 15, owner Oren, due 2026-12-24. Confirmed by Oren the same day (D-046). Still open: f2, f6, the Gemini quota, and the board dates.
 - [2026-12-14, Ido] Round-4 edits to the revised interim deck (`slides/interim/README.md`, by Claude): Oren to read them, above all (a) slide 3, where the "Planned" column was corrected against `slides/proposal.pptx` (data size 1,500 prompts and 9,000 answers, not 225; three generators incl. one open-weight; translator "one fixed LLM"), (b) the new sentence on slide 2 (AUC is a measure of the difference between conditions, not a per-answer tool), (c) whether slide 3 should also say that the translation audit shrank from the planned 60 pairs with two raters to 30 pairs with one. — owner: Oren
@@ -29,6 +27,8 @@ Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 
 ## Resolved
 
+- [2026-12-26, Ido] New direction after the interim feedback, points (a) methods, (b) f4 on the DPO model, (c) dates. — Resolved on 2026-12-30: accepted (D-048).
+- [2026-12-14, Ido] `docs/PROJECT.md` gives influence operations as the motivation (point (c) of "Before the presentation"). — Resolved on 2026-12-30: motivation changed (D-047).
 - [2026-12-16, Ido] Wording of the five hypotheses on slides 2 and 14. — owner: Oren — Resolved on 2026-12-16: approved (D-046).
 - [2026-12-14, Ido] The 30 new error labels on interim slide 13 were one pass by Claude; Ido and Oren to read them. — owner: Ido + Oren — Resolved on 2026-12-16: both read all 30 pairs together, 28 kept, E06 and E23 changed (`results/metrics/e8_error_groups.md`, "Review").
 - [2026-12-14, Ido] Round 3 of the revised interim deck: Oren's review, the new reading of the length check, the plan dates on slide 15, the presentation date on the cover, a third generator. → Resolved 2026-12-14, D-045 (accepted by both; dates agreed; presentation on 2026-12-16; no third generator).
