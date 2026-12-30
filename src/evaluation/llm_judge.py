@@ -38,6 +38,7 @@ import numpy as np
 import yaml
 
 from src.evaluation import baselines as bl
+from src.evaluation import e8_checks as e8
 from src.evaluation import pilot_analysis as pa
 
 REPO = Path(__file__).resolve().parents[2]
@@ -291,7 +292,34 @@ def report(rows: list[dict], examples: list[dict], cfg: dict, run_name: str, spl
         if split == "test":
             rep["results"][gen]["few_minus_zero"] = bl.paired_auc_diff(
                 sub, scores["few_shot"][idx], scores["zero_shot"][idx])
+    if split == "test":
+        rep["length_matched"] = length_matched(rows, scores)
+        write_predictions(rows, scores, run_name)
     return rep
+
+
+def length_matched(rows: list[dict], scores: dict[str, np.ndarray]) -> list[dict]:
+    """e8 check: AUC over (E, H) answer pairs of similar length, from any two prompts."""
+    new = {}
+    for gen in e8.GENS:
+        idx = [i for i, r in enumerate(rows) if r["generator"] == gen]
+        sub = [rows[i] for i in idx]
+        new[(gen, "length_lr")] = compare_scores(sub, gen)["length_lr"]
+        new |= {(gen, m): scores[m][idx] for m in MODES}
+    keep = MODES + ("dictabert", "artifacts_lr", "length_lr")
+    return [r for r in e8.caliper_auc(rows, new) if r["model"] in keep and r["tolerance"] == 10]
+
+
+def write_predictions(rows: list[dict], scores: dict[str, np.ndarray], run_name: str) -> None:
+    """Same format as the d3 and d4 files; the 0-100 score is divided by 100."""
+    for mode in MODES:
+        for gen in e8.GENS + ("joint",):
+            path = PRED / f"{run_name}_{mode}_{gen}_test.jsonl"
+            with path.open("w", encoding="utf-8", newline="\n") as f:
+                for r, s in zip(rows, scores[mode]):
+                    if gen in ("joint", r["generator"]):
+                        rec = {k: r[k] for k in ("sample_id", "generator", "prompt_id", "task_type", "condition")}
+                        f.write(json.dumps(rec | {"score_en_suffix": s / 100}) + "\n")
 
 
 def to_markdown(rep: dict) -> str:
@@ -321,6 +349,13 @@ def to_markdown(rep: dict) -> str:
         md += ["", "## By task type", "", "| scored on | mode | task type | AUC [95% CI] |", "|---|---|---|---|"]
         md += [f"| {gen} | {m} | {t} | {x['auc']:.3f} {ci(x)} |" for gen, r in rep["results"].items()
                for m in MODES for t, x in r[m]["by_task_type"].items()]
+        md += ["", "## Length-matched AUC (answers of one generator within 10 characters, as in e8)", "",
+               "| generator | model | AUC [95% CI] | minus length_lr [95% CI] | p |", "|---|---|---|---|---|"]
+        for r in rep["length_matched"]:
+            d = "" if r["model"] == "length_lr" else (
+                f"{r['minus_length_lr']:+.3f} [{r['diff_ci95_length_lr'][0]:+.3f}, {r['diff_ci95_length_lr'][1]:+.3f}]")
+            md.append(f"| {r['generator']} | {r['model']} | {r['auc']:.3f} {ci(r)} | {d} | "
+                      f"{'' if not d else format(r['p_length_lr'], '.3f')} |")
     md += ["", "## Calls", "", "| mode | calls | mean seconds | input tokens | output tokens | thinking tokens | settings |",
            "|---|---|---|---|---|---|---|"]
     md += [f"| {m} | {u['calls']} | {u['mean_seconds']} | {u['mean_input_tokens']} | {u['mean_output_tokens']} | "

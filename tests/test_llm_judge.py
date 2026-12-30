@@ -100,3 +100,26 @@ def test_selection_excludes_example_prompts(train):
     ex = {r["prompt_id"] for r in lj.pick_examples(train, CFG["few_shot"]["seed"])}
     rows = lj.select_rows(train, 5, ex, 1)
     assert len(rows) == 20 and not ex & {r["prompt_id"] for r in rows}
+
+
+def test_report_on_test_with_fake_scores(tmp_path, monkeypatch, train):
+    """A judge that copies the d4 joint scores must get the d4 AUC; ids must align."""
+    rows = lj.select_rows(lj.bl.load(lj.C3 / "test.jsonl"), None, set(), 1)
+    d4 = {p["sample_id"]: p["score_en_suffix"]
+          for p in lj.bl.load(lj.PRED / "d4_dictabert_joint_test.jsonl")}
+    ex = lj.pick_examples(train, CFG["few_shot"]["seed"])
+    monkeypatch.setattr(lj, "LOGS", tmp_path)
+    monkeypatch.setattr(lj, "write_predictions", lambda *a: None)
+    usage = {"input_tokens": 1, "output_tokens": 1, "thinking_tokens": 1}
+    for mode in lj.MODES:
+        h = lj.settings_hash(CFG, ex if mode == "few_shot" else [])
+        (tmp_path / "x").mkdir(exist_ok=True)
+        (tmp_path / "x" / f"{mode}.jsonl").write_text("\n".join(json.dumps(
+            {"sample_id": r["sample_id"], "settings_hash": h, "status": "ok", "usage": usage, "seconds": 1,
+             "score": d4[r["sample_id"]] * 100}) for r in rows), encoding="utf-8")
+    monkeypatch.setattr(lj.pa, "N_BOOT", 50)
+    rep = lj.report(rows, ex, CFG, "x", "test")
+    d4_rep = json.loads((lj.REPO / "results/metrics/d4_dictabert.json").read_text(encoding="utf-8"))
+    assert rep["results"]["joint"]["zero_shot"]["auc"] == d4_rep["results"]["joint"]["auc"]
+    assert abs(rep["results"]["joint"]["zero_shot"]["vs"]["dictabert"]["diff"]) < 1e-3
+    assert "Length-matched" in lj.to_markdown(rep)
