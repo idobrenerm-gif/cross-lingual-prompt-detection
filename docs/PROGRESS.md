@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-30 — Ido — f9: Kaggle notebook for repeated DPO runs, not run yet (with Claude)
+- New `notebooks/09_dpo_seeds_f9_kaggle.ipynb`, on Kaggle because Ido's Colab GPU quota ran out. It trains the gpt-5-mini, Nemotron and joint DPO models again with seeds 20261203 and 20261204 (the f1 seeds), f2 settings, and scores the test answers of both generators. With the existing runs that gives 3 seeds per model. Reporting only (D-041).
+- Two trainings run at a time, one per T4. Each process sees one GPU, because with two the trainer would split the batches and change the f2 settings.
+- Checked locally: a real training on 8 train prompts with the notebook's own code; the queue, the failure report and the zip with a stand-in for the long trainings. Not checked: the run on Kaggle.
+- Next: Ido runs it once and unzips the result; then mean and standard deviation per model for f9. Oren's part of f9 is unchanged.
+
 ## 2026-12-30 — Ido — f16: code and notebook for stronger language models, not run yet (with Claude)
 - First of the three improvements of D-052. New `src/evaluation/llr_models.py`, `tests/test_llr_models.py` and `notebooks/08_llr_models_f16_colab.ipynb`. **No result yet: none of the three models has been run.**
 - Models, fixed before the run: Qwen2.5-7B, DictaLM 2.0 (7B, Hebrew) and DictaLM 3.0 1.7B (Hebrew). The two 7B models run in 8 bits to fit a T4. Candidates, the rule that picks one and the tests are in the docstring of `llr_models.py`. Train only.
