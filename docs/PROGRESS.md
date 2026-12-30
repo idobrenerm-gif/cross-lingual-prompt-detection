@@ -4,6 +4,80 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-30 — Ido — f2 final run on test, and f7 with all methods (with Claude)
+- Ido ran `notebooks/06_dpo_f2_final_colab.ipynb` once, settings unchanged. DPO test AUC: gpt-5-mini 0.506 [0.475, 0.537], Nemotron 0.565 [0.539, 0.590]. Scores: `results/experiment_logs/f2_dpo/*_final*`. The weak hint for gpt-5-mini on fold 0 did not hold on test.
+- The branch `ido/f7-statistics` now contains f1 and f3 (Oren) and `main`. `results/metrics/f7_detectability.md` and the figure cover all 9 methods on the same 1,192 test answers.
+- No method beats the 12 surface features on either generator. A gain of 0.05 is excluded for every method, except DictaBERT on gpt-5-mini, where the interval just reaches it (+0.014 [-0.023, +0.052]).
+- On Nemotron, DPO (-0.045), TF-IDF words, untrained perplexity and both Gemini judges are significantly below the surface features after Holm correction.
+- On gpt-5-mini, DictaBERT is the only method above chance after Holm correction (0.548, p 0.029).
+- Detectability score, by the rule fixed in advance (DictaBERT, d4 seed): gpt-5-mini 0.548 [0.518, 0.578], Nemotron 0.615 [0.585, 0.645]; difference +0.067 [+0.026, +0.108].
+- The choice of method is close: mean fold-0 AUC 0.575 for DictaBERT and 0.571 for the surface features. With the mean of the 3 seeds DictaBERT gets 0.570 and the surface features would be chosen (scores 0.534 and 0.609). The conclusion is the same either way. The rule was not changed after the results.
+- Next: Oren confirms the score definition; merge the open pull requests.
+
+## 2026-12-30 — Ido — f2: DPO-like training on folds 1-4, results on fold 0 (with Claude)
+- Ido ran `notebooks/04_dpo_f2_colab.ipynb` (T4, about 13 minutes per generator, the lecturer's settings, one seed). Scores: `results/experiment_logs/f2_dpo/`. Analysis: `src/evaluation/dpo_analysis.py`, report `results/metrics/f2_dpo_fold0.md`. The test set was not used. Committed on `ido/f7-statistics`, because the analysis uses the f7 code.
+- AUC on 240 unseen prompts: gpt-5-mini 0.531 [0.498, 0.564], Nemotron 0.570 [0.541, 0.599]. On prompts seen in training: 0.853 and 0.808, so the model partly memorises.
+- Nemotron: below the 12 surface features by 0.048 [0.015, 0.082]. The DPO score mostly follows length (Spearman -0.61): among answers of similar length its AUC is 0.513 [0.466, 0.561], and adding it to length or to the surface features does not help.
+- gpt-5-mini: no significant difference from the surface features (+0.007 [-0.039, +0.054]). Adding the DPO score to them gives +0.033 [+0.001, +0.066], p 0.037, not corrected for several comparisons. A weak hint, not a finding.
+- f7 rerun: on fold 0 the surface features are still the method of the detectability score.
+- Ido decided: one final run with the lecturer's settings, no tuning (train on all of train, score the test set). New `notebooks/06_dpo_f2_final_colab.ipynb`; its cells were checked locally with a stand-in model, not on Colab.
+- Next: Ido runs the notebook once; then rerun f7, which reads the final scores.
+
+## 2026-12-30 — Ido — f7: statistics and detectability score, code ready before the final results (with Claude)
+- New `src/evaluation/detectability.py` and `tests/test_detectability.py`, branch `ido/f7-statistics` (on top of `ido/f1-dictabert-seeds`). Provisional results: `results/metrics/f7_detectability.md`, figure `visuals/result_figures/f7_auc_by_method.png`.
+- Rules fixed before the f1, f2 and f3 results: the score of a generator is the test AUC of one method, the same for both generators, chosen by mean AUC on fold 0 of train. Bootstrap over prompts against chance and against the surface features, exact McNemar per prompt, Holm correction.
+- Provisional, without DictaBERT, DPO and Gemini: the chosen method is the 12 surface features, with scores 0.534 [0.506, 0.562] (gpt-5-mini) and 0.609 [0.581, 0.638] (Nemotron). Nemotron is easier to detect: +0.075 [+0.035, +0.116].
+- After Holm correction no method is above chance on gpt-5-mini yet; no method beats the surface features on either generator.
+- Next: run again when f1, f2 and f3 arrive. The expected file names are in `METHODS` in the script.
+
+## 2026-12-30 — Oren — f1: DictaBERT with 3 seeds, results (with Claude)
+- Oren ran `notebooks/05_dictabert_f1_colab.ipynb` in his own Colab: all 12 runs finished, with the seeds, settings and code unchanged. Results: `results/metrics/f1_dictabert.md` and `.json`; a score per answer: `results/predictions/f1_dictabert_*` (12 files).
+- Test AUC, mean over 3 seeds (SD): gpt-5-mini 0.543 (0.006), Nemotron 0.616 (0.002). The single d4 run got 0.548 and 0.615; the first seed here is the d4 seed and gives the same scores.
+- Fold 0 of train, trained on folds 1-4: gpt-5-mini 0.530 (0.010), Nemotron 0.609 (0.006). These are the numbers to compare with f2.
+- The SD covers the training seed only. The bootstrap interval over prompts is much wider, about ±0.03 for each run. On gpt-5-mini the fold 0 interval of one of the 3 seeds includes 0.5 (0.519 [0.489, 0.551]).
+- Checked: sample ids and labels in the 12 prediction files match the c3 data, and the AUCs recomputed from them match the report.
+- Next: Ido compares f2 with DictaBERT on fold 0 and reruns f7 with these files.
+
+## 2026-12-30 — Ido — f1: DictaBERT 3-seed script and Colab notebook (with Claude)
+- New `src/training/bert_seeds.py`, `tests/test_bert_seeds.py` and `notebooks/05_dictabert_f1_colab.ipynb`, branch `ido/f1-dictabert-seeds` (on top of `ido/f2-dpo`).
+- d4 settings, 3 seeds per generator, reported as mean and SD. Scored on test (as in d4) and on fold 0 of train, so f2 can be compared with DictaBERT before the test set is used.
+- Checked locally with a stand-in for training; not run on Colab yet. Expected about 30 minutes on a T4 (d4 took 148 to 164 s per model).
+- Next: Ido runs the notebook after f2.
+
+## 2026-12-30 — Ido — f2: DPO-like training script and a 50-pair trial (with Claude)
+- New `src/training/dpo_c3.py` and `tests/test_dpo_c3.py`, branch `ido/f2-dpo` (on top of `ido/f11-perplexity`). New packages `trl` and `peft`; installing them moved `transformers` from 5.25.0 to 5.27.1.
+- E is "chosen", H is "rejected". Every answer gets the same fixed prefix, because without a prompt trl uses the words both answers share at the start. Score = log-probability in the trained model minus the original model.
+- By default the script trains on folds 1-4 of train and scores fold 0; the test set is read only with `--final`.
+- Trial on Nemotron, 50 train pairs, the lecturer's settings (LoRA r=16, learning rate 1e-5, 3 epochs, batch 2): AUC 0.999 on the pairs it was trained on, 0.528 [0.438, 0.616] on 50 unseen prompts. The pipeline works and the model memorises a small set; the trial is too small to say anything about the signal. The test set was not used.
+- Time on Ido's Mac (M5, 16 GB): about 1.7 s per step, so roughly 40 to 50 minutes per generator.
+- New `notebooks/04_dpo_f2_colab.ipynb`: trains on folds 1-4 (952 pairs) and scores fold 0 for each generator, results in `results/experiment_logs/f2_dpo/`. Its cells were checked locally with a stand-in model; it has not run on Colab yet.
+- Next: Ido runs the notebook, then choose the settings on fold 0 and run `--final` once.
+
+## 2026-12-30 — Ido — f11: perplexity with untrained Qwen2.5-0.5B (with Claude)
+- New `src/evaluation/perplexity.py` and `tests/test_perplexity.py`, branch `ido/f11-perplexity`. Results: `results/metrics/f11_perplexity.md`; a score per answer: `results/predictions/f11_perplexity_scores.jsonl` (5,960 answers).
+- Scores agree with the lecturer's one-by-one code on 40 random answers (loss differs by less than 0.0001).
+- Test AUC: gpt-5-mini 0.522 [0.498, 0.547], Nemotron 0.533 [0.505, 0.561], joint 0.506 [0.486, 0.525]. Train AUC: 0.508, 0.516, 0.504. The direction was chosen on train.
+- The direction is opposite in the two generators (E lower in gpt-5-mini, E higher in Nemotron); on gpt-5-mini train the difference is not distinguishable from zero.
+- Nemotron: below DictaBERT by 0.082 and below the length baseline by 0.065. gpt-5-mini: no significant difference from any earlier model.
+- Length explains little: Spearman with length is between -0.09 and +0.02, and the length-matched test AUC (within 10 characters) is 0.532 and 0.528, with intervals that include 0.5.
+- `e8_checks.caliper_auc` now accepts any model's scores; its e8 results are unchanged.
+- Conclusions:
+  - Untrained perplexity is a weak score for one answer. It answers the lecturer's first suggestion and is the reference point for f2.
+  - The numbers do not show that BERT is unsuitable: DictaBERT still has the highest test AUC for both generators (0.548 / 0.615; one untuned seed). It does not significantly beat the 12 surface features either (+0.014 / +0.006), so a weak signal in the data is a more likely limit than the encoder.
+  - The opposite directions are a reason to train f2 per generator first and jointly only in f4.
+- Expectation for f2, written before running it: about DictaBERT level (0.55 / 0.61), since it learns from the same 1,192 prompt pairs per generator. A clear gain on gpt-5-mini would be the interesting result, because length does not help there. With 298 test prompts a gain of 0.02 to 0.03 cannot be shown.
+- Notes for f2: score an answer by log-probability in the trained model minus the original model; report the length-matched AUC, because Nemotron's H answers are longer; make all choices on train.
+- Exploratory, not pursued (D-047): summing DictaBERT scores over 20 test answers of one condition and a known generator gives AUC of about 0.73 (gpt-5-mini) and 0.91 (Nemotron; length alone 0.86). One-off simulation on test predictions, no script in the repo, not for the slides.
+- Decisions D-047 and D-048 recorded; `docs/PROJECT.md` updated. f11 is checked off on the board.
+- Next: f2, starting with a run on 50 train pairs (needs `trl` and `peft`).
+
+## 2026-12-26 — Ido — Lecturer's interim feedback recorded, board and roadmap updated (with Claude)
+- The interim presentation took place on 2026-12-16 (e8 done). The lecturer's feedback and his email of the same day are in `docs/LECTURER_SPEC.md`: move from BERT to perplexity, and optionally train a model with DPO-like training.
+- The shared board was updated to a proposed plan: new task f11 (perplexity), f2 is now DPO-like training of Qwen2.5-0.5B, f1 is reduced to a comparison model, f4, f5 and f9 adapted, new dates for e9 to g4. `docs/ROADMAP.md` mirrors it.
+- Not agreed by both yet, so nothing was added to `docs/DECISIONS.md` and `docs/PROJECT.md` is unchanged. The points for Oren are in `docs/OPEN_QUESTIONS.md` (2026-12-26).
+- No code, data or results changed; perplexity and DPO have not been run.
+- Next: Oren confirms or changes the plan; then f11.
+
 ## 2026-12-30 — Oren — f3: Gemini as an LLM judge without training, zero-shot and few-shot (branch `oren/f3-gemini-judge`)
 - New `src/evaluation/llm_judge.py`, config and prompt in `configs/llm_judge.yaml`, tests in `tests/test_llm_judge.py`. The judge sees one Hebrew answer per call (never the prompt, the generator or the paired answer) and returns 0-100, how likely the answer came from the English prompt; the score is used for AUC like the trained models' scores.
 - Route: `gemini-helium-medium` through the Antigravity CLI (`agy` 1.6.6, headless) on Oren's paid Google AI Pro plan, no API key and no extra payment. The Vertex AI plan was dropped: Google's $300 credit does not pay for Gemini for trials opened on or after 2026-11-16 (https://docs.cloud.google.com/free/docs/free-cloud-features, read 2026-12-30). A custom agent replaces the Antigravity system prompt; its only tool is `finish`, which returns the score. Calls run in a folder outside the repo, so the judge cannot read the labels.
@@ -165,6 +239,7 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - Placeholder slides, each naming its task, owner, what the guide asks and the source files: pipeline (e6), related work (e1, e2), dataset, EDA, baseline, results, errors (e4), plan (e5).
 - To check: Oren confirms that the "Planned" column matches the proposal as presented. Still missing: the 3-paper table, a pipeline diagram and a d3 vs d4 results figure.
 - Next: e4 (data and results slides) from the d1, d3, d4 and d5 outputs.
+
 ## 2026-12-03 — Oren — e1 related-work research handed to Ido's Claude (`docs/E1_RESEARCH_RUN.md`)
 - Checked what exists: the proposal deck (appendices E1 to E3) already lists 9 papers in the three areas, but their citation counts were never checked on Google Scholar.
 - Wrote `docs/E1_RESEARCH_RUN.md`, a self-contained prompt for Ido's Claude (Ido has more Claude usage left): verify the 9 papers, search for better ones, check citation counts, and propose one paper per area plus a runner-up in a new `docs/RELATED_WORK.md`, with the fields the e2 comparison table needs.
@@ -178,6 +253,7 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - Implications: report per-generator models next to the joint one; the length-controlled analysis planned for f tasks is needed. These are test errors, for reporting only.
 - Ido and Oren reviewed all 30 pairs (review page shared from Claude) and agreed with the groups and the reporting-only rule (D-041). d5 done.
 - Next: the table and 2-3 examples feed the interim error slide (e-tasks).
+
 ## 2026-12-03 — Ido — d4 first DictaBERT run on the c3 split (branch `ido/d4-dictabert`)
 - New script `src/training/bert_c3.py` (`python -m src.training.bert_c3 --out results/metrics/d4_dictabert`), reusing the fine-tuning loop of `src/training/bert_cv.py`. Same protocol as d3: one fit on all of train, scored once on test; one model per generator plus one joint model; the joint model is also scored on each generator's test subset (D-028). Each model is compared with the d3 baselines on the same answers by paired bootstrap over prompts. No train CV (left for f1). Test: `tests/test_bert_c3.py`.
 - Run on Colab (T4) with the new `notebooks/03_dictabert_d4_colab.ipynb`: about 10 minutes in all (164 s, 148 s, 273 s per model). Settings: `dicta-il/dictabert`, 3 epochs, lr 2e-5, batch 16, max length 128 (0.1% of answers truncated; median 41 tokens), seed 20261202, one seed only.
@@ -186,6 +262,7 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - Reading: BERT is the best single model so far, but by a small margin. For Nemotron it finds no more than length and Latin-character features do, which supports "the Nemotron signal is mostly surface features" (d3). For `gpt-5-mini` the signal is weak but now above chance (pilot BERT CI included 0.5). Of the 15 comparisons only those against TF-IDF word survive a Bonferroni correction (p < 0.0033); the rest are suggestive. By task type, short writing is the hardest for every model (CIs include or touch 0.5); brainstorm and open QA carry the signal.
 - Output: `results/metrics/d4_dictabert.{json,md}`, test scores in `results/predictions/d4_dictabert_*_test.jsonl`.
 - Next: d5 (read 30 errors and group them by cause); f1 (full DictaBERT training with tuning and repeated seeds).
+
 ## 2026-12-03 — Oren — d1 data exploration: counts, lengths, H vs E differences (branch `oren/d1-eda`)
 - New notebook `notebooks/01_data_exploration.ipynb` with helpers in `src/evaluation/eda.py` and tests in `tests/test_eda.py` (5 new tests pass; the full suite passes except one `test_generate.py` test that needs the `openai` package, missing in Oren's local environment). Six figures, each with a one-sentence caption in the notebook: `visuals/result_figures/d1_counts.png`, `d1_length_hist.png`, `d1_length_paired_diff.png`, `d1_english_words.png`, `d1_openers_format.png`, `d1_single_feature_auc.png`.
 - Rule used: counts and leakage checks on both splits; every H vs E comparison on the train split only (1,192 prompts), so the test set does not shape feature choices. Agreed by Oren and Ido (D-040).
@@ -364,6 +441,7 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - Oren asked to run the trial again with a GPU, so both DictaLM models could translate the same 10 prompts. When the GPU T4 x2 accelerator was selected in Chrome, Kaggle asked for identity verification through Persona (smartphone or webcam). Oren chose not to verify.
 - Nothing ran. Checked afterwards: the notebook accelerator is still None, and there is no active session.
 - So 24B cannot run on Oren's Kaggle account. The translator is decided in the joint talk (`docs/MODEL_ROLES_MEETING.md`).
+
 ## 2026-12-02 — Ido — b7 smoke tests; pilot runs on gpt-5-mini only (D-030)
 - Smoke test on Ido's Mac, 10 b2 prompts x 2 conditions (`data/raw/generations/b7_smoke/`, branch `ido/b7-smoke-generators`): Mistral returned 402 (the free plan has no API access; we do not pay). Qwen 3.8 27B on Groq: 20 of 20 calls ok, but the Hebrew is weak (made-up words and facts, one answer fully in English, one refusal). Gemma 4 31B on AI Studio: good, correct Hebrew in 2 answers; it writes English reasoning in `<thought>` tags (the script now removes them); every other call got 503.
 - Code on the branch: the script stops a generator at once on 401/402/403 errors; it removes `<think>`/`<thought>` blocks. 31 of 31 tests pass.

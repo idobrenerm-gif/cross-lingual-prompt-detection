@@ -1,0 +1,37 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B",
+ "settings": {
+  "generator": "nemotron",
+  "limit": null,
+  "lr": 1e-05,
+  "epochs": 3.0,
+  "batch_size": 2,
+  "seed": 20261202,
+  "final": false
+ },
+ "train_seconds": 752,
+ "steps": 1428,
+ "score_seconds": 55,
+ "held_out_fold": {
+  "auc": 0.57,
+  "ci95": [
+   0.542,
+   0.599
+  ],
+  "paired_accuracy": 0.623,
+  "n_answers": 480,
+  "n_prompts": 240,
+  "spearman_length": -0.605
+ },
+ "seen_in_training": {
+  "auc": 0.808,
+  "ci95": [
+   0.741,
+   0.876
+  ],
+  "paired_accuracy": 0.89,
+  "n_answers": 100,
+  "n_prompts": 50,
+  "spearman_length": -0.528
+ }
+}

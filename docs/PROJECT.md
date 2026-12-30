@@ -13,7 +13,7 @@ Full checklist with sources: [`docs/ROADMAP.md`](ROADMAP.md). The lecturer's gui
 - Milestones: proposal (presented 2026-11-11), interim (2026-12-16; first planned for 2026-12-09), final (2027-01-13), GitHub submission (2027-01-27, to be confirmed on Moodle).
 
 ## Motivation
-LLMs are often prompted in one language and asked to answer in another. A foreign actor who wants Hebrew content (e.g. an influence operation) is likely to write the prompt in English or in their own language and ask the model to answer in Hebrew. If cross-lingual prompting leaves a detectable trace in the Hebrew output, it is an attribution signal beyond "is this AI-generated?".
+LLMs are often prompted in one language and asked to answer in another. The project asks whether the language of the prompt itself changes a Hebrew answer enough to be detected from that single answer, and how this differs between generator models (D-047).
 
 ## Task (lecturer's specification, email of 2026-11-12)
 Test several models (the lecturer's examples: ChatGPT, Anthropic, "etc.") and measure whether text generated from a **cross-lingual prompt** can be detected.
@@ -36,11 +36,12 @@ Test several models (the lecturer's examples: ChatGPT, Anthropic, "etc.") and me
 4. **Generators** (D-031): `gpt-5-mini` (Azure) and Nemotron 3.5 Super (NVIDIA free endpoint); no third generator. Translator: Claude (D-026); LLM judge: Gemini (D-030). Every sample records prompt id, condition, model (pinned version), prompt text, output and sampling settings.
 
 ## Methods
-The lecturer specifies a judge model: a pretrained BERT fine-tuned as a binary classifier, trained either jointly on all generators or per generator; the lecturer leaves this as a question ("join for chatGPT and antropic? or per generated model"), he does not ask to compare the two. Whether we compare both is open (see `docs/OPEN_QUESTIONS.md`). To meet the course requirement of comparing trained and off-the-shelf methods (D-005), the full comparison is:
-1. Baselines: an artifacts-only model (length, Latin-character ratio) and TF-IDF + logistic regression.
-2. Fine-tuned Hebrew encoders: DictaBERT, AlephBERT (the lecturer's "pretrained BERT" judge).
-3. LoRA fine-tuning of a small LLM.
-4. Off-the-shelf LLM judges, zero-shot and few-shot.
+The lecturer's specification names a fine-tuned BERT judge; after the interim presentation he suggested perplexity and DPO-like training instead (`docs/LECTURER_SPEC.md`). The full comparison is (D-005, D-048):
+1. Baselines: surface features only (length, Latin-character ratio and others) and TF-IDF + logistic regression.
+2. DictaBERT, fine-tuned as a binary classifier: comparison model, 3 seeds.
+3. Perplexity of the answer under an untrained causal LM, Qwen2.5-0.5B (f11, done).
+4. DPO-like training of the same model with LoRA (f2), per generator and jointly (f4).
+5. Off-the-shelf LLM judge (Gemini), zero-shot and few-shot (f3).
 
 ## Analysis
 - Statistical hypothesis testing (results are expected to be mixed): paired tests between conditions and models, confidence intervals, correction for multiple comparisons.
