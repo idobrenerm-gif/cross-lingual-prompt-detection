@@ -110,7 +110,7 @@ def caliper_auc(test: list[dict], new: dict) -> list[dict]:
         pos = {p: i for i, p in enumerate(prompts)}
         n = len(prompts)
         scores = {m: old_scores(rows, m, gen) for m in OLD}
-        scores |= {m: new[(gen, m)] for m in ("length_lr", "artifacts_hgb")}
+        scores |= {m: s for (g, m), s in new.items() if g == gen}
         len_e, len_h = np.zeros(n), np.zeros(n)
         s_e = {m: np.zeros(n) for m in scores}
         s_h = {m: np.zeros(n) for m in scores}
