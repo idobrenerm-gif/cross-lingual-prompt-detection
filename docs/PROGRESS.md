@@ -4,6 +4,17 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-30 — Ido — f4 and f5: code, notebook and the results that need no training (with Claude)
+- Branch `ido/f4-f5-transfer`. New `src/evaluation/transfer.py`, `tests/test_transfer.py` and `notebooks/07_dpo_f4_f5_colab.ipynb`; `src/training/dpo_c3.py` got `--score-both` (scores the held-out answers of both generators) and `--save-adapter`. Partial results: `results/metrics/f4_f5_transfer.md`.
+- **The DPO models of f4 and f5 are not trained yet.** One notebook run covers both tasks: three models (gpt-5-mini, Nemotron, both), f2 settings, each scored on the test answers of both generators. The per-generator models are trained again because the f2 models were not kept; the f2 scores stay the reported ones, and the agreement of the two runs is reported.
+- Rules fixed before that run are in the docstring of `transfer.py`. The joint model sees twice as many pairs, so f4 does not isolate the effect of mixing generators.
+- Joint minus own, test AUC, methods already available: DictaBERT (d4) +0.007 [-0.025, +0.039] on gpt-5-mini and -0.005 [-0.023, +0.013] on Nemotron. The surface features lose slightly on Nemotron (-0.010 [-0.017, -0.003], Holm p 0.042). No method gains from joint training.
+- Transfer of the simple methods: trained on gpt-5-mini and tested on Nemotron, the surface features fall from 0.609 to 0.525 (-0.084 [-0.118, -0.050], Holm p 0.002). Length alone gives 0.402 [0.377, 0.427], below chance: the length cue learned on gpt-5-mini points the wrong way in Nemotron. In the other direction no loss is significant, but the own-generator AUCs on gpt-5-mini are close to 0.5 to begin with.
+- Perplexity: the E - H difference has opposite signs in the two generators, on train and on test. Only the test intervals exclude zero in both; on gpt-5-mini train the interval includes zero. So a direction learned on one generator does not carry over to the other (AUC 0.478 and 0.467).
+- DictaBERT transfer was not run; the board asks for DPO and perplexity only.
+- Checked: all tests pass; a local trial of the joint model on 10 prompts of train, scored on fold 0, ran end to end. The notebook itself has not run on Colab.
+- Next: Ido runs the notebook once, then rerun `transfer.py` and check off f4 and f5.
+
 ## 2026-12-30 — Ido — f2 final run on test, and f7 with all methods (with Claude)
 - Ido ran `notebooks/06_dpo_f2_final_colab.ipynb` once, settings unchanged. DPO test AUC: gpt-5-mini 0.506 [0.475, 0.537], Nemotron 0.565 [0.539, 0.590]. Scores: `results/experiment_logs/f2_dpo/*_final*`. The weak hint for gpt-5-mini on fold 0 did not hold on test.
 - The branch `ido/f7-statistics` now contains f1 and f3 (Oren) and `main`. `results/metrics/f7_detectability.md` and the figure cover all 9 methods on the same 1,192 test answers.
