@@ -4,6 +4,39 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-30 — Ido — f6: placement variation ready, nothing generated yet (with Claude)
+- New `configs/prompt_template_start.yaml`: "Answer in Hebrew." / "ענה בעברית." comes before the prompt instead of at the end, in both conditions; the wording and the length instruction do not change. No change to `src/data/generate.py` (it already takes `--template`); a test checks that only the place differs.
+- `data/processed/f6_inputs.jsonl`: the 298 c3 test prompts, so each answer can be compared with the c2 answer to the same prompt. 596 answers per generator. Proposed by Claude, to be confirmed by Ido before generation. No detector or setting may be chosen from these answers.
+- Checked: dry run and tests; the settings hashes of the main setup are unchanged, so the running f14 generation is not affected.
+- Russian is not prepared: still an open question (`docs/OPEN_QUESTIONS.md`).
+- Next: after the f14 generation ends (both use the same NVIDIA limit) and Ido approves:
+  `python -m src.data.generate run --inputs data/processed/f6_inputs.jsonl --run-name f6_start --template configs/prompt_template_start.yaml`
+
+## 2026-12-30 — Ido — f14: confirmation set translated, generation running (with Claude)
+- Oren approves f14 (stated by Ido, D-051). `python -m src.data.translation_sample --stage f14` drew 600 prompts (seed 20261230, 200 per task type), none from the pilot or c1. One drawn prompt had the same text as a c1 prompt apart from punctuation, so it was excluded and the sample drawn again before any translation.
+- Translation: 600 of 600 ok, `claude-opus-5-5`, settings hash `48e11770e2ce071c` (as in c1). Claude read the translations with a missing number, unusual length, extra line breaks or mostly Latin text. One was broken: `dolly-9089` came back with the name Gershwin in mixed Hebrew and Latin letters in all 7 attempts. The corrected line that the model itself wrote in 5 of them is used; the record has a `manual_fix` field.
+- Generation: run name `f14_confirm`, 1,200 answers per generator, started on Ido's Mac. Served models and settings hashes equal those of c2. **Not finished yet.** The answers are not to be read or trained on before the detectors are frozen.
+- Next: Oren fills in `data/samples/f14_review_check_1.csv` (30 translations) and writes the f15 rules; Claude checks the counts when generation ends.
+
+## 2026-12-30 — Ido — f12 and f13: prompt-aware detector and e5 classifier, train only (with Claude)
+- New `src/evaluation/prompt_aware.py` and `tests/test_prompt_aware.py`. Report: `results/metrics/f12_f13_detectors.md`; out-of-fold scores: `results/predictions/f12_f13_detectors_train_oof.jsonl`. **The test set was not used**, so neither task is finished.
+- Out-of-fold AUC, gpt-5-mini | Nemotron: surface features 0.520 | 0.587; f12 0.581 [0.565, 0.598] | 0.642 [0.626, 0.658]; e5 (f13) 0.544 | 0.563; f12 with e5 0.598 | 0.620.
+- f12 minus surface: +0.062 [+0.043, +0.081] and +0.055 [+0.043, +0.068], Holm p 0.002 for both. Among answers of similar length f12 gets 0.576 and 0.612, and labels swapped within prompts give 0.50.
+- e5 alone: no significant gain on gpt-5-mini after correction (+0.024, Holm p 0.091) and significantly worse than the surface features on Nemotron (-0.023, Holm p 0.005). Added to f12 it raises the AUC on gpt-5-mini and lowers it on Nemotron; those two differences were not tested.
+- Where the f12 signal comes from: on gpt-5-mini mostly the likelihood ratio (0.564 alone); on Nemotron the ratio (0.587) and the word overlap (0.569) each add to the surface features.
+- Limits: f12 needs the prompt in both languages, so it is not comparable one to one with the answer-only methods. Part of the cue may be the wording of our translation. The feature sets follow the earlier trial on the same train data, so the numbers may be slightly optimistic; the confirmation set is the real check.
+- Next: freeze the versions, then score the test set once.
+
+## 2026-12-30 — Ido — New tasks f12 to f15 after a trial of new detectors on train (with Claude)
+- Ido asked whether more data, another model or another idea could give a stronger result. Claude ran one-off trials on **train only** (fixed c3 folds, grouped by prompt); the test set was not used. The scripts are not in the repo; f12 and f13 will add proper code.
+- Out-of-fold AUC, gpt-5-mini | Nemotron: 12 surface features 0.521 | 0.587; e5 embeddings + LR 0.555 | 0.571; surface features + word overlap with the prompt + likelihood ratio under Qwen2.5-0.5B (answer given the English prompt vs given the Hebrew prompt) 0.583 | 0.645; the same plus e5 0.603 | 0.629.
+- Checks on the last two: labels shuffled within prompts give 0.50 to 0.51; length-matched AUC (within 10 characters) is 0.576 and 0.605 on gpt-5-mini, 0.614 and 0.594 on Nemotron.
+- Learning curves of the surface, TF-IDF and e5 models rise by about 0.01 or less per doubling of the train prompts, so more training data alone is not expected to change the picture.
+- Limits: several variants were tried, so these numbers may be slightly optimistic. The overlap cue may partly reflect the wording of the translated prompts.
+- Board and `docs/ROADMAP.md`: added f12 (prompt-aware detector) and f13 (e5 classifier), which Ido and Oren want to try, and f14 and f15 (confirmation set), which are proposals (`docs/OPEN_QUESTIONS.md`). f10 now also depends on f12 and f13.
+- Later the same day, at Ido's request, the open tasks were split again: generation and training to Ido, statistics and analysis to Oren (f6, f14 to Ido; f10, g4 to Oren; f9 and f15 shared, with the parts written on the board). f8 now also depends on f6 and f12, and f9 on f12. Oren has not confirmed yet (`docs/OPEN_QUESTIONS.md`).
+- Next: f12 and f13.
+
 ## 2026-12-30 — Ido — f4 and f5: code, notebook and the results that need no training (with Claude)
 - Branch `ido/f4-f5-transfer`. New `src/evaluation/transfer.py`, `tests/test_transfer.py` and `notebooks/07_dpo_f4_f5_colab.ipynb`; `src/training/dpo_c3.py` got `--score-both` (scores the held-out answers of both generators) and `--save-adapter`. Partial results: `results/metrics/f4_f5_transfer.md`.
 - **The DPO models of f4 and f5 are not trained yet.** One notebook run covers both tasks: three models (gpt-5-mini, Nemotron, both), f2 settings, each scored on the test answers of both generators. The per-generator models are trained again because the f2 models were not kept; the f2 scores stay the reported ones, and the agreement of the two runs is reported.

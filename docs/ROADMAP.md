@@ -103,16 +103,20 @@ Status: `todo` / `done`.
 | f3 | done | Oren | 2026-12-29 | Models and experiments | Test Gemini as an LLM judge without training |
 | f4 | todo | Ido | 2027-01-01 | Models and experiments | DPO model: joint vs per generator, with a score per generator |
 | f5 | todo | Ido | 2027-01-02 | Models and experiments | Test transfer across generator models |
-| f6 | todo | Oren | 2027-01-02 | Models and experiments | Variations: instruction placement, another source language |
+| f6 | todo | Ido | 2027-01-02 | Models and experiments | Variations: instruction placement, another source language |
 | f7 | done | Ido | 2027-01-04 | Models and experiments | Statistical tests and a detectability score per model |
 | f8 | todo | Oren | 2027-01-03 | Models and experiments | Error analysis by task type |
 | f9 | todo | Both | 2027-01-04 | Models and experiments | Check the result is not trivial; repeat runs |
-| f10 | todo | Both | 2027-01-05 | Models and experiments | Freeze all results in files |
+| f10 | todo | Oren | 2027-01-05 | Models and experiments | Freeze all results in files |
 | f11 | done | Ido | 2026-12-28 | Models and experiments | Compute perplexity per answer and test whether it separates E from H |
+| f12 | todo | Ido | 2027-01-01 | Models and experiments | Prompt-aware detector: decide which of the two prompt versions produced the answer |
+| f13 | todo | Ido | 2027-01-01 | Models and experiments | Embedding classifier: logistic regression on multilingual-e5-base |
+| f14 | todo | Ido | 2027-01-02 | Models and experiments | Proposed: generate a confirmation set of 600 new prompts |
+| f15 | todo | Both | 2027-01-04 | Models and experiments | Proposed: score the frozen detectors once on the confirmation set |
 | g1 | todo | Oren | 2027-01-06 | Final presentation | Final figures and tables |
 | g2 | todo | Oren | 2027-01-07 | Final presentation | Slides 1-2: definition, achievements, novelty |
 | g3 | todo | Ido | 2027-01-08 | Final presentation | Slides 3-4: methodology and results |
-| g4 | todo | Both | 2027-01-08 | Final presentation | Slide 5: conclusions |
+| g4 | todo | Oren | 2027-01-08 | Final presentation | Slide 5: conclusions |
 | g5 | todo | Both | 2027-01-11 | Final presentation | Bot review and two timed rehearsals |
 | g6 | todo | Both | 2027-01-13 | Final presentation | Final presentation |
 | h1 | todo | Ido | 2027-01-16 | Repository submission | Organize folders and install files |

@@ -7,6 +7,9 @@ Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 
 ## Open
 
+- [2026-12-30, Ido] New split of the open tasks, at Ido's request: generation and training go to Ido, statistics and analysis to Oren. Moved: f6 and f14 to Ido; f10 and g4 to Oren. f9 and f15 stay shared, with each person's part written in the task on the board. This also bears on point (e) of 2026-12-26 below. OK with Oren? — owner: Oren
+- [2026-12-30, Ido] f15: which frozen version of each detector is scored on the confirmation set, and what counts as success? Oren writes this before the run (task text on the board). The set itself is approved (D-051). — owner: Ido + Oren
+- [2026-12-30, Ido] f12 gives the detector both prompt versions as well as the answer, while `docs/PROJECT.md` defines the input as the answer only. Ido reports that both of us want to try it. Still to settle: is it reported as a separate "prompt known" setting next to the answer-only results, and do we ask the lecturer? — owner: Ido + Oren
 - [2026-12-30, Oren] f3 choices to confirm (`docs/PROGRESS.md`, same date). Oren chose the first two; the third was proposed by Oren's Claude and approved by Oren: (a) judge model `gemini-helium-medium` through the Antigravity CLI on the Google AI Pro plan, instead of Vertex AI, whose $300 credit no longer covers Gemini; (b) 6 few-shot examples (3 per label) instead of the 5 on the board; (c) the full test set (1,192 answers) instead of 300. Also: is one Gemini model at one effort level enough for the final, or add a stronger one (e.g. Gemini Carbon) as a robustness check? Any added model must be reported next to this one, not instead of it. — owner: Ido
 - [2026-12-30, Ido] f7, for Oren to confirm: the detectability score as defined in `src/evaluation/detectability.py` (one method for both generators, chosen on fold 0 of train). The rule picks DictaBERT, but only by 0.004 over the surface features, and only with the d4 seed; see `docs/PROGRESS.md`, same date. — owner: Oren
 - [2026-12-30, Ido] Suggestions by Claude after f11, not decided: limit f6 to instruction placement (no Russian), and limit f5 to scoring the f4 models on the other generator. Also to settle for f3: the free Gemini tier (20 requests per day, see 2026-12-01 below) is too small for 300 answers in two settings. — owner: Ido + Oren
@@ -29,6 +32,7 @@ Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 
 ## Resolved
 
+- [2026-12-30, Ido] f14 and f15 (confirmation set), proposed by Claude and not decided: 600 new prompts, 2,400 answers, scored once with detectors frozen beforehand. The c3 test set has already been scored by 9 methods and used for the error analysis. This would also settle the confirmation-set part of point (d) of 2026-12-26 below. Nemotron needed about 14 hours for 3,000 answers, so generation has to start early for the freeze on 2027-01-05. — owner: Ido + Oren — Resolved on 2026-12-30 for f14: approved (D-051). f15 stays open above.
 - [2026-12-26, Ido] New direction after the interim feedback, points (a) methods, (b) f4 on the DPO model, (c) dates. — Resolved on 2026-12-30: accepted (D-048).
 - [2026-12-14, Ido] `docs/PROJECT.md` gives influence operations as the motivation (point (c) of "Before the presentation"). — Resolved on 2026-12-30: motivation changed (D-047).
 - [2026-12-16, Ido] Wording of the five hypotheses on slides 2 and 14. — owner: Oren — Resolved on 2026-12-16: approved (D-046).

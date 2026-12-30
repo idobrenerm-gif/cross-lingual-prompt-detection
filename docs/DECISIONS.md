@@ -383,3 +383,14 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
   - Results are frozen on 2027-01-05; the other dates are in `docs/ROADMAP.md`.
 - Why: the lecturer's feedback of 2026-12-16 (`docs/LECTURER_SPEC.md`).
 - Not covered: the confirmation set, the translation control and the split of the load (`docs/OPEN_QUESTIONS.md`).
+
+## D-051 — f14: generate a confirmation set of 600 new prompts
+- Date: 2026-12-30
+- By: both (stated by Ido on 2026-12-30, who said that Oren approves; proposed by Ido's Claude)
+- Status: Active. Settles the confirmation-set part of point (d) of the open question of 2026-12-26
+- Decision:
+  - 600 new prompts, 200 per task type, with the eligibility rule of D-035 and none of the pilot or c1 prompts (`f14_sample` in `configs/translation.yaml`). Translation and generation use the c1 and c2 settings: 2,400 answers from the same two generators.
+  - Nobody trains on these answers or reads them before the detectors are frozen. Checks before that are technical only: status, served model, settings, counts.
+- Why: the c3 test set has already been scored by 9 methods and used for the error analysis, so a new claim needs answers that no choice has seen.
+- Not covered: which detectors are scored and what counts as success (f15), and the translation control.
+- Numbering: D-049 and D-050 are on `main` and not yet on this branch.
