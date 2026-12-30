@@ -26,6 +26,19 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - Checked: all tests pass; a local trial of the joint model on 10 prompts of train, scored on fold 0, ran end to end. The notebook itself has not run on Colab.
 - Next: Ido runs the notebook once, then rerun `transfer.py` and check off f4 and f5.
 
+## 2026-12-30 — Oren — f3 robustness check planned: one more judge model, Gemini Neon (rules written before the run)
+- Question: does the f3 result (Gemini Helium at chance) hold for a second model? Chosen by Oren; not confirmed by Ido yet (`docs/OPEN_QUESTIONS.md`).
+- Setup: `gemini-4-neon-medium`; prompt, 6 examples, effort level and test set (1,192 answers, zero-shot and few-shot) as for Helium (D-049). Only the model changes.
+- Rules: this is the only extra judge model. Both models are reported whatever the result. Zero-shot runs first; if the weekly plan quota runs out, the missing mode is reported as not run. Neon stays a robustness check: it does not replace Helium.
+- Before the run, 4 calls on one train prompt confirmed that the model works; no test answer was judged. Branch `oren/f3-neon`.
+
+## 2026-12-30 — Oren — f7: definition of the detectability score confirmed
+- Oren confirmed the score as defined and run by Ido (D-050); the question is closed in `docs/OPEN_QUESTIONS.md`. No code or results changed.
+
+## 2026-12-30 — Oren — f3 closed: judge setup approved, pull request merged
+- Ido approved the f3 setup (D-049) and merged pull request 22. f3 is marked done in `docs/ROADMAP.md`.
+- Still open: whether to add a stronger Gemini model as a robustness check (`docs/OPEN_QUESTIONS.md`).
+
 ## 2026-12-30 — Ido — f2 final run on test, and f7 with all methods (with Claude)
 - Ido ran `notebooks/06_dpo_f2_final_colab.ipynb` once, settings unchanged. DPO test AUC: gpt-5-mini 0.506 [0.475, 0.537], Nemotron 0.565 [0.539, 0.590]. Scores: `results/experiment_logs/f2_dpo/*_final*`. The weak hint for gpt-5-mini on fold 0 did not hold on test.
 - The branch `ido/f7-statistics` now contains f1 and f3 (Oren) and `main`. `results/metrics/f7_detectability.md` and the figure cover all 9 methods on the same 1,192 test answers.
