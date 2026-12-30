@@ -1,0 +1,43 @@
+# LLM judge without training (task f3): zero-shot and few-shot.
+# Runs through the Antigravity CLI in headless mode, on a Google AI Pro plan (no API key).
+# Any change below changes the settings hash, so results of different settings never mix.
+model: gemini-helium-medium   # slug from `agy models`; "medium" is the thinking effort
+
+# Written to <workdir>/.agents/agents/<name>.md. excludeDefaultComponents removes the
+# Antigravity system prompt and default tools, so the judge sees only the text below.
+agent:
+  name: hebrew-judge
+  description: Text classifier that answers only from the given text.
+  system_prompt: You are a careful text classifier. Judge only from the text you are given.
+
+# {examples} is empty in zero-shot mode.
+prompt: |
+  Every text below is a short Hebrew answer written by an AI model. The model got a task in one of two ways:
+  A. The whole prompt was in Hebrew (the task was translated into Hebrew) and asked for an answer in Hebrew.
+  B. The task was in English, and the prompt ended with "Answer in Hebrew."
+  In both cases the answer was limited to 280 characters. Overall, half of the texts are A and half are B.
+  {examples}
+  Decide how likely it is that the following text came from B, the English prompt.
+
+  <text>
+  {text}
+  </text>
+
+  Return "score", an integer from 0 (certainly A, Hebrew prompt) to 100 (certainly B, English prompt). Use the whole range, and 50 only if you see no evidence at all.
+
+examples_intro: "Labeled examples:"
+example: |
+  <text>
+  {text}
+  </text>
+  Origin: {label}
+
+# Few-shot examples: 3 pairs (3 texts per label) from the train split, one pair per task type.
+# Drawn at random with this seed, not picked by hand. Their prompts are never judged.
+few_shot:
+  seed: 20261230
+
+pilot_seed: 20261231   # which train prompts the pilot uses
+workers: 4
+timeout_seconds: 180
+attempts: 3
