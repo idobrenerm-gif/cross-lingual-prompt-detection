@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-30 — Ido — f1: DictaBERT 3-seed script and Colab notebook (with Claude)
+- New `src/training/bert_seeds.py`, `tests/test_bert_seeds.py` and `notebooks/05_dictabert_f1_colab.ipynb`, branch `ido/f1-dictabert-seeds` (on top of `ido/f2-dpo`).
+- d4 settings, 3 seeds per generator, reported as mean and SD. Scored on test (as in d4) and on fold 0 of train, so f2 can be compared with DictaBERT before the test set is used.
+- Checked locally with a stand-in for training; not run on Colab yet. Expected about 30 minutes on a T4 (d4 took 148 to 164 s per model).
+- Next: Ido runs the notebook after f2.
+
 ## 2026-12-30 — Ido — f2: DPO-like training script and a 50-pair trial (with Claude)
 - New `src/training/dpo_c3.py` and `tests/test_dpo_c3.py`, branch `ido/f2-dpo` (on top of `ido/f11-perplexity`). New packages `trl` and `peft`; installing them moved `transformers` from 5.25.0 to 5.27.1.
 - E is "chosen", H is "rejected". Every answer gets the same fixed prefix, because without a prompt trl uses the words both answers share at the start. Score = log-probability in the trained model minus the original model.
