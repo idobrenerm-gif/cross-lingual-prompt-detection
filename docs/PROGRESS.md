@@ -4,6 +4,14 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-30 — Ido — f16: stronger language models improve the prompt-aware detector (with Claude)
+- Oren ran the scoring notebook on Colab (branch `oren/f16-scores`, commit `6896851`). Checked: 4,768 lines per model, sample ids equal to the train part, no missing or non-finite values.
+- Comparison on the c3 train part, out of fold; the test set was not used. Results: `results/metrics/f16_llr_models.md`.
+- AUC, gpt-5-mini | Nemotron: f12 0.581 | 0.642; with Qwen2.5-7B 0.625 | 0.667; with DictaLM 2.0 0.639 | 0.656; with DictaLM 3.0 1.7B 0.621 | 0.660; **all four ratios together (`f12_all`) 0.661 | 0.675**.
+- `f12_all` minus f12: +0.080 [+0.062, +0.097] and +0.033 [+0.022, +0.045], Holm p = 0.002 for both. Every candidate is better than f12 for both generators. On length-matched pairs `f12_all` keeps 0.661 | 0.652; with labels swapped within prompts the mean is 0.509 | 0.496.
+- By the rule fixed before the run, `f12_all` goes on. Its AUC is slightly optimistic, as the best of 5 candidates on the same data.
+- Next: f17, with DictaLM 2.0 as the single model. It is the best single model by the averaged AUC, by a very small margin (0.647 vs 0.646 for Qwen2.5-7B). The saved files hold only totals per answer, so f17 needs token-level scores from another GPU run.
+
 ## 2026-12-30 — Ido — f9: Kaggle notebook for repeated DPO runs, not run yet (with Claude)
 - New `notebooks/09_dpo_seeds_f9_kaggle.ipynb`, on Kaggle because Ido's Colab GPU quota ran out. It trains the gpt-5-mini, Nemotron and joint DPO models again with seeds 20261203 and 20261204 (the f1 seeds), f2 settings, and scores the test answers of both generators. With the existing runs that gives 3 seeds per model. Reporting only (D-041).
 - Two trainings run at a time, one per T4. Each process sees one GPU, because with two the trainer would split the batches and change the f2 settings.
