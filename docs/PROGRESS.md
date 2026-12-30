@@ -68,6 +68,20 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - No code, data or results changed; perplexity and DPO have not been run.
 - Next: Oren confirms or changes the plan; then f11.
 
+## 2026-12-30 — Oren — f3: Gemini as an LLM judge without training, zero-shot and few-shot (branch `oren/f3-gemini-judge`)
+- New `src/evaluation/llm_judge.py`, config and prompt in `configs/llm_judge.yaml`, tests in `tests/test_llm_judge.py`. The judge sees one Hebrew answer per call (never the prompt, the generator or the paired answer) and returns 0-100, how likely the answer came from the English prompt; the score is used for AUC like the trained models' scores.
+- Route: `gemini-helium-medium` through the Antigravity CLI (`agy` 1.6.6, headless) on Oren's paid Google AI Pro plan, no API key and no extra payment. The Vertex AI plan was dropped: Google's $300 credit does not pay for Gemini for trials opened on or after 2026-11-16 (https://docs.cloud.google.com/free/docs/free-cloud-features, read 2026-12-30). A custom agent replaces the Antigravity system prompt; its only tool is `finish`, which returns the score. Calls run in a folder outside the repo, so the judge cannot read the labels.
+- Few-shot: 6 examples, 3 train pairs (3 per label), one pair per task type, drawn with a fixed seed. The board says 5; 6 keeps the labels balanced.
+- Protocol: pilot on 20 train answers per mode to check the pipeline; prompt and settings not changed after it; then the full c3 test set once (1,192 answers x 2 modes; the board says 300), same answers as d3 and d4. 2,384 of 2,384 calls ok on the first attempt, about 42 minutes. An earlier pilot attempt returned no scores because the agent lacked the `finish` tool; fixed before any test call.
+- Test AUC [95% CI], zero-shot | few-shot: `gpt-5-mini` 0.517 [0.483, 0.551] | 0.529 [0.492, 0.567]; Nemotron 0.508 [0.472, 0.545] | 0.500 [0.460, 0.540]; both 0.510 [0.486, 0.534] | 0.516 [0.488, 0.542]. No CI excludes 0.5.
+- The examples do not help: few-shot minus zero-shot +0.005 [-0.017, +0.027] on both generators.
+- Against DictaBERT (d4, same answers): Nemotron -0.107 zero-shot and -0.115 few-shot (p < 0.001), joint -0.074 and -0.068 (p <= 0.001). On `gpt-5-mini` the judge is not distinguishable from DictaBERT (-0.031, p 0.19; -0.019, p 0.46). On Nemotron it is also below every d3 baseline and length-only.
+- The judge calls 79-90% of the answers English-prompted, and scores longer answers higher (Spearman +0.18 to +0.31). In Nemotron the longer answers come from the Hebrew prompt (d1), so this lean points the wrong way there. At similar lengths (within 10 characters) no judge CI excludes 0.5.
+- By task type only zero-shot short writing is above chance (`gpt-5-mini` 0.577 [0.514, 0.642]; joint 0.551 [0.502, 0.598]); with 18 such cells and no correction, read it as noise until repeated.
+- Reading: this off-the-shelf model with this prompt does not detect the prompt language; the weak signal needs training. It is one model at one effort level, one prompt and one run per answer; a stronger model or another prompt was not tested. The CLI reports only the model slug, not a pinned version.
+- Output: `results/metrics/f3_llm_judge.{json,md}`, scores in `results/predictions/f3_judge_*_test.jsonl`, raw records in `results/experiment_logs/f3_judge/` and `f3_pilot/`.
+- Next: Ido confirms the f3 choices (`docs/OPEN_QUESTIONS.md`); merge the pull request; Oren marks f3 done on the board.
+
 ## 2026-12-16 — Ido — Repo cleanup for readers (with Claude)
 - `README.md` rewritten: presentations first, then interim results, a map of the repo and how to run.
 - `slides/` now holds one deck per milestone: `proposal.*` and `interim.*`. `interim.pptx` is new; its slide text matches `interim.html`, which is the revised deck (D-046) with the figures embedded. `interim.pdf` re-printed from it.
@@ -215,6 +229,7 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - Placeholder slides, each naming its task, owner, what the guide asks and the source files: pipeline (e6), related work (e1, e2), dataset, EDA, baseline, results, errors (e4), plan (e5).
 - To check: Oren confirms that the "Planned" column matches the proposal as presented. Still missing: the 3-paper table, a pipeline diagram and a d3 vs d4 results figure.
 - Next: e4 (data and results slides) from the d1, d3, d4 and d5 outputs.
+
 ## 2026-12-03 — Oren — e1 related-work research handed to Ido's Claude (`docs/E1_RESEARCH_RUN.md`)
 - Checked what exists: the proposal deck (appendices E1 to E3) already lists 9 papers in the three areas, but their citation counts were never checked on Google Scholar.
 - Wrote `docs/E1_RESEARCH_RUN.md`, a self-contained prompt for Ido's Claude (Ido has more Claude usage left): verify the 9 papers, search for better ones, check citation counts, and propose one paper per area plus a runner-up in a new `docs/RELATED_WORK.md`, with the fields the e2 comparison table needs.
@@ -228,6 +243,7 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - Implications: report per-generator models next to the joint one; the length-controlled analysis planned for f tasks is needed. These are test errors, for reporting only.
 - Ido and Oren reviewed all 30 pairs (review page shared from Claude) and agreed with the groups and the reporting-only rule (D-041). d5 done.
 - Next: the table and 2-3 examples feed the interim error slide (e-tasks).
+
 ## 2026-12-03 — Ido — d4 first DictaBERT run on the c3 split (branch `ido/d4-dictabert`)
 - New script `src/training/bert_c3.py` (`python -m src.training.bert_c3 --out results/metrics/d4_dictabert`), reusing the fine-tuning loop of `src/training/bert_cv.py`. Same protocol as d3: one fit on all of train, scored once on test; one model per generator plus one joint model; the joint model is also scored on each generator's test subset (D-028). Each model is compared with the d3 baselines on the same answers by paired bootstrap over prompts. No train CV (left for f1). Test: `tests/test_bert_c3.py`.
 - Run on Colab (T4) with the new `notebooks/03_dictabert_d4_colab.ipynb`: about 10 minutes in all (164 s, 148 s, 273 s per model). Settings: `dicta-il/dictabert`, 3 epochs, lr 2e-5, batch 16, max length 128 (0.1% of answers truncated; median 41 tokens), seed 20261202, one seed only.
@@ -236,6 +252,7 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - Reading: BERT is the best single model so far, but by a small margin. For Nemotron it finds no more than length and Latin-character features do, which supports "the Nemotron signal is mostly surface features" (d3). For `gpt-5-mini` the signal is weak but now above chance (pilot BERT CI included 0.5). Of the 15 comparisons only those against TF-IDF word survive a Bonferroni correction (p < 0.0033); the rest are suggestive. By task type, short writing is the hardest for every model (CIs include or touch 0.5); brainstorm and open QA carry the signal.
 - Output: `results/metrics/d4_dictabert.{json,md}`, test scores in `results/predictions/d4_dictabert_*_test.jsonl`.
 - Next: d5 (read 30 errors and group them by cause); f1 (full DictaBERT training with tuning and repeated seeds).
+
 ## 2026-12-03 — Oren — d1 data exploration: counts, lengths, H vs E differences (branch `oren/d1-eda`)
 - New notebook `notebooks/01_data_exploration.ipynb` with helpers in `src/evaluation/eda.py` and tests in `tests/test_eda.py` (5 new tests pass; the full suite passes except one `test_generate.py` test that needs the `openai` package, missing in Oren's local environment). Six figures, each with a one-sentence caption in the notebook: `visuals/result_figures/d1_counts.png`, `d1_length_hist.png`, `d1_length_paired_diff.png`, `d1_english_words.png`, `d1_openers_format.png`, `d1_single_feature_auc.png`.
 - Rule used: counts and leakage checks on both splits; every H vs E comparison on the train split only (1,192 prompts), so the test set does not shape feature choices. Agreed by Oren and Ido (D-040).
@@ -414,6 +431,7 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - Oren asked to run the trial again with a GPU, so both DictaLM models could translate the same 10 prompts. When the GPU T4 x2 accelerator was selected in Chrome, Kaggle asked for identity verification through Persona (smartphone or webcam). Oren chose not to verify.
 - Nothing ran. Checked afterwards: the notebook accelerator is still None, and there is no active session.
 - So 24B cannot run on Oren's Kaggle account. The translator is decided in the joint talk (`docs/MODEL_ROLES_MEETING.md`).
+
 ## 2026-12-02 — Ido — b7 smoke tests; pilot runs on gpt-5-mini only (D-030)
 - Smoke test on Ido's Mac, 10 b2 prompts x 2 conditions (`data/raw/generations/b7_smoke/`, branch `ido/b7-smoke-generators`): Mistral returned 402 (the free plan has no API access; we do not pay). Qwen 3.8 27B on Groq: 20 of 20 calls ok, but the Hebrew is weak (made-up words and facts, one answer fully in English, one refusal). Gemma 4 31B on AI Studio: good, correct Hebrew in 2 answers; it writes English reasoning in `<thought>` tags (the script now removes them); every other call got 503.
 - Code on the branch: the script stops a generator at once on 401/402/403 errors; it removes `<think>`/`<thought>` blocks. 31 of 31 tests pass.
