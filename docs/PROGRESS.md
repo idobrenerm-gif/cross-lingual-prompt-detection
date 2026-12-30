@@ -10,7 +10,8 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - Nemotron: below the 12 surface features by 0.048 [0.015, 0.082]. The DPO score mostly follows length (Spearman -0.61): among answers of similar length its AUC is 0.513 [0.466, 0.561], and adding it to length or to the surface features does not help.
 - gpt-5-mini: no significant difference from the surface features (+0.007 [-0.039, +0.054]). Adding the DPO score to them gives +0.033 [+0.001, +0.066], p 0.037, not corrected for several comparisons. A weak hint, not a finding.
 - f7 rerun: on fold 0 the surface features are still the method of the detectability score.
-- Next: decide whether to run `--final` once with these settings, so that DPO is in the test table.
+- Ido decided: one final run with the lecturer's settings, no tuning (train on all of train, score the test set). New `notebooks/06_dpo_f2_final_colab.ipynb`; its cells were checked locally with a stand-in model, not on Colab.
+- Next: Ido runs the notebook once; then rerun f7, which reads the final scores.
 
 ## 2026-12-30 — Ido — f7: statistics and detectability score, code ready before the final results (with Claude)
 - New `src/evaluation/detectability.py` and `tests/test_detectability.py`, branch `ido/f7-statistics` (on top of `ido/f1-dictabert-seeds`). Provisional results: `results/metrics/f7_detectability.md`, figure `visuals/result_figures/f7_auc_by_method.png`.
