@@ -4,6 +4,20 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-30 — Oren — f3: Gemini as an LLM judge without training, zero-shot and few-shot (branch `oren/f3-gemini-judge`)
+- New `src/evaluation/llm_judge.py`, config and prompt in `configs/llm_judge.yaml`, tests in `tests/test_llm_judge.py`. The judge sees one Hebrew answer per call (never the prompt, the generator or the paired answer) and returns 0-100, how likely the answer came from the English prompt; the score is used for AUC like the trained models' scores.
+- Route: `gemini-helium-medium` through the Antigravity CLI (`agy` 1.6.6, headless) on Oren's paid Google AI Pro plan, no API key and no extra payment. The Vertex AI plan was dropped: Google's $300 credit does not pay for Gemini for trials opened on or after 2026-11-16 (https://docs.cloud.google.com/free/docs/free-cloud-features, read 2026-12-30). A custom agent replaces the Antigravity system prompt; its only tool is `finish`, which returns the score. Calls run in a folder outside the repo, so the judge cannot read the labels.
+- Few-shot: 6 examples, 3 train pairs (3 per label), one pair per task type, drawn with a fixed seed. The board says 5; 6 keeps the labels balanced.
+- Protocol: pilot on 20 train answers per mode to check the pipeline; prompt and settings not changed after it; then the full c3 test set once (1,192 answers x 2 modes; the board says 300), same answers as d3 and d4. 2,384 of 2,384 calls ok on the first attempt, about 42 minutes. An earlier pilot attempt returned no scores because the agent lacked the `finish` tool; fixed before any test call.
+- Test AUC [95% CI], zero-shot | few-shot: `gpt-5-mini` 0.517 [0.483, 0.551] | 0.529 [0.492, 0.567]; Nemotron 0.508 [0.472, 0.545] | 0.500 [0.460, 0.540]; both 0.510 [0.486, 0.534] | 0.516 [0.488, 0.542]. No CI excludes 0.5.
+- The examples do not help: few-shot minus zero-shot +0.005 [-0.017, +0.027] on both generators.
+- Against DictaBERT (d4, same answers): Nemotron -0.107 zero-shot and -0.115 few-shot (p < 0.001), joint -0.074 and -0.068 (p <= 0.001). On `gpt-5-mini` the judge is not distinguishable from DictaBERT (-0.031, p 0.19; -0.019, p 0.46). On Nemotron it is also below every d3 baseline and length-only.
+- The judge calls 79-90% of the answers English-prompted, and scores longer answers higher (Spearman +0.18 to +0.31). In Nemotron the longer answers come from the Hebrew prompt (d1), so this lean points the wrong way there. At similar lengths (within 10 characters) no judge CI excludes 0.5.
+- By task type only zero-shot short writing is above chance (`gpt-5-mini` 0.577 [0.514, 0.642]; joint 0.551 [0.502, 0.598]); with 18 such cells and no correction, read it as noise until repeated.
+- Reading: this off-the-shelf model with this prompt does not detect the prompt language; the weak signal needs training. It is one model at one effort level, one prompt and one run per answer; a stronger model or another prompt was not tested. The CLI reports only the model slug, not a pinned version.
+- Output: `results/metrics/f3_llm_judge.{json,md}`, scores in `results/predictions/f3_judge_*_test.jsonl`, raw records in `results/experiment_logs/f3_judge/` and `f3_pilot/`.
+- Next: Ido confirms the f3 choices (`docs/OPEN_QUESTIONS.md`); merge the pull request; Oren marks f3 done on the board.
+
 ## 2026-12-16 — Ido — Repo cleanup for readers (with Claude)
 - `README.md` rewritten: presentations first, then interim results, a map of the repo and how to run.
 - `slides/` now holds one deck per milestone: `proposal.*` and `interim.*`. `interim.pptx` is new; its slide text matches `interim.html`, which is the revised deck (D-046) with the figures embedded. `interim.pdf` re-printed from it.

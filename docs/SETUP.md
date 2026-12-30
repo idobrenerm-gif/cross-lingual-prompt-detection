@@ -38,6 +38,13 @@ cp .env.example .env        # then fill in your own values
 2. **Get API key → Create API key**, and put it in `.env` as `GEMINI_API_KEY`.
 3. Check your active limits on the AI Studio rate-limit page before large runs.
 
+### 2.2.1 Antigravity CLI (LLM judge, f3)
+Runs Gemini from a script on a paid Google AI Pro plan, without an API key. Needed only to re-run `src/evaluation/llm_judge.py run`; the report uses the saved scores.
+1. Install the CLI (https://antigravity.google/docs/getting-started); on Windows, in PowerShell: `irm https://antigravity.google/cli/install.ps1 | iex`. The desktop app does not include it.
+2. Run `agy` once in an empty folder outside the repo and sign in with the Google account that has the plan.
+3. In `agy`, run `/config` and keep **Use AI Credits** off, so nothing is charged beyond the plan. `/usage` shows the remaining quota.
+4. `agy models` must list `gemini-helium-medium`.
+
 ### 2.3 Anthropic (Claude)
 1. Sign in at https://console.anthropic.com.
 2. Add prepaid credits under **Billing** (only when we decide to use Claude as a generator; see open questions).
