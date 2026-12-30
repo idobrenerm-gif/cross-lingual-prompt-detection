@@ -15,6 +15,8 @@ Usage:
   python -m src.evaluation.llm_judge run --split test --run-name f3_judge
   python -m src.evaluation.llm_judge report --split test --run-name f3_judge \
       --out results/metrics/f3_llm_judge
+  # A second judge model with everything else unchanged: add to both commands
+  #   --model gemini-4-neon-medium --run-name f3_judge_neon
 
 Records are appended to results/experiment_logs/<run-name>/<mode>.jsonl. Running the same
 command again judges only missing or failed answers.
@@ -367,6 +369,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=("run", "report", "show-prompt"))
     parser.add_argument("--config", type=Path, default=REPO / "configs/llm_judge.yaml")
+    parser.add_argument("--model", help="judge model instead of the one in the config")
     parser.add_argument("--split", choices=("train", "test"), default="train")
     parser.add_argument("--prompts", type=int, default=None, help="random prompts to use (default: all)")
     parser.add_argument("--modes", nargs="+", choices=MODES, default=list(MODES))
@@ -376,6 +379,8 @@ def main() -> int:
     args = parser.parse_args()
 
     cfg = load_config(args.config)
+    if args.model:
+        cfg["model"] = args.model
     train = bl.load(C3 / "train.jsonl")
     examples = pick_examples(train, cfg["few_shot"]["seed"])
     if args.command == "show-prompt":
