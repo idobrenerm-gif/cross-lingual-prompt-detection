@@ -22,6 +22,7 @@ Nemotron minus gpt-5-mini: +0.075 [+0.035, +0.116], p <0.001.
 | TF-IDF characters + LR | 0.484 | 0.570 |
 | TF-IDF words + LR | 0.476 | 0.534 |
 | Perplexity, untrained Qwen | 0.501 | 0.529 |
+| Qwen, DPO-like training | 0.531 | 0.570 |
 
 ## All methods on test
 

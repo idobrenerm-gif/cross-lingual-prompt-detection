@@ -4,6 +4,14 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-30 — Ido — f2: DPO-like training on folds 1-4, results on fold 0 (with Claude)
+- Ido ran `notebooks/04_dpo_f2_colab.ipynb` (T4, about 13 minutes per generator, the lecturer's settings, one seed). Scores: `results/experiment_logs/f2_dpo/`. Analysis: `src/evaluation/dpo_analysis.py`, report `results/metrics/f2_dpo_fold0.md`. The test set was not used. Committed on `ido/f7-statistics`, because the analysis uses the f7 code.
+- AUC on 240 unseen prompts: gpt-5-mini 0.531 [0.498, 0.564], Nemotron 0.570 [0.541, 0.599]. On prompts seen in training: 0.853 and 0.808, so the model partly memorises.
+- Nemotron: below the 12 surface features by 0.048 [0.015, 0.082]. The DPO score mostly follows length (Spearman -0.61): among answers of similar length its AUC is 0.513 [0.466, 0.561], and adding it to length or to the surface features does not help.
+- gpt-5-mini: no significant difference from the surface features (+0.007 [-0.039, +0.054]). Adding the DPO score to them gives +0.033 [+0.001, +0.066], p 0.037, not corrected for several comparisons. A weak hint, not a finding.
+- f7 rerun: on fold 0 the surface features are still the method of the detectability score.
+- Next: decide whether to run `--final` once with these settings, so that DPO is in the test table.
+
 ## 2026-12-30 — Ido — f7: statistics and detectability score, code ready before the final results (with Claude)
 - New `src/evaluation/detectability.py` and `tests/test_detectability.py`, branch `ido/f7-statistics` (on top of `ido/f1-dictabert-seeds`). Provisional results: `results/metrics/f7_detectability.md`, figure `visuals/result_figures/f7_auc_by_method.png`.
 - Rules fixed before the f1, f2 and f3 results: the score of a generator is the test AUC of one method, the same for both generators, chosen by mean AUC on fold 0 of train. Bootstrap over prompts against chance and against the surface features, exact McNemar per prompt, Holm correction.
