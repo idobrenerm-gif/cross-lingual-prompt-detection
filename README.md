@@ -38,11 +38,14 @@ Course project, *Large Language Models and Their Applications* (Dr. Alexander Ap
 | DictaBERT training run | [notebooks/03_dictabert_d4_colab.ipynb](notebooks/03_dictabert_d4_colab.ipynb) |
 | Baselines | [results/metrics/d3_baselines.md](results/metrics/d3_baselines.md) |
 | Error analysis | [results/metrics/e8_error_groups.md](results/metrics/e8_error_groups.md) |
+| All answer-only methods compared (after the interim) | [results/metrics/f7_detectability.md](results/metrics/f7_detectability.md) |
+| Joint vs per-generator training, transfer between generators | [results/metrics/f4_f5_transfer.md](results/metrics/f4_f5_transfer.md) |
+| Prompt-aware detector, train part only so far | [results/metrics/f16_llr_models.md](results/metrics/f16_llr_models.md) |
 | Pilot study | [docs/PILOT_SUMMARY.md](docs/PILOT_SUMMARY.md) |
 
 Folders: `src/` code, `configs/` prompts and generation settings, `data/` dataset, `results/` metrics and predictions, `visuals/` figures, `tests/` tests.
 
-File prefixes in `results/` and `visuals/` are task codes: `b` pilot, `c` dataset, `d` analysis and first models, `e` interim checks. The full list is in the [roadmap](docs/ROADMAP.md).
+File prefixes in `results/` and `visuals/` are task codes: `b` pilot, `c` dataset, `d` analysis and first models, `e` interim checks, `f` experiments after the interim. The full list is in the [roadmap](docs/ROADMAP.md).
 
 ## Run it
 

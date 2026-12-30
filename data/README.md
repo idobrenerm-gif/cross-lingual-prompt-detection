@@ -157,6 +157,8 @@ Before the full run, a pilot of 200 other prompts (67 open QA, 67 brainstorm, 66
 
 Inputs: `data/processed/b5_pilot_inputs.jsonl`, `data/processed/b5_long_inputs.jsonl`. Results and lessons: `docs/PILOT_SUMMARY.md`.
 
+**Confirmation set (f14), not part of the dataset above.** 600 new prompts, 2,397 of 2,400 answers ok (3 Nemotron answers missing), raw and not cleaned: `data/raw/generations/f14_confirm/`, inputs `data/processed/f14_inputs.jsonl`. Do not read or train on these answers before the detectors are frozen (D-051).
+
 ## Limitations
 
 - **Generated answers were not checked by hand.** Only automatic checks were run on them. The hand check covers the translations only.

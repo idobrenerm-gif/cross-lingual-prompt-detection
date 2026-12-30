@@ -32,6 +32,20 @@ c1_sample:
   review_groups:
     check_1: {open_qa: 10, brainstorm: 10, short_writing: 10}
 
+# Confirmation set (task f14): 600 new prompts, 200 per task type, same
+# eligibility rule, none of the pilot or c1 prompts. Own seed.
+f14_sample:
+  seed: 20261230
+  per_task_type:
+    open_qa: 200
+    brainstorm: 200
+    short_writing: 200
+  exclude: [data/processed/b3_prompts_en.jsonl, data/processed/c1_prompts_en.jsonl]
+  # Same text as an earlier prompt, apart from case or punctuation.
+  exclude_ids: [dolly-2278]
+  review_groups:
+    check_1: {open_qa: 10, brainstorm: 10, short_writing: 10}
+
 # Translators. D-026: Claude translates, through Claude Code on our own plan
 # (not the API). DictaLM 3.0 (24b, 12b) was tried in b3 and is not used.
 models:

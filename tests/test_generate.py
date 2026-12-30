@@ -330,3 +330,17 @@ def test_run_rejects_unknown_condition(tmp_path):
     with pytest.raises(SystemExit):
         generate.run(inputs=inputs, run_name="x", output_root=tmp_path, dry_run=True,
                      conditions=("no_such_condition",))
+
+
+def test_start_template_only_moves_the_language_instruction():
+    import yaml
+
+    load = lambda name: yaml.safe_load((g.REPO_ROOT / "configs" / name).read_text(encoding="utf-8"))
+    end, start = load("prompt_template.yaml"), load("prompt_template_start.yaml")
+    item = {"prompt_en": "Who wrote Hamlet?", "prompt_he": "מי כתב את המלט?"}
+    assert g.build_prompt(item, "en_suffix", start) == (
+        "Answer in Hebrew. Who wrote Hamlet? Keep the answer under 280 characters.")
+    assert g.build_prompt(item, "he_prompt", start) == "ענה בעברית. מי כתב את המלט? שמור על התשובה מתחת ל-280 תווים."
+    for condition in g.CONDITIONS:
+        assert sorted(g.build_prompt(item, condition, start).split()) == sorted(
+            g.build_prompt(item, condition, end).split())
