@@ -394,3 +394,13 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
   - Both modes are scored on the full c3 test set, 1,192 answers (the board said 300).
 - Why: Google's $300 trial credit no longer pays for Gemini for new trials, and the free API tier is too small; the plan costs nothing extra (D-030, free routes). An even number of examples keeps the labels balanced. The full test set allows a comparison with the other methods on the same answers and gives narrower intervals.
 - Not covered: a second, stronger Gemini model as a robustness check (`docs/OPEN_QUESTIONS.md`).
+
+## D-050 — Definition of the detectability score (f7)
+- Date: 2026-12-30
+- By: both (proposed by Ido in f7, confirmed by Oren on 2026-12-30)
+- Status: Active
+- Decision:
+  - The detectability score of a generator is the test AUC of one method, the same for both generators: the method with the highest mean AUC on fold 0 of train, trained on folds 1-4 (`src/evaluation/detectability.py`). Test AUCs never choose the method.
+  - By this rule the method is DictaBERT with the d4 seed. Scores: `gpt-5-mini` 0.548 [0.518, 0.578], Nemotron 0.615 [0.585, 0.645] (`results/metrics/f7_detectability.md`).
+  - Reported with the score: the choice is close (mean fold-0 AUC 0.575 against 0.571 for the 12 surface features). With the mean of 3 DictaBERT seeds (0.570) the surface features would be chosen, with scores 0.534 and 0.609; the conclusion is the same.
+- Why: the rule was fixed before the f1, f2 and f3 results. Taking the best test AUC per generator would be too optimistic, and one method for both keeps the two scores comparable.

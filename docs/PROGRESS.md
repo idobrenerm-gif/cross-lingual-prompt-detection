@@ -4,6 +4,9 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-30 — Oren — f7: definition of the detectability score confirmed
+- Oren confirmed the score as defined and run by Ido (D-050); the question is closed in `docs/OPEN_QUESTIONS.md`. No code or results changed.
+
 ## 2026-12-30 — Oren — f3 closed: judge setup approved, pull request merged
 - Ido approved the f3 setup (D-049) and merged pull request 22. f3 is marked done in `docs/ROADMAP.md`.
 - Still open: whether to add a stronger Gemini model as a robustness check (`docs/OPEN_QUESTIONS.md`).
