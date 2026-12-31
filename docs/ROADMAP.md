@@ -114,7 +114,7 @@ Status: `todo` / `done`.
 | f14 | done | Ido | 2027-01-02 | Models and experiments | Generate a confirmation set of 600 new prompts |
 | f15 | todo | Both | 2027-01-04 | Models and experiments | Proposed: score the frozen detectors once on the confirmation set |
 | f16 | done | Ido | 2026-12-31 | Models and experiments | Improvement 1: likelihood ratio with a stronger language model |
-| f17 | todo | Ido | 2027-01-01 | Models and experiments | Improvement 2: token-level likelihood features instead of the mean only |
+| f17 | done | Ido | 2026-12-31 | Models and experiments | Improvement 2: token-level likelihood features instead of the mean only |
 | f18 | todo | Ido | 2027-01-02 | Models and experiments | Improvement 3: fine-tune DictaBERT on the prompt and the answer together |
 | g1 | todo | Oren | 2027-01-06 | Final presentation | Final figures and tables |
 | g2 | todo | Oren | 2027-01-07 | Final presentation | Slides 1-2: definition, achievements, novelty |
