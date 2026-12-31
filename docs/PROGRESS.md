@@ -4,6 +4,14 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-31 — Ido — f17: result, token features replace f12_all by the rule (with Claude)
+- The notebook ran on Kaggle (T4, commit 4927b7c) and scored all 4,768 train answers. Results: `results/metrics/f17_token_llr.md`. Train only; the test set and f14 were not used.
+- Out-of-fold AUC, `f12_all` to `f17`: gpt-5-mini 0.661 to **0.672** (+0.011 [+0.004, +0.017], Holm p 0.004); Nemotron 0.675 to **0.676** (+0.001 [-0.003, +0.005], p 0.710). The rule fixed before the run picks **`f17`**: a higher average, a significant gain for one generator and no loss.
+- The gain is small and only for gpt-5-mini. For Nemotron the token features add nothing measurable. Length-matched AUC: 0.672 and 0.655; with swapped labels about 0.5.
+- **One check was changed after the scores existed, before any AUC was seen.** The code required a correlation above 0.99 between the summed token ratios and the f16 ratios; it was 0.966, so the run stopped. The log-probabilities themselves agree (0.9998 for each prompt, same token counts, no bias); the f16 totals subtract two separate 8-bit passes in other batches and differ by about 1 nat, which is large next to the ratio. That 8-bit noise is the cause is likely, not proven. The check now requires 0.999 per prompt and 0.95 for the ratio, and still catches swapped prompts and misaligned answers. The decision rule did not change.
+- Extra run after the result, descriptive only: with the DictaLM 2.0 ratio of the new run in place of the f16 one, `f12_all` gets 0.664 and 0.675, and `f17` 0.676 and 0.675. So the gain for gpt-5-mini is not only a cleaner measurement of the ratio.
+- Consequence: scoring the test part and f14 for the frozen detector now also needs token scores of DictaLM 2.0 (`SEALED` in the notebook).
+
 ## 2026-12-31 — Ido — f17: token-level features, code and notebook ready, not run yet (with Claude)
 - Second of the three improvements of D-052. New `src/evaluation/token_llr.py`, `tests/test_token_llr.py` and `notebooks/10_token_llr_f17_gpu.ipynb` (Kaggle or Colab). **No result yet: the token scores do not exist.**
 - Fixed before the run, in the docstring: DictaLM 2.0; five features of the per-token ratio (spread, 3 highest, 3 lowest, first 5 tokens, share of positive tokens); one candidate, `f17` = `f12_all` + these features. It replaces `f12_all` only with a higher averaged AUC, a significant gain for at least one generator and no significant loss. This is stricter than the f16 rule, so that noise does not add features. Train only.

@@ -131,12 +131,21 @@ def load_diffs(rows: list[dict], path: Path) -> list[np.ndarray]:
     return [np.array(saved[r["sample_id"]]["given_en"]) - np.array(saved[r["sample_id"]]["given_he"]) for r in rows]
 
 
-def check_totals(diffs: list[np.ndarray], total: np.ndarray) -> float:
-    """The token values must add up to the f16 ratios of the same model (8-bit runs differ slightly)."""
-    r = float(np.corrcoef([x.sum() for x in diffs], total)[0, 1])
-    if not r > 0.99:
-        raise ValueError(f"the token scores do not match the f16 totals (correlation {r:.3f})")
-    return r
+def check_totals(rows: list[dict], tokens: list[dict], totals: list[dict]) -> dict:
+    """The token values must add up to the f16 totals of the same model.
+
+    f16 subtracts two separate 8-bit passes (prompt + answer, prompt alone) in other batches, so its totals differ by
+    about 1 nat, which is large next to the ratio. Each log-probability must therefore agree closely (> 0.999), the
+    ratio less so (> 0.95; negative if the two prompts were swapped)."""
+    new, old = ({s["sample_id"]: s for s in x} for x in (tokens, totals))
+    a = np.array([[sum(new[r["sample_id"]][f"given_{c}"]) for c in ("en", "he")] for r in rows])
+    b = np.array([[old[r["sample_id"]][f"logp_given_{c}"] for c in ("en", "he")] for r in rows])
+    corr = lambda x, y: float(np.corrcoef(x, y)[0, 1])
+    out = {"given_en": corr(a[:, 0], b[:, 0]), "given_he": corr(a[:, 1], b[:, 1]),
+           "ratio": corr(a[:, 0] - a[:, 1], b[:, 0] - b[:, 1])}
+    if not (min(out["given_en"], out["given_he"]) > 0.999 and out["ratio"] > 0.95):
+        raise ValueError(f"the token scores do not match the f16 totals: {out}")
+    return out
 
 
 def choose(report: dict) -> str:
@@ -147,14 +156,15 @@ def choose(report: dict) -> str:
     return "f17" if mean("f17") > mean("f12_all") and gain and not loss else "f12_all"
 
 
-def to_markdown(report: dict, chosen: str, correlation: float) -> str:
+def to_markdown(report: dict, chosen: str, match: dict) -> str:
     cell = lambda x: f"{x['auc']:.3f} [{x['ci95'][0]:.3f}, {x['ci95'][1]:.3f}]"
     md = ["# Token-level likelihood features (f17): train only", "",
           "Out-of-fold scores on the c3 train part; **the test set was not used**. Rules and definitions: docstring of "
           "`src/evaluation/token_llr.py`, fixed before the run. AUC with 95% bootstrap intervals over prompts; `Holm` = "
           "p corrected over the two generators. Sets without a Holm p are descriptive.", "",
           f"Model: `{f16.MODELS[MODEL][0]}` in 8 bits. Correlation of the summed token scores with the f16 totals: "
-          f"{correlation:.4f}.", "", f"Chosen by the rule: **{chosen}**.", "",
+          f"{match['given_en']:.4f} and {match['given_he']:.4f} given the English and the Hebrew prompt, "
+          f"{match['ratio']:.3f} for the ratio.", "", f"Chosen by the rule: **{chosen}**.", "",
           "| generator | features | AUC | minus f12_all [95% CI] | Holm p | length-matched AUC | "
           "labels swapped: mean (range) |", "|---|---|---|---|---|---|---|"]
     for g, sets in report.items():
@@ -190,7 +200,7 @@ def main() -> int:
               "llr": f12.cached_llr(rows, d.PRED / "f12_llr_train.jsonl"),
               **{m: f12.cached_llr(rows, f16.llr_path(m)) for m in f16.MODELS}}
     diffs = load_diffs(rows, path)
-    correlation = check_totals(diffs, blocks[MODEL][:, 0])
+    match = check_totals(rows, load(path), load(f16.llr_path(MODEL)))
     blocks["tokens"] = np.array([token_features(x) for x in diffs])
     report = {}
     for g in d.GENS:
@@ -199,8 +209,8 @@ def main() -> int:
     d.add_holm([r["f17"]["vs_f12_all"] for r in report.values()])
     chosen = choose(report)
     args.out.with_suffix(".json").write_text(
-        json.dumps({"chosen": chosen, "total_correlation": correlation, "generators": report}, indent=1), encoding="utf-8")
-    md = to_markdown(report, chosen, correlation)
+        json.dumps({"chosen": chosen, "total_correlation": match, "generators": report}, indent=1), encoding="utf-8")
+    md = to_markdown(report, chosen, match)
     args.out.with_suffix(".md").write_text(md, encoding="utf-8")
     print(md)
     return 0

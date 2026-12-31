@@ -52,10 +52,16 @@ def test_token_features():
 
 
 def test_totals_must_match_f16():
-    diffs = [np.array([1., 2]), np.array([-3.]), np.array([0.5, 0, 0])]
-    assert f17.check_totals(diffs, np.array([3.01, -3, 0.5])) > 0.99
+    rows = [{"sample_id": str(i)} for i in range(4)]
+    en, he = [-10., -50, -90, -200], [-12., -47, -91, -196]
+    tokens = [{"sample_id": str(i), "given_en": [a, 0.], "given_he": [b, 0.]} for i, (a, b) in enumerate(zip(en, he))]
+    saved = lambda x, y: [{"sample_id": str(i), "logp_given_en": a + 0.1 * (i % 2), "logp_given_he": b}
+                          for i, (a, b) in enumerate(zip(x, y))]
+    assert f17.check_totals(rows, tokens, saved(en, he))["ratio"] > 0.95
     with pytest.raises(ValueError):
-        f17.check_totals(diffs, np.array([-3., 3, 0]))
+        f17.check_totals(rows, tokens, saved(he, en))  # the two prompts swapped
+    with pytest.raises(ValueError):
+        f17.check_totals(rows, tokens, saved(en[::-1], he[::-1]))  # answers misaligned
 
 
 @pytest.mark.parametrize("a, b, expected", [
