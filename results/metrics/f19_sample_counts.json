@@ -1,0 +1,25 @@
+{
+  "seed": 20261231,
+  "candidates": 1192,
+  "unflagged": 1192,
+  "time_sensitive_dropped": 0,
+  "eligible_per_task_type": {
+    "brainstorm": 396,
+    "open_qa": 399,
+    "short_writing": 397
+  },
+  "sampled": 200,
+  "sampled_per_task_type_and_source": {
+    "brainstorm/dolly": 56,
+    "brainstorm/no_robots": 11,
+    "open_qa/dolly": 57,
+    "open_qa/no_robots": 10,
+    "short_writing/dolly": 17,
+    "short_writing/no_robots": 49
+  },
+  "review_groups": {
+    "check_1": 30,
+    "none": 161,
+    "trial": 9
+  }
+}

@@ -7,6 +7,7 @@ Format: `- [YYYY-MM-DD, raised by Name] Question — context / owner`
 
 ## Open
 
+- [2026-12-31, Ido] f19, translation control with a second translator (`docs/F19_TRANSLATION_CONTROL.md`), prepared but not approved: (a) does Oren agree to the rules and to running the Gemini translation on Oren's plan? (b) Claude suggests doing it instead of f18, because of the freeze on 2027-01-05; that would change D-052. It would also settle part of point (d) of 2026-12-26 below. — owner: Ido + Oren
 - [2026-12-30, Ido] New split of the open tasks, at Ido's request: generation and training go to Ido, statistics and analysis to Oren. Moved: f6 and f14 to Ido; f10 and g4 to Oren. f9 and f15 stay shared, with each person's part written in the task on the board. This also bears on point (e) of 2026-12-26 below. OK with Oren? — owner: Oren
 - [2026-12-30, Ido] f14 has 1,197 of 1,200 Nemotron answers; three prompts lack one of the two answers. Claude suggests leaving these three prompts out for Nemotron, and applying the c3 cleaning rules to the whole set. To be written into the f15 rules before the run. — owner: Oren
 - [2026-12-30, Ido] f15: which frozen version of each detector is scored on the confirmation set, and what counts as success? Oren writes this before the run (task text on the board). The set itself is approved (D-051). — owner: Ido + Oren

@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-31 — Ido — f19 (proposed): translation control prepared, nothing translated or generated (with Claude)
+- Idea by Ido: translate some prompts again with another model and check whether the f16 signal survives. All Hebrew prompts so far were translated by Claude. Plan and analysis rules: `docs/F19_TRANSLATION_CONTROL.md`.
+- Sample: 200 c3 train prompts, seed 20261231, `data/processed/f19_prompts_en.jsonl` (new `--stage f19` in `translation_sample.py`).
+- Second translator: `gemini-4-neon-medium` (Ido's choice) through the Antigravity CLI, with the c1 instruction (`--model gemini` in `translate_prompts.py`). `llm_judge.py`: the reading of the CLI output is now a shared function; the judge itself does not change.
+- Checked: all 108 tests pass, among them that the settings hash of the Claude translations is unchanged. Not checked: a real call, because the CLI is not installed on Ido's Mac.
+- Next: Oren approves or changes the rules (`docs/OPEN_QUESTIONS.md`), then runs the 9-prompt trial. The scoring and analysis code is still to be written.
+
 ## 2026-12-31 — Ido — f6: placement answers generated, not analyzed yet (with Claude)
 - `data/raw/generations/f6_start/`: 596 of 596 ok for both generators (298 c3 test prompts x 2 conditions), nothing missing. Generation ended on 2026-12-30. Nemotron needed several passes; its 67 failed attempts (63 rate limits, 2 empty answers, 1 timeout, 1 token limit) stay in the file as `error` lines.
 - Technical checks only: one ok answer per sample id, all prompts from `f6_inputs.jsonl`, every answer ended with `stop`, one served model and one settings hash per generator (`b81f5ea71990ca98`, `37e79cad4a18d866`; they differ from c2 because the prompt wording is part of the hash). No answer lacks Hebrew letters; 4 (gpt-5-mini) and 10 (Nemotron) are over 280 characters.

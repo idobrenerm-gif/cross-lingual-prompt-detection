@@ -46,6 +46,19 @@ f14_sample:
   review_groups:
     check_1: {open_qa: 10, brainstorm: 10, short_writing: 10}
 
+# Translation control (task f19, proposed): 200 c3 train prompts, translated again
+# by a different model. `only` limits the pool to that file. Rules: docs/F19_TRANSLATION_CONTROL.md
+f19_sample:
+  seed: 20261231
+  per_task_type:
+    open_qa: 67
+    brainstorm: 67
+    short_writing: 66
+  only: data/processed/c3/train.jsonl
+  review_groups:
+    trial: {open_qa: 3, brainstorm: 3, short_writing: 3}
+    check_1: {open_qa: 10, brainstorm: 10, short_writing: 10}
+
 # Translators. D-026: Claude translates, through Claude Code on our own plan
 # (not the API). DictaLM 3.0 (24b, 12b) was tried in b3 and is not used.
 models:
@@ -55,6 +68,12 @@ models:
     # Each reply records the model that Claude Code reports.
     model: claude-opus-5-5
     effort: medium
+  # Second translator, for f19 only: not a generator, not part of the detector, not Claude.
+  # Runs through the Antigravity CLI on Oren's plan, like the f3 judge (docs/SETUP.md, 2.2.1).
+  gemini:
+    backend: antigravity
+    model: gemini-4-neon-medium   # "medium" is the thinking effort
+    timeout_seconds: 180
   # Official DictaLM 3.0 GGUF files, pinned by Hugging Face revision.
   24b:
     repo: dicta-il/DictaLM-3.0-24B-Thinking-GGUF

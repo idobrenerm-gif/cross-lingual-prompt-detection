@@ -10,6 +10,7 @@ from src.data.translate_prompts import (
     build_messages,
     check_translation,
     run_settings,
+    settings_hash,
     strip_reasoning,
     translate_all,
     translate_one,
@@ -324,3 +325,47 @@ def test_c1_sample_excludes_pilot_and_is_balanced():
     assert all(is_eligible(by_id[i]) for i in ids)
     assert sum(r["review_group"] == "check_1" for r in sample) == 30
     assert sample_prompts(candidates[::-1], settings, pilot) == sample
+
+
+def test_f19_sample_is_train_only_and_reproducible():
+    from src.data.translation_sample import REPO_ROOT, load_candidates
+    settings = CONFIG["f19_sample"]
+    sample = sample_prompts(load_candidates(settings), settings)
+    assert sample == read_jsonl(REPO_ROOT / "data/processed/f19_prompts_en.jsonl")
+    ids = {r["prompt_id"] for r in sample}
+    test_ids = {r["prompt_id"] for r in read_jsonl(REPO_ROOT / "data/processed/c3/test.jsonl")}
+    assert len(ids) == 200 and not ids & test_ids
+    c1 = {r["prompt_id"]: r["source_prompt_en"] for r in read_jsonl(REPO_ROOT / "data/processed/c1_prompts_en.jsonl")}
+    assert all(c1[r["prompt_id"]] == r["source_prompt_en"] for r in sample)
+
+
+def test_gemini_gets_the_same_instruction_and_claude_is_unchanged():
+    gemini, claude = run_settings(CONFIG, "gemini"), run_settings(CONFIG, "claude")
+    prompt = "What is the capital of France?"
+    assert build_messages(gemini, prompt) == build_messages(claude, prompt)
+    done = read_jsonl(SAMPLE_PATH.with_name("c1_translations.jsonl"))[0]
+    assert settings_hash(claude) == done["settings_hash"]
+
+
+def test_gemini_caller_reads_the_translation_and_checks_the_model(monkeypatch):
+    import types
+
+    from src.data import translate_prompts as tp
+    from src.evaluation import llm_judge as lj
+
+    served = {"model": "gemini-4-neon-medium"}
+
+    def fake_run(command, **kwargs):
+        events = [{"event": "init", "init": {"model": served["model"]}},
+                  {"event": "result", "result": {"status": "SUCCESS",
+                   "structured_output": {"translation": "מהי בירת צרפת?"}}}]
+        return types.SimpleNamespace(stdout="\n".join(map(json.dumps, events)), stderr="", returncode=0)
+
+    monkeypatch.setattr(lj, "find_agy", lambda: "agy")
+    monkeypatch.setattr(lj, "check_no_paid_credits", lambda: None)
+    monkeypatch.setattr(tp.subprocess, "run", fake_run)
+    settings = run_settings(CONFIG, "gemini")
+    call = tp.make_gemini_caller(settings["model"])
+    assert translate_one(_prompt(), settings, call)["translation_he"] == "מהי בירת צרפת?"
+    served["model"] = "another-model"
+    assert translate_one(_prompt(), settings, call)["status"] == "error"

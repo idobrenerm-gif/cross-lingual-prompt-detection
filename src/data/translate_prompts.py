@@ -5,6 +5,7 @@ The translator is Claude, run through Claude Code on our own plan (D-026):
 (`claude auth login`). Any ANTHROPIC_* variable is removed before the call,
 so it never uses an API key. The DictaLM models (`--model 12b` or `24b`) need a
 running llama.cpp server; notebooks/02_translate_prompts_gpu.ipynb starts it.
+`--model gemini` (task f19 only) runs through the Antigravity CLI, like the f3 judge.
 
 Usage (from the repo root):
     python -m src.data.translate_prompts translate --model claude --group trial \
@@ -72,8 +73,17 @@ CLAUDE_CODE_FLAGS = [
 ]
 
 
+GEMINI_AGENT = {"name": "hebrew-translator", "description": "Translates one prompt into Hebrew."}
+GEMINI_SCHEMA = {"type": "object", "properties": {"translation": {"type": "string"}},
+                 "required": ["translation"]}
+
+
 def is_claude(settings: dict) -> bool:
     return settings["model"].get("backend") == "claude_code"
+
+
+def is_gemini(settings: dict) -> bool:
+    return settings["model"].get("backend") == "antigravity"
 
 
 def run_settings(config: dict, model_key: str) -> dict:
@@ -82,6 +92,9 @@ def run_settings(config: dict, model_key: str) -> dict:
     if model.get("backend") == "claude_code":
         # Claude Code does not expose temperature or seed.
         runtime, sampling = {"claude_code_flags": CLAUDE_CODE_FLAGS}, {}
+    elif model.get("backend") == "antigravity":
+        # The CLI does not expose temperature or seed either.
+        runtime, sampling = {"agent": GEMINI_AGENT, "schema": GEMINI_SCHEMA}, {}
     else:
         runtime, sampling = config["runtime"], config["sampling"]
     return {
@@ -107,8 +120,8 @@ def build_messages(settings: dict, prompt: str) -> list[dict]:
         content = settings["user_template"].strip().replace("{prompt}", text)
         return {"role": "user", "content": content}
 
-    if is_claude(settings):
-        # Claude Code takes one message, so the examples go in the system prompt.
+    if is_claude(settings) or is_gemini(settings):
+        # Both command-line tools take one message, so the examples go in the system prompt.
         examples = "\n\n".join(
             f"<example>\n{user_turn(e['en'])['content']}\n<translation>{e['he']}</translation>\n</example>"
             for e in settings["examples"]
@@ -353,6 +366,41 @@ def make_claude_code_caller(model: dict, exe: str | None = None, timeout: int = 
     return call
 
 
+def make_gemini_caller(model: dict) -> CallModel:
+    """Translate through the Antigravity CLI, with the clean agent of the f3 judge."""
+    from src.evaluation import llm_judge as lj
+
+    exe = lj.find_agy()
+    lj.check_no_paid_credits()
+    workdir = Path(tempfile.mkdtemp(prefix="f19_gemini_"))
+
+    def call(messages: list[dict], sampling: dict) -> dict:
+        lj.prepare_workdir({"agent": GEMINI_AGENT | {"system_prompt": messages[0]["content"]}}, workdir)
+        schema = workdir / "schema.json"
+        schema.write_text(json.dumps(GEMINI_SCHEMA), encoding="utf-8")
+        done = subprocess.run(
+            [exe, "--agent", GEMINI_AGENT["name"], "--model", model["model"], "--output-format",
+             "stream-json", "--json-schema", str(schema), "-p", messages[1]["content"]],
+            cwd=workdir, stdin=subprocess.DEVNULL, capture_output=True, encoding="utf-8",
+            errors="replace", timeout=model["timeout_seconds"],
+        )
+        try:
+            served, result = lj.final_result(done.stdout)
+        except ValueError as exc:
+            raise RuntimeError(f"{exc} | exit {done.returncode} | {done.stderr.strip()[-200:]}") from exc
+        if served != model["model"]:
+            raise RuntimeError(f"served model {served!r}, expected {model['model']!r}")
+        return {
+            "content": (result.get("structured_output") or {}).get("translation") or "",
+            "reasoning": None,
+            "finish_reason": "stop",
+            "completion_tokens": (result.get("usage") or {}).get("output_tokens"),
+            "server_model": served,
+        }
+
+    return call
+
+
 def main(argv: list[str] | None = None) -> int:
     config = load_config()
     parser = argparse.ArgumentParser(description="Translate the English prompts into Hebrew.")
@@ -386,6 +434,8 @@ def main(argv: list[str] | None = None) -> int:
     settings = run_settings(config, args.model)
     if is_claude(settings):
         caller = make_claude_code_caller(settings["model"])
+    elif is_gemini(settings):
+        caller = make_gemini_caller(settings["model"])
     else:
         caller = make_server_caller(args.base_url)
     if args.redo and not args.redo_reason:
