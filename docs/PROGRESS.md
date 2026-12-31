@@ -4,6 +4,16 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-31 — Oren — f3 robustness check: Gemini Neon gives the same conclusion (with Claude)
+- The run followed the rules written on 2026-12-30: one extra model, `gemini-4-neon-medium`, everything else as for Helium (D-049). All 1,192 test answers scored in both modes. Branch `oren/f3-neon`, pull request 31 (not merged yet).
+- Test AUC, Neon (Helium): gpt-5-mini zero-shot 0.531 (0.517), few-shot 0.539 (0.529); Nemotron zero-shot 0.524 (0.508), few-shot 0.519 (0.500). Neon is 0.010 to 0.019 higher in every cell, but no difference is significant (p 0.25 to 0.49).
+- Neon is not shown to beat chance: after Holm over the 4 cells the smallest p is 0.12. Without the correction one interval is just above 0.5 (gpt-5-mini few-shot, [0.503, 0.574]); report it with the correction.
+- On Nemotron Neon is below the 12 surface features and DictaBERT (p <= 0.001 for both, both modes); on gpt-5-mini no difference is significant. Examples do not help (few-shot minus zero-shot +0.008 and -0.005).
+- The two judges rank the answers alike (Spearman 0.72 to 0.81), and both call most answers English.
+- Results: `results/metrics/f3_llm_judge_neon.md`, `results/metrics/f3_judge_neon_vs_helium.md`. New in `src/evaluation/llm_judge.py`: `--model` and `compare`. f7 covers Helium only and was not changed.
+- Checked: AUCs recomputed from the raw calls; full test suite passed (one test skipped, `peft` is not installed on Oren's computer). The run was spread over several quota windows and one restart; calls that failed on quota or restart were sent again.
+- Next: Ido confirms whether Neon goes into the final (`docs/OPEN_QUESTIONS.md`).
+
 ## 2026-12-31 — Ido — f9: DPO models with 3 seeds, results (with Claude)
 - The Kaggle notebook ran (T4 x2, commit bc891f7): six trainings, none failed. With the f2 runs that is 3 seeds per model. New `src/evaluation/dpo_seeds.py`; results in `results/metrics/f9_dpo_seeds.md`. Test answers, reporting only (D-041).
 - Mean test AUC (SD over seeds) on gpt-5-mini | Nemotron answers: trained on gpt-5-mini 0.506 (0.001) | 0.542 (0.003); on Nemotron 0.499 (0.002) | 0.564 (0.004); joint 0.501 (0.002) | 0.565 (0.001).
