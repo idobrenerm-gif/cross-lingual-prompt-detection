@@ -15,6 +15,9 @@ Usage:
   python -m src.evaluation.llm_judge run --split test --run-name f3_judge
   python -m src.evaluation.llm_judge report --split test --run-name f3_judge \
       --out results/metrics/f3_llm_judge
+  # A second judge model with everything else unchanged: add to both commands
+  #   --model gemini-4-neon-medium --run-name f3_judge_neon
+  # then: compare --run-name f3_judge_neon --out results/metrics/f3_judge_neon_vs_helium
 
 Records are appended to results/experiment_logs/<run-name>/<mode>.jsonl. Running the same
 command again judges only missing or failed answers.
@@ -363,19 +366,61 @@ def to_markdown(rep: dict) -> str:
     return "\n".join(md)
 
 
+def compare_runs(run: str, other: str) -> str:
+    """Two judge models on the same test answers: AUC difference, and `run` against chance."""
+    from src.evaluation.detectability import add_holm
+
+    rows = bl.load(C3 / "test.jsonl")
+
+    def scores(name: str, mode: str) -> np.ndarray:
+        saved = {r["sample_id"]: r["score_en_suffix"] for r in bl.load(PRED / f"{name}_{mode}_joint_test.jsonl")}
+        return np.array([saved[r["sample_id"]] for r in rows])
+
+    md = [f"# Second judge model (f3): {run} against {other}, test split", "",
+          "Paired bootstrap over prompts. Holm: over the 4 tests against chance (2 generators, 2 modes).", "",
+          f"| scored on | mode | AUC {run} | AUC {other} | difference [95% CI] | p | {run} above chance, p | Holm p |",
+          "|---|---|---|---|---|---|---|---|"]
+    table = []
+    for gen in e8.GENS + ("joint",):
+        idx = [i for i, r in enumerate(rows) if gen in ("joint", r["generator"])]
+        sub = [rows[i] for i in idx]
+        for mode in MODES:
+            a, b = scores(run, mode)[idx], scores(other, mode)[idx]
+            y = bl.labels(sub)
+            table.append((gen, mode, bl.roc_auc_score(y, a), bl.roc_auc_score(y, b),
+                          bl.paired_auc_diff(sub, a, b), bl.paired_auc_diff(sub, a, np.zeros(len(a)))["p"]))
+    tests = [{"p": t[5]} for t in table if t[0] != "joint"]
+    add_holm(tests)
+    adjusted = [t["p_holm"] for t in tests] + ["", ""]
+    for (gen, mode, auc_a, auc_b, d, p), h in zip(table, adjusted):
+        md.append(f"| {gen} | {mode} | {auc_a:.3f} | {auc_b:.3f} | {d['diff']:+.3f} [{d['ci95'][0]:+.3f}, "
+                  f"{d['ci95'][1]:+.3f}] | {d['p']:.3f} | {p:.3f} | {h if h == '' else format(h, '.3f')} |")
+    return "\n".join(md)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("run", "report", "show-prompt"))
+    parser.add_argument("command", choices=("run", "report", "compare", "show-prompt"))
     parser.add_argument("--config", type=Path, default=REPO / "configs/llm_judge.yaml")
+    parser.add_argument("--model", help="judge model instead of the one in the config")
     parser.add_argument("--split", choices=("train", "test"), default="train")
     parser.add_argument("--prompts", type=int, default=None, help="random prompts to use (default: all)")
     parser.add_argument("--modes", nargs="+", choices=MODES, default=list(MODES))
     parser.add_argument("--run-name", default="f3_pilot")
+    parser.add_argument("--other-run", default="f3_judge", help="compare: the run to compare with")
     parser.add_argument("--workdir", type=Path, default=Path.home() / "agy-judge")
     parser.add_argument("--out", type=Path, help="report prefix (.json, .md)")
     args = parser.parse_args()
 
+    if args.command == "compare":
+        md = compare_runs(args.run_name, args.other_run)
+        if args.out:
+            args.out.with_suffix(".md").write_text(md + "\n", encoding="utf-8")
+        print(md)
+        return 0
     cfg = load_config(args.config)
+    if args.model:
+        cfg["model"] = args.model
     train = bl.load(C3 / "train.jsonl")
     examples = pick_examples(train, cfg["few_shot"]["seed"])
     if args.command == "show-prompt":
