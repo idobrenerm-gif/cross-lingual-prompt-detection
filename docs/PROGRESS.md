@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-31 — Ido — f17: token-level features, code and notebook ready, not run yet (with Claude)
+- Second of the three improvements of D-052. New `src/evaluation/token_llr.py`, `tests/test_token_llr.py` and `notebooks/10_token_llr_f17_gpu.ipynb` (Kaggle or Colab). **No result yet: the token scores do not exist.**
+- Fixed before the run, in the docstring: DictaLM 2.0; five features of the per-token ratio (spread, 3 highest, 3 lowest, first 5 tokens, share of positive tokens); one candidate, `f17` = `f12_all` + these features. It replaces `f12_all` only with a higher averaged AUC, a significant gain for at least one generator and no significant loss. This is stricter than the f16 rule, so that noise does not add features. Train only.
+- The same script can score the c3 test part and f14 with the four models of `f12_all`, so that the frozen detector needs no further GPU run. This is off in the notebook (`SEALED = False`) until both agree; the files would stay unused until the freeze.
+- Checked: with Qwen2.5-0.5B on 12 train answers the token values add up to the saved f12 totals (largest difference 0.0004); the tokenizers of the three f16 models split every answer of train, test and f14 the same way after both prompts; the comparison ran end to end on made-up token values, which were not kept, and gives the f16 AUCs for `f12_all` (0.661 and 0.675); the notebook's job cell ran with a stand-in for the scoring. Not checked: the run on a GPU.
+- Next: Ido runs the notebook and unzips the result, then `python -m src.evaluation.token_llr --out results/metrics/f17_token_llr`.
+
 ## 2026-12-31 — Ido — f6: placement answers generated, not analyzed yet (with Claude)
 - `data/raw/generations/f6_start/`: 596 of 596 ok for both generators (298 c3 test prompts x 2 conditions), nothing missing. Generation ended on 2026-12-30. Nemotron needed several passes; its 67 failed attempts (63 rate limits, 2 empty answers, 1 timeout, 1 token limit) stay in the file as `error` lines.
 - Technical checks only: one ok answer per sample id, all prompts from `f6_inputs.jsonl`, every answer ended with `stop`, one served model and one settings hash per generator (`b81f5ea71990ca98`, `37e79cad4a18d866`; they differ from c2 because the prompt wording is part of the hash). No answer lacks Hebrew letters; 4 (gpt-5-mini) and 10 (Nemotron) are over 280 characters.
