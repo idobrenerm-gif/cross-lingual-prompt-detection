@@ -4,6 +4,13 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-31 — Ido — f19 (proposed): translation control prepared, nothing translated or generated (with Claude)
+- Idea by Ido: translate some prompts again with another model and check whether the f16 signal survives. All Hebrew prompts so far were translated by Claude. Plan and analysis rules: `docs/F19_TRANSLATION_CONTROL.md`.
+- Sample: 200 c3 train prompts, seed 20261231, `data/processed/f19_prompts_en.jsonl` (new `--stage f19` in `translation_sample.py`).
+- Second translator: `gemini-4-neon-medium` (Ido's choice) through the Antigravity CLI, with the c1 instruction (`--model gemini` in `translate_prompts.py`). `llm_judge.py`: the reading of the CLI output is now a shared function; the judge itself does not change.
+- Checked: all 108 tests pass, among them that the settings hash of the Claude translations is unchanged. Not checked: a real call, because the CLI is not installed on Ido's Mac.
+- Next: Oren approves or changes the rules (`docs/OPEN_QUESTIONS.md`), then runs the 9-prompt trial. The scoring and analysis code is still to be written.
+
 ## 2026-12-31 — Ido — f9: DPO models with 3 seeds, results (with Claude)
 - The Kaggle notebook ran (T4 x2, commit bc891f7): six trainings, none failed. With the f2 runs that is 3 seeds per model. New `src/evaluation/dpo_seeds.py`; results in `results/metrics/f9_dpo_seeds.md`. Test answers, reporting only (D-041).
 - Mean test AUC (SD over seeds) on gpt-5-mini | Nemotron answers: trained on gpt-5-mini 0.506 (0.001) | 0.542 (0.003); on Nemotron 0.499 (0.002) | 0.564 (0.004); joint 0.501 (0.002) | 0.565 (0.001).

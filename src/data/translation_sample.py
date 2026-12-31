@@ -4,13 +4,14 @@ Usage (from the repo root):
     python -m src.data.translation_sample            # b3 pilot sample
     python -m src.data.translation_sample --stage c1 # final list (D-035)
     python -m src.data.translation_sample --stage f14 # confirmation set
+    python -m src.data.translation_sample --stage f19 # translation control (train prompts)
 
 Reads the b1 candidate pool, drops flagged and time-sensitive prompts, and
 draws a fixed-seed sample per task type (see configs/translation.yaml).
 Review groups are assigned here, before any translation exists, so the
 hand-checked prompts cannot be picked by how their translations look.
 
-Writes (with --stage c1 or f14: <stage>_prompts_en.jsonl and <stage>_sample_counts.json):
+Writes (with another --stage: <stage>_prompts_en.jsonl and <stage>_sample_counts.json):
 - data/processed/b3_prompts_en.jsonl        the sampled English prompts
 - results/metrics/b3_sample_counts.json     pool and sample counts
 """
@@ -130,6 +131,14 @@ def count_summary(candidates: list[dict], sample: list[dict], settings: dict) ->
     }
 
 
+def load_candidates(settings: dict) -> list[dict]:
+    candidates = read_jsonl(CANDIDATES_PATH)
+    if "only" not in settings:
+        return candidates
+    ids = {r["prompt_id"] for r in read_jsonl(REPO_ROOT / settings["only"])}
+    return [c for c in candidates if prompt_id(c) in ids]
+
+
 def load_exclude(settings: dict) -> frozenset[str]:
     files = settings.get("exclude") or []
     files = [files] if isinstance(files, str) else files
@@ -147,11 +156,11 @@ def stage_paths(stage: str) -> tuple[Path, Path]:
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Sample prompts to translate.")
-    parser.add_argument("--stage", default="b3", choices=["b3", "c1", "f14"])
+    parser.add_argument("--stage", default="b3", choices=["b3", "c1", "f14", "f19"])
     args = parser.parse_args(argv)
 
     settings = load_config()["sample" if args.stage == "b3" else f"{args.stage}_sample"]
-    candidates = read_jsonl(CANDIDATES_PATH)
+    candidates = load_candidates(settings)
     exclude = load_exclude(settings)
     sample = sample_prompts(candidates, settings, exclude)
     sample_path, counts_path = stage_paths(args.stage)

@@ -112,8 +112,8 @@ def settings_hash(cfg: dict, examples: list[dict]) -> str:
     return hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
-def parse_events(stdout: str) -> dict:
-    """Turn the CLI's stream-json output into one result; raise ValueError if unusable."""
+def final_result(stdout: str) -> tuple[str | None, dict]:
+    """(served model, result) from the CLI's stream-json output; ValueError if unusable."""
     events = [json.loads(line) for line in stdout.splitlines() if line.startswith("{")]
     init = next((e["init"] for e in events if e["event"] == "init"), {})
     result = next((e["result"] for e in events if e["event"] == "result"), None)
@@ -122,10 +122,15 @@ def parse_events(stdout: str) -> dict:
     steps = {e["step_update"]["step_type"] for e in events if e["event"] == "step_update"}
     if steps - PLAIN_STEPS:
         raise ValueError(f"unexpected steps: {sorted(steps - PLAIN_STEPS)}")
+    return init.get("model"), result
+
+
+def parse_events(stdout: str) -> dict:
+    model, result = final_result(stdout)
     score = (result.get("structured_output") or {}).get("score")
     if type(score) is not int or not 0 <= score <= 100:
         raise ValueError(f"bad score: {score!r}")
-    return {"score": score, "model": init.get("model"), "usage": result.get("usage"),
+    return {"score": score, "model": model, "usage": result.get("usage"),
             "seconds": result.get("duration_seconds")}
 
 
