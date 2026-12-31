@@ -4,6 +4,14 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-31 — Ido — f9: DPO models with 3 seeds, results (with Claude)
+- The Kaggle notebook ran (T4 x2, commit bc891f7): six trainings, none failed. With the f2 runs that is 3 seeds per model. New `src/evaluation/dpo_seeds.py`; results in `results/metrics/f9_dpo_seeds.md`. Test answers, reporting only (D-041).
+- Mean test AUC (SD over seeds) on gpt-5-mini | Nemotron answers: trained on gpt-5-mini 0.506 (0.001) | 0.542 (0.003); on Nemotron 0.499 (0.002) | 0.564 (0.004); joint 0.501 (0.002) | 0.565 (0.001).
+- The f2 to f5 numbers do not depend on the seed. DPO-like training stays at chance on gpt-5-mini with every seed (each interval includes 0.5) and weak but above 0.5 on Nemotron. Joint training does not help.
+- The SD covers the training seed only. The interval over prompts, about ±0.03 per run, is the uncertainty to report.
+- Checked: the runs differ only in the seed, every run scored all 1,192 test answers, and the AUC computed again from the scores matches each run's file.
+- f9 stays open: Oren's part is unchanged.
+
 ## 2026-12-31 — Ido — f17: result, token features replace f12_all by the rule (with Claude)
 - The notebook ran on Kaggle (T4, commit 4927b7c) and scored all 4,768 train answers. Results: `results/metrics/f17_token_llr.md`. Train only; the test set and f14 were not used.
 - Out-of-fold AUC, `f12_all` to `f17`: gpt-5-mini 0.661 to **0.672** (+0.011 [+0.004, +0.017], Holm p 0.004); Nemotron 0.675 to **0.676** (+0.001 [-0.003, +0.005], p 0.710). The rule fixed before the run picks **`f17`**: a higher average, a significant gain for one generator and no loss.
