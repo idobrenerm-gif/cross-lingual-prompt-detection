@@ -404,3 +404,23 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
   - By this rule the method is DictaBERT with the d4 seed. Scores: `gpt-5-mini` 0.548 [0.518, 0.578], Nemotron 0.615 [0.585, 0.645] (`results/metrics/f7_detectability.md`).
   - Reported with the score: the choice is close (mean fold-0 AUC 0.575 against 0.571 for the 12 surface features). With the mean of 3 DictaBERT seeds (0.570) the surface features would be chosen, with scores 0.534 and 0.609; the conclusion is the same.
 - Why: the rule was fixed before the f1, f2 and f3 results. Taking the best test AUC per generator would be too optimistic, and one method for both keeps the two scores comparable.
+
+## D-051 — f14: generate a confirmation set of 600 new prompts
+- Date: 2026-12-30
+- By: both (stated by Ido on 2026-12-30, who said that Oren approves; proposed by Ido's Claude)
+- Status: Active. Settles the confirmation-set part of point (d) of the open question of 2026-12-26
+- Decision:
+  - 600 new prompts, 200 per task type, with the eligibility rule of D-035 and none of the pilot or c1 prompts (`f14_sample` in `configs/translation.yaml`). Translation and generation use the c1 and c2 settings: 2,400 answers from the same two generators.
+  - Nobody trains on these answers or reads them before the detectors are frozen. Checks before that are technical only: status, served model, settings, counts.
+- Why: the c3 test set has already been scored by 9 methods and used for the error analysis, so a new claim needs answers that no choice has seen.
+- Not covered: which detectors are scored and what counts as success (f15), and the translation control.
+
+## D-052 — Improve the prompt-aware detector before the test set is used
+- Date: 2026-12-30
+- By: both (stated by Ido on 2026-12-30, who said that Oren approves; options proposed by Ido's Claude)
+- Status: Active
+- Decision:
+  - Three attempts to improve f12, one after the other: a stronger language model for the likelihood ratio (f16), token-level likelihood features (f17), and DictaBERT fine-tuned on the prompt and the answer together (f18).
+  - All work and all choices use the c3 train part only. Every attempt is reported, including those that do not help.
+  - After f18 one version is chosen and frozen. Then f12 and f13 are closed with a single run on the test set, and the frozen version goes to f15.
+- Why: a better result is the main goal, and f12 uses a small untrained model and only the total and the mean per answer. The more versions are tried, the more optimistic the train numbers get, so the test set stays closed and the confirmation set (D-051) is the final check.

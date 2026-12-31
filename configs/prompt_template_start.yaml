@@ -1,0 +1,13 @@
+# Placement variation (task f6): the language instruction comes before the prompt.
+# Same wording as configs/prompt_template.yaml (D-024). Only its place changes, and it changes
+# in BOTH conditions, so placement is not a label cue. The length instruction stays at the end.
+length_instruction:
+  en: "Keep the answer under 280 characters."
+  he: "שמור על התשובה מתחת ל-280 תווים."
+
+answer_in_hebrew_suffix: "Answer in Hebrew."
+answer_in_hebrew_suffix_he: "ענה בעברית."
+
+templates:
+  he_prompt: "{suffix_he} {prompt} {length_he}"
+  en_suffix: "{suffix} {prompt} {length_en}"

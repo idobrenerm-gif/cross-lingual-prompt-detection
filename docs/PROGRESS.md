@@ -4,6 +4,118 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-31 — Ido — f9: DPO models with 3 seeds, results (with Claude)
+- The Kaggle notebook ran (T4 x2, commit bc891f7): six trainings, none failed. With the f2 runs that is 3 seeds per model. New `src/evaluation/dpo_seeds.py`; results in `results/metrics/f9_dpo_seeds.md`. Test answers, reporting only (D-041).
+- Mean test AUC (SD over seeds) on gpt-5-mini | Nemotron answers: trained on gpt-5-mini 0.506 (0.001) | 0.542 (0.003); on Nemotron 0.499 (0.002) | 0.564 (0.004); joint 0.501 (0.002) | 0.565 (0.001).
+- The f2 to f5 numbers do not depend on the seed. DPO-like training stays at chance on gpt-5-mini with every seed (each interval includes 0.5) and weak but above 0.5 on Nemotron. Joint training does not help.
+- The SD covers the training seed only. The interval over prompts, about ±0.03 per run, is the uncertainty to report.
+- Checked: the runs differ only in the seed, every run scored all 1,192 test answers, and the AUC computed again from the scores matches each run's file.
+- f9 stays open: Oren's part is unchanged.
+
+## 2026-12-31 — Ido — f17: result, token features replace f12_all by the rule (with Claude)
+- The notebook ran on Kaggle (T4, commit 4927b7c) and scored all 4,768 train answers. Results: `results/metrics/f17_token_llr.md`. Train only; the test set and f14 were not used.
+- Out-of-fold AUC, `f12_all` to `f17`: gpt-5-mini 0.661 to **0.672** (+0.011 [+0.004, +0.017], Holm p 0.004); Nemotron 0.675 to **0.676** (+0.001 [-0.003, +0.005], p 0.710). The rule fixed before the run picks **`f17`**: a higher average, a significant gain for one generator and no loss.
+- The gain is small and only for gpt-5-mini. For Nemotron the token features add nothing measurable. Length-matched AUC: 0.672 and 0.655; with swapped labels about 0.5.
+- **One check was changed after the scores existed, before any AUC was seen.** The code required a correlation above 0.99 between the summed token ratios and the f16 ratios; it was 0.966, so the run stopped. The log-probabilities themselves agree (0.9998 for each prompt, same token counts, no bias); the f16 totals subtract two separate 8-bit passes in other batches and differ by about 1 nat, which is large next to the ratio. That 8-bit noise is the cause is likely, not proven. The check now requires 0.999 per prompt and 0.95 for the ratio, and still catches swapped prompts and misaligned answers. The decision rule did not change.
+- Extra run after the result, descriptive only: with the DictaLM 2.0 ratio of the new run in place of the f16 one, `f12_all` gets 0.664 and 0.675, and `f17` 0.676 and 0.675. So the gain for gpt-5-mini is not only a cleaner measurement of the ratio.
+- Consequence: scoring the test part and f14 for the frozen detector now also needs token scores of DictaLM 2.0 (`SEALED` in the notebook).
+
+## 2026-12-31 — Ido — f17: token-level features, code and notebook ready, not run yet (with Claude)
+- Second of the three improvements of D-052. New `src/evaluation/token_llr.py`, `tests/test_token_llr.py` and `notebooks/10_token_llr_f17_gpu.ipynb` (Kaggle or Colab). **No result yet: the token scores do not exist.**
+- Fixed before the run, in the docstring: DictaLM 2.0; five features of the per-token ratio (spread, 3 highest, 3 lowest, first 5 tokens, share of positive tokens); one candidate, `f17` = `f12_all` + these features. It replaces `f12_all` only with a higher averaged AUC, a significant gain for at least one generator and no significant loss. This is stricter than the f16 rule, so that noise does not add features. Train only.
+- The same script can score the c3 test part and f14 with the four models of `f12_all`, so that the frozen detector needs no further GPU run. This is off in the notebook (`SEALED = False`) until both agree; the files would stay unused until the freeze.
+- Checked: with Qwen2.5-0.5B on 12 train answers the token values add up to the saved f12 totals (largest difference 0.0004); the tokenizers of the three f16 models split every answer of train, test and f14 the same way after both prompts; the comparison ran end to end on made-up token values, which were not kept, and gives the f16 AUCs for `f12_all` (0.661 and 0.675); the notebook's job cell ran with a stand-in for the scoring. Not checked: the run on a GPU.
+- Next: Ido runs the notebook and unzips the result, then `python -m src.evaluation.token_llr --out results/metrics/f17_token_llr`.
+
+## 2026-12-31 — Ido — f6: placement answers generated, not analyzed yet (with Claude)
+- `data/raw/generations/f6_start/`: 596 of 596 ok for both generators (298 c3 test prompts x 2 conditions), nothing missing. Generation ended on 2026-12-30. Nemotron needed several passes; its 67 failed attempts (63 rate limits, 2 empty answers, 1 timeout, 1 token limit) stay in the file as `error` lines.
+- Technical checks only: one ok answer per sample id, all prompts from `f6_inputs.jsonl`, every answer ended with `stop`, one served model and one settings hash per generator (`b81f5ea71990ca98`, `37e79cad4a18d866`; they differ from c2 because the prompt wording is part of the hash). No answer lacks Hebrew letters; 4 (gpt-5-mini) and 10 (Nemotron) are over 280 characters.
+- **No result yet:** no detector was run on these answers. They belong to test prompts, so no detector or setting may be chosen from them.
+- Next: run the frozen detectors on them (after f16 to f18) and compare with the c2 answers to the same prompts. The source-language part of f6 (Russian) is still not decided (`docs/OPEN_QUESTIONS.md`).
+
+## 2026-12-30 — Ido — f14 answers generated, branch merged into `main` (with Claude)
+- `data/raw/generations/f14_confirm/`: gpt-5-mini 1,200 of 1,200 ok, Nemotron 1,197 of 1,200. The three missing Nemotron answers (`dolly-10698` E, `dolly-13543` H, `no_robots-670132d3...` E) kept reaching the 4,096-token limit with an empty answer, so the retries were stopped and the settings were not changed. How to treat those prompts is part of the f15 rules (`docs/OPEN_QUESTIONS.md`).
+- Technical checks only, nobody read the answers (D-051): one ok answer per sample id, all prompts from `f14_inputs.jsonl`, every answer ended with `stop`, one served model and one settings hash per generator, equal to c2 (`5718bb7cd46175a1`, `59f16a4365063205`). Per generator 4 answers have no Hebrew letters; 13 (gpt-5-mini) and 16 (Nemotron) are over 280 characters. Not cleaned yet.
+- f6: gpt-5-mini 596 of 596 ok; Nemotron is still running on Ido's Mac. Those answers are not in the repo yet.
+- Merged `main` into `ido/f12-f14-detectors` (both sides of the four docs files kept) and opened the pull request. README points to the results after the interim; notebooks 02 and 03 clone the renamed repo.
+- Next: commit the f6 answers after a technical check, then f17. Oren: 30 translations in `data/samples/f14_review_check_1.csv` and the f15 rules.
+
+## 2026-12-30 — Ido — f16: stronger language models improve the prompt-aware detector (with Claude)
+- Oren ran the scoring notebook on Colab (branch `oren/f16-scores`, commit `6896851`). Checked: 4,768 lines per model, sample ids equal to the train part, no missing or non-finite values.
+- Comparison on the c3 train part, out of fold; the test set was not used. Results: `results/metrics/f16_llr_models.md`.
+- AUC, gpt-5-mini | Nemotron: f12 0.581 | 0.642; with Qwen2.5-7B 0.625 | 0.667; with DictaLM 2.0 0.639 | 0.656; with DictaLM 3.0 1.7B 0.621 | 0.660; **all four ratios together (`f12_all`) 0.661 | 0.675**.
+- `f12_all` minus f12: +0.080 [+0.062, +0.097] and +0.033 [+0.022, +0.045], Holm p = 0.002 for both. Every candidate is better than f12 for both generators. On length-matched pairs `f12_all` keeps 0.661 | 0.652; with labels swapped within prompts the mean is 0.509 | 0.496.
+- By the rule fixed before the run, `f12_all` goes on. Its AUC is slightly optimistic, as the best of 5 candidates on the same data.
+- Next: f17, with DictaLM 2.0 as the single model. It is the best single model by the averaged AUC, by a very small margin (0.647 vs 0.646 for Qwen2.5-7B). The saved files hold only totals per answer, so f17 needs token-level scores from another GPU run.
+
+## 2026-12-30 — Ido — f9: Kaggle notebook for repeated DPO runs, not run yet (with Claude)
+- New `notebooks/09_dpo_seeds_f9_kaggle.ipynb`, on Kaggle because Ido's Colab GPU quota ran out. It trains the gpt-5-mini, Nemotron and joint DPO models again with seeds 20261203 and 20261204 (the f1 seeds), f2 settings, and scores the test answers of both generators. With the existing runs that gives 3 seeds per model. Reporting only (D-041).
+- Two trainings run at a time, one per T4. Each process sees one GPU, because with two the trainer would split the batches and change the f2 settings.
+- Checked locally: a real training on 8 train prompts with the notebook's own code; the queue, the failure report and the zip with a stand-in for the long trainings. Not checked: the run on Kaggle.
+- Next: Ido runs it once and unzips the result; then mean and standard deviation per model for f9. Oren's part of f9 is unchanged.
+
+## 2026-12-30 — Ido — f16: code and notebook for stronger language models, not run yet (with Claude)
+- First of the three improvements of D-052. New `src/evaluation/llr_models.py`, `tests/test_llr_models.py` and `notebooks/08_llr_models_f16_colab.ipynb`. **No result yet: none of the three models has been run.**
+- Models, fixed before the run: Qwen2.5-7B, DictaLM 2.0 (7B, Hebrew) and DictaLM 3.0 1.7B (Hebrew). The two 7B models run in 8 bits to fit a T4. Candidates, the rule that picks one and the tests are in the docstring of `llr_models.py`. Train only.
+- `prompt_aware.py`: `cached_llr` takes any model and `analyse` any feature sets. `perplexity.answer_losses` now stops on a non-finite loss.
+- Checked: the f12 AUCs are unchanged; scoring 3 prompts again with Qwen2.5-0.5B gives the saved values; the comparison ran end to end on made-up scores, which were not kept; the tokenizers of the three models split every train answer the same way after both prompts. Not checked: 8-bit loading and the notebook itself, which need a GPU.
+- Next: push the branch (the notebook clones it), Ido runs the notebook once on Colab and unzips the result, then `python -m src.evaluation.llr_models --out results/metrics/f16_llr_models`.
+
+## 2026-12-30 — Ido — f6: placement variation ready, generation queued (with Claude)
+- New `configs/prompt_template_start.yaml`: "Answer in Hebrew." / "ענה בעברית." comes before the prompt instead of at the end, in both conditions; the wording and the length instruction do not change. No change to `src/data/generate.py` (it already takes `--template`); a test checks that only the place differs.
+- `data/processed/f6_inputs.jsonl`: the 298 c3 test prompts, so each answer can be compared with the c2 answer to the same prompt. 596 answers per generator. Proposed by Claude, approved by Ido the same day. No detector or setting may be chosen from these answers.
+- Checked: dry run and tests; the settings hashes of the main setup are unchanged, so the running f14 generation is not affected.
+- Russian is not prepared: still an open question (`docs/OPEN_QUESTIONS.md`).
+- Generation is queued on Ido's Mac: for each generator it starts when f14 ends there (both use the same NVIDIA limit). Command:
+  `python -m src.data.generate run --inputs data/processed/f6_inputs.jsonl --run-name f6_start --template configs/prompt_template_start.yaml`
+
+## 2026-12-30 — Ido — f14: confirmation set translated, generation running (with Claude)
+- Oren approves f14 (stated by Ido, D-051). `python -m src.data.translation_sample --stage f14` drew 600 prompts (seed 20261230, 200 per task type), none from the pilot or c1. One drawn prompt had the same text as a c1 prompt apart from punctuation, so it was excluded and the sample drawn again before any translation.
+- Translation: 600 of 600 ok, `claude-opus-5-5`, settings hash `48e11770e2ce071c` (as in c1). Claude read the translations with a missing number, unusual length, extra line breaks or mostly Latin text. One was broken: `dolly-9089` came back with the name Gershwin in mixed Hebrew and Latin letters in all 7 attempts. The corrected line that the model itself wrote in 5 of them is used; the record has a `manual_fix` field.
+- Generation: run name `f14_confirm`, 1,200 answers per generator, started on Ido's Mac. Served models and settings hashes equal those of c2. **Not finished yet.** The answers are not to be read or trained on before the detectors are frozen.
+- Next: Oren fills in `data/samples/f14_review_check_1.csv` (30 translations) and writes the f15 rules; Claude checks the counts when generation ends.
+
+## 2026-12-30 — Ido — f12 and f13: prompt-aware detector and e5 classifier, train only (with Claude)
+- New `src/evaluation/prompt_aware.py` and `tests/test_prompt_aware.py`. Report: `results/metrics/f12_f13_detectors.md`; out-of-fold scores: `results/predictions/f12_f13_detectors_train_oof.jsonl`. **The test set was not used**, so neither task is finished.
+- Out-of-fold AUC, gpt-5-mini | Nemotron: surface features 0.520 | 0.587; f12 0.581 [0.565, 0.598] | 0.642 [0.626, 0.658]; e5 (f13) 0.544 | 0.563; f12 with e5 0.598 | 0.620.
+- f12 minus surface: +0.062 [+0.043, +0.081] and +0.055 [+0.043, +0.068], Holm p 0.002 for both. Among answers of similar length f12 gets 0.576 and 0.612, and labels swapped within prompts give 0.50.
+- e5 alone: no significant gain on gpt-5-mini after correction (+0.024, Holm p 0.091) and significantly worse than the surface features on Nemotron (-0.023, Holm p 0.005). Added to f12 it raises the AUC on gpt-5-mini and lowers it on Nemotron; those two differences were not tested.
+- Where the f12 signal comes from: on gpt-5-mini mostly the likelihood ratio (0.564 alone); on Nemotron the ratio (0.587) and the word overlap (0.569) each add to the surface features.
+- Limits: f12 needs the prompt in both languages, so it is not comparable one to one with the answer-only methods. Part of the cue may be the wording of our translation. The feature sets follow the earlier trial on the same train data, so the numbers may be slightly optimistic; the confirmation set is the real check.
+- Next: freeze the versions, then score the test set once.
+
+## 2026-12-30 — Ido — New tasks f12 to f15 after a trial of new detectors on train (with Claude)
+- Ido asked whether more data, another model or another idea could give a stronger result. Claude ran one-off trials on **train only** (fixed c3 folds, grouped by prompt); the test set was not used. The scripts are not in the repo; f12 and f13 will add proper code.
+- Out-of-fold AUC, gpt-5-mini | Nemotron: 12 surface features 0.521 | 0.587; e5 embeddings + LR 0.555 | 0.571; surface features + word overlap with the prompt + likelihood ratio under Qwen2.5-0.5B (answer given the English prompt vs given the Hebrew prompt) 0.583 | 0.645; the same plus e5 0.603 | 0.629.
+- Checks on the last two: labels shuffled within prompts give 0.50 to 0.51; length-matched AUC (within 10 characters) is 0.576 and 0.605 on gpt-5-mini, 0.614 and 0.594 on Nemotron.
+- Learning curves of the surface, TF-IDF and e5 models rise by about 0.01 or less per doubling of the train prompts, so more training data alone is not expected to change the picture.
+- Limits: several variants were tried, so these numbers may be slightly optimistic. The overlap cue may partly reflect the wording of the translated prompts.
+- Board and `docs/ROADMAP.md`: added f12 (prompt-aware detector) and f13 (e5 classifier), which Ido and Oren want to try, and f14 and f15 (confirmation set), which are proposals (`docs/OPEN_QUESTIONS.md`). f10 now also depends on f12 and f13.
+- Later the same day, at Ido's request, the open tasks were split again: generation and training to Ido, statistics and analysis to Oren (f6, f14 to Ido; f10, g4 to Oren; f9 and f15 shared, with the parts written on the board). f8 now also depends on f6 and f12, and f9 on f12. Oren has not confirmed yet (`docs/OPEN_QUESTIONS.md`).
+- Next: f12 and f13.
+
+## 2026-12-30 — Ido — f4 and f5: DPO results on test (with Claude)
+- Ido ran `notebooks/07_dpo_f4_f5_colab.ipynb` once on Colab (T4), settings unchanged. Scores: `results/experiment_logs/f2_dpo/*_final_both*`; report: `results/metrics/f4_f5_transfer.md`. The trained adapters are kept by Ido, outside the repo.
+- The retrained per-generator models match f2: same test AUC (0.506 and 0.565), Spearman of the scores 1.000 and 0.993.
+- f4, joint minus own: gpt-5-mini 0.499 vs 0.506 (-0.007 [-0.032, +0.017]), Nemotron 0.566 vs 0.565 (+0.001 [-0.014, +0.016]). One joint DPO model does as well as two separate ones; on gpt-5-mini neither is above chance. DictaBERT (d4) shows the same pattern.
+- f5, DPO transfer: gpt-5-mini to Nemotron 0.544 [0.512, 0.576] (Holm p 0.058), Nemotron to gpt-5-mini 0.497 [0.472, 0.523]. No significant loss against the own model, but there was little to lose.
+- Exploratory, added after seeing the results, one-off with `dpo_analysis.matched_auc` (answers within 10 characters): every DPO model is at chance on both generators, 0.503 to 0.508, all intervals include 0.5. So the DPO signal on Nemotron, and its apparent transfer, are explained by answer length (H answers are longer there, and the score falls with length).
+- Correction to the entry below: with DPO in the table the Holm p of the surface features (joint minus own, Nemotron) is 0.0504 instead of 0.042, so no f4 difference is significant.
+- Conclusion: no evidence of a cue shared by the two generators beyond length.
+- Limits: one training seed, one small model; the joint model saw twice as many pairs.
+- f4 and f5 are checked off on the board. Next: review and merge the pull request.
+
+## 2026-12-30 — Ido — f4 and f5: code, notebook and the results that need no training (with Claude)
+- Branch `ido/f4-f5-transfer`. New `src/evaluation/transfer.py`, `tests/test_transfer.py` and `notebooks/07_dpo_f4_f5_colab.ipynb`; `src/training/dpo_c3.py` got `--score-both` (scores the held-out answers of both generators) and `--save-adapter`. Partial results: `results/metrics/f4_f5_transfer.md`.
+- **The DPO models of f4 and f5 are not trained yet.** One notebook run covers both tasks: three models (gpt-5-mini, Nemotron, both), f2 settings, each scored on the test answers of both generators. The per-generator models are trained again because the f2 models were not kept; the f2 scores stay the reported ones, and the agreement of the two runs is reported.
+- Rules fixed before that run are in the docstring of `transfer.py`. The joint model sees twice as many pairs, so f4 does not isolate the effect of mixing generators.
+- Joint minus own, test AUC, methods already available: DictaBERT (d4) +0.007 [-0.025, +0.039] on gpt-5-mini and -0.005 [-0.023, +0.013] on Nemotron. The surface features lose slightly on Nemotron (-0.010 [-0.017, -0.003], Holm p 0.042). No method gains from joint training.
+- Transfer of the simple methods: trained on gpt-5-mini and tested on Nemotron, the surface features fall from 0.609 to 0.525 (-0.084 [-0.118, -0.050], Holm p 0.002). Length alone gives 0.402 [0.377, 0.427], below chance: the length cue learned on gpt-5-mini points the wrong way in Nemotron. In the other direction no loss is significant, but the own-generator AUCs on gpt-5-mini are close to 0.5 to begin with.
+- Perplexity: the E - H difference has opposite signs in the two generators, on train and on test. Only the test intervals exclude zero in both; on gpt-5-mini train the interval includes zero. So a direction learned on one generator does not carry over to the other (AUC 0.478 and 0.467).
+- DictaBERT transfer was not run; the board asks for DPO and perplexity only.
+- Checked: all tests pass; a local trial of the joint model on 10 prompts of train, scored on fold 0, ran end to end. The notebook itself has not run on Colab.
+- Next: Ido runs the notebook once, then rerun `transfer.py` and check off f4 and f5.
+
 ## 2026-12-30 — Oren — f3 robustness check planned: one more judge model, Gemini Neon (rules written before the run)
 - Question: does the f3 result (Gemini Helium at chance) hold for a second model? Chosen by Oren; not confirmed by Ido yet (`docs/OPEN_QUESTIONS.md`).
 - Setup: `gemini-4-neon-medium`; prompt, 6 examples, effort level and test set (1,192 answers, zero-shot and few-shot) as for Helium (D-049). Only the model changes.

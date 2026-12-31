@@ -1,0 +1,60 @@
+{
+ "model": "Qwen/Qwen2.5-0.5B",
+ "settings": {
+  "generator": "gpt-5-mini",
+  "limit": null,
+  "lr": 1e-05,
+  "epochs": 3.0,
+  "batch_size": 2,
+  "seed": 20261204,
+  "final": true,
+  "score_both": true
+ },
+ "train_seconds": 875,
+ "steps": 1788,
+ "score_seconds": 136,
+ "test": {
+  "auc": 0.522,
+  "ci95": [
+   0.499,
+   0.544
+  ],
+  "paired_accuracy": 0.544,
+  "n_answers": 1192,
+  "n_prompts": 298,
+  "spearman_length": -0.373
+ },
+ "test_gpt-5-mini": {
+  "auc": 0.506,
+  "ci95": [
+   0.475,
+   0.536
+  ],
+  "paired_accuracy": 0.52,
+  "n_answers": 596,
+  "n_prompts": 298,
+  "spearman_length": -0.367
+ },
+ "test_nemotron": {
+  "auc": 0.539,
+  "ci95": [
+   0.507,
+   0.57
+  ],
+  "paired_accuracy": 0.569,
+  "n_answers": 596,
+  "n_prompts": 298,
+  "spearman_length": -0.402
+ },
+ "seen_in_training": {
+  "auc": 0.859,
+  "ci95": [
+   0.797,
+   0.918
+  ],
+  "paired_accuracy": 0.9,
+  "n_answers": 100,
+  "n_prompts": 50,
+  "spearman_length": -0.376
+ }
+}

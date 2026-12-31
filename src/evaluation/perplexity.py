@@ -52,7 +52,10 @@ def answer_losses(texts: list[str], tokenizer, model, batch_size: int = 4) -> li
             logits = model(input_ids=x, attention_mask=mask).logits[:, :-1].float()
         loss = torch.nn.functional.cross_entropy(logits.transpose(1, 2), x[:, 1:], reduction="none")
         n = mask[:, 1:].sum(1)
-        for i, value, count in zip(batch, ((loss * mask[:, 1:]).sum(1) / n).tolist(), n.tolist()):
+        values = ((loss * mask[:, 1:]).sum(1) / n).tolist()
+        if not np.isfinite(values).all():
+            raise ValueError("the model returned a non-finite loss (half-precision overflow?)")
+        for i, value, count in zip(batch, values, n.tolist()):
             out[i] = (value, count)
         del logits, loss
         if model.device.type == "mps":

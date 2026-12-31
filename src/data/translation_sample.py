@@ -3,13 +3,14 @@
 Usage (from the repo root):
     python -m src.data.translation_sample            # b3 pilot sample
     python -m src.data.translation_sample --stage c1 # final list (D-035)
+    python -m src.data.translation_sample --stage f14 # confirmation set
 
 Reads the b1 candidate pool, drops flagged and time-sensitive prompts, and
 draws a fixed-seed sample per task type (see configs/translation.yaml).
 Review groups are assigned here, before any translation exists, so the
 hand-checked prompts cannot be picked by how their translations look.
 
-Writes (with --stage c1: c1_prompts_en.jsonl and c1_sample_counts.json):
+Writes (with --stage c1 or f14: <stage>_prompts_en.jsonl and <stage>_sample_counts.json):
 - data/processed/b3_prompts_en.jsonl        the sampled English prompts
 - results/metrics/b3_sample_counts.json     pool and sample counts
 """
@@ -130,9 +131,10 @@ def count_summary(candidates: list[dict], sample: list[dict], settings: dict) ->
 
 
 def load_exclude(settings: dict) -> frozenset[str]:
-    if not settings.get("exclude"):
-        return frozenset()
-    return frozenset(r["prompt_id"] for r in read_jsonl(REPO_ROOT / settings["exclude"]))
+    files = settings.get("exclude") or []
+    files = [files] if isinstance(files, str) else files
+    ids = {r["prompt_id"] for f in files for r in read_jsonl(REPO_ROOT / f)}
+    return frozenset(ids | set(settings.get("exclude_ids") or []))
 
 
 def stage_paths(stage: str) -> tuple[Path, Path]:
@@ -145,7 +147,7 @@ def stage_paths(stage: str) -> tuple[Path, Path]:
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Sample prompts to translate.")
-    parser.add_argument("--stage", default="b3", choices=["b3", "c1"])
+    parser.add_argument("--stage", default="b3", choices=["b3", "c1", "f14"])
     args = parser.parse_args(argv)
 
     settings = load_config()["sample" if args.stage == "b3" else f"{args.stage}_sample"]
