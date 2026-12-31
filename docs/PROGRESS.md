@@ -4,6 +4,11 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-31 — Oren — f3: both judges go into the final, pull request 31 merged (with Claude)
+- Ido approved (stated by Oren): the final reports Gemini Helium and Gemini Neon together, with one conclusion, that neither detects the prompt language significantly better than chance (D-053).
+- Pull request 31 merged into `main`. `README.md` and `docs/PROJECT.md` (methods, item 5) now name both judges.
+- Still open: whether Neon also enters the f7 table (`docs/OPEN_QUESTIONS.md`). f7 was not changed.
+
 ## 2026-12-31 — Oren — f3 robustness check: Gemini Neon gives the same conclusion (with Claude)
 - The run followed the rules written on 2026-12-30: one extra model, `gemini-4-neon-medium`, everything else as for Helium (D-049). All 1,192 test answers scored in both modes. Branch `oren/f3-neon`, pull request 31 (not merged yet).
 - Test AUC, Neon (Helium): gpt-5-mini zero-shot 0.531 (0.517), few-shot 0.539 (0.529); Nemotron zero-shot 0.524 (0.508), few-shot 0.519 (0.500). Neon is 0.010 to 0.019 higher in every cell, but no difference is significant (p 0.25 to 0.49).

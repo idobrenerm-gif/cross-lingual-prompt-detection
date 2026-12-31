@@ -41,7 +41,7 @@ The lecturer's specification names a fine-tuned BERT judge; after the interim pr
 2. DictaBERT, fine-tuned as a binary classifier: comparison model, 3 seeds.
 3. Perplexity of the answer under an untrained causal LM, Qwen2.5-0.5B (f11, done).
 4. DPO-like training of the same model with LoRA (f2), per generator and jointly (f4).
-5. Off-the-shelf LLM judge (Gemini), zero-shot and few-shot (f3).
+5. Off-the-shelf LLM judge, zero-shot and few-shot (f3): Gemini Helium, and Gemini Neon as a robustness check (D-049, D-053).
 
 ## Analysis
 - Statistical hypothesis testing (results are expected to be mixed): paired tests between conditions and models, confidence intervals, correction for multiple comparisons.

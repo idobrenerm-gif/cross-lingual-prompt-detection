@@ -424,3 +424,15 @@ D-001 to D-009 were agreed before the repo was set up and were recorded here on 
   - All work and all choices use the c3 train part only. Every attempt is reported, including those that do not help.
   - After f18 one version is chosen and frozen. Then f12 and f13 are closed with a single run on the test set, and the frozen version goes to f15.
 - Why: a better result is the main goal, and f12 uses a small untrained model and only the total and the mean per answer. The more versions are tried, the more optimistic the train numbers get, so the test set stays closed and the confirmation set (D-051) is the final check.
+
+## D-053 — The final reports two LLM judges (f3): Gemini Helium and Gemini Neon
+- Date: 2026-12-31
+- By: both (proposed by Oren; Ido's approval stated by Oren on 2026-12-31)
+- Status: Active. Adds to D-049
+- Decision:
+  - `gemini-4-neon-medium` is reported next to `gemini-helium-medium`, as a robustness check with the same prompt, examples and test answers. No further judge model is added.
+  - Conclusion to report: neither model, zero-shot or with 6 examples, detects the prompt language significantly better than chance, and Neon is not significantly better than Helium.
+  - Test AUC, Helium | Neon: gpt-5-mini zero-shot 0.517 | 0.531, few-shot 0.529 | 0.539; Nemotron zero-shot 0.508 | 0.524, few-shot 0.500 | 0.519.
+  - Reported with it: one Neon interval is just above 0.5 without correction (gpt-5-mini few-shot, [0.503, 0.574]); after Holm over the 4 Neon cells p = 0.12.
+- Why: with one model the result could be a limit of that model. Two models with the same result make the conclusion stronger, although a small effect cannot be ruled out.
+- Not covered: whether f7 also includes Neon; it covers Helium only (`docs/OPEN_QUESTIONS.md`).

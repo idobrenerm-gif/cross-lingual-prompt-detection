@@ -39,6 +39,7 @@ Course project, *Large Language Models and Their Applications* (Dr. Alexander Ap
 | Baselines | [results/metrics/d3_baselines.md](results/metrics/d3_baselines.md) |
 | Error analysis | [results/metrics/e8_error_groups.md](results/metrics/e8_error_groups.md) |
 | All answer-only methods compared (after the interim) | [results/metrics/f7_detectability.md](results/metrics/f7_detectability.md) |
+| LLM judges without training (Gemini Helium and Neon): neither is significantly better than chance | [Helium](results/metrics/f3_llm_judge.md), [Neon](results/metrics/f3_llm_judge_neon.md), [comparison](results/metrics/f3_judge_neon_vs_helium.md) |
 | Joint vs per-generator training, transfer between generators | [results/metrics/f4_f5_transfer.md](results/metrics/f4_f5_transfer.md) |
 | Prompt-aware detector, train part only so far | [f16](results/metrics/f16_llr_models.md), [f17](results/metrics/f17_token_llr.md) |
 | Pilot study | [docs/PILOT_SUMMARY.md](docs/PILOT_SUMMARY.md) |
