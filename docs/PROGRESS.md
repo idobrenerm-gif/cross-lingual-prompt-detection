@@ -4,6 +4,14 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-31 — Ido — f9: DPO models with 3 seeds, results (with Claude)
+- The Kaggle notebook ran (T4 x2, commit bc891f7): six trainings, none failed. With the f2 runs that is 3 seeds per model. New `src/evaluation/dpo_seeds.py`; results in `results/metrics/f9_dpo_seeds.md`. Test answers, reporting only (D-041).
+- Mean test AUC (SD over seeds) on gpt-5-mini | Nemotron answers: trained on gpt-5-mini 0.506 (0.001) | 0.542 (0.003); on Nemotron 0.499 (0.002) | 0.564 (0.004); joint 0.501 (0.002) | 0.565 (0.001).
+- The f2 to f5 numbers do not depend on the seed. DPO-like training stays at chance on gpt-5-mini with every seed (each interval includes 0.5) and weak but above 0.5 on Nemotron. Joint training does not help.
+- The SD covers the training seed only. The interval over prompts, about ±0.03 per run, is the uncertainty to report.
+- Checked: the runs differ only in the seed, every run scored all 1,192 test answers, and the AUC computed again from the scores matches each run's file.
+- f9 stays open: Oren's part is unchanged.
+
 ## 2026-12-31 — Ido — f6: placement answers generated, not analyzed yet (with Claude)
 - `data/raw/generations/f6_start/`: 596 of 596 ok for both generators (298 c3 test prompts x 2 conditions), nothing missing. Generation ended on 2026-12-30. Nemotron needed several passes; its 67 failed attempts (63 rate limits, 2 empty answers, 1 timeout, 1 token limit) stay in the file as `error` lines.
 - Technical checks only: one ok answer per sample id, all prompts from `f6_inputs.jsonl`, every answer ended with `stop`, one served model and one settings hash per generator (`b81f5ea71990ca98`, `37e79cad4a18d866`; they differ from c2 because the prompt wording is part of the hash). No answer lacks Hebrew letters; 4 (gpt-5-mini) and 10 (Nemotron) are over 280 characters.
