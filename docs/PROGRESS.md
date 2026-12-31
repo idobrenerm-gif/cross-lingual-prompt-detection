@@ -11,6 +11,29 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 - Checked: all 108 tests pass, among them that the settings hash of the Claude translations is unchanged. Not checked: a real call, because the CLI is not installed on Ido's Mac.
 - Next: Oren approves or changes the rules (`docs/OPEN_QUESTIONS.md`), then runs the 9-prompt trial. The scoring and analysis code is still to be written.
 
+## 2026-12-31 — Ido — f9: DPO models with 3 seeds, results (with Claude)
+- The Kaggle notebook ran (T4 x2, commit bc891f7): six trainings, none failed. With the f2 runs that is 3 seeds per model. New `src/evaluation/dpo_seeds.py`; results in `results/metrics/f9_dpo_seeds.md`. Test answers, reporting only (D-041).
+- Mean test AUC (SD over seeds) on gpt-5-mini | Nemotron answers: trained on gpt-5-mini 0.506 (0.001) | 0.542 (0.003); on Nemotron 0.499 (0.002) | 0.564 (0.004); joint 0.501 (0.002) | 0.565 (0.001).
+- The f2 to f5 numbers do not depend on the seed. DPO-like training stays at chance on gpt-5-mini with every seed (each interval includes 0.5) and weak but above 0.5 on Nemotron. Joint training does not help.
+- The SD covers the training seed only. The interval over prompts, about ±0.03 per run, is the uncertainty to report.
+- Checked: the runs differ only in the seed, every run scored all 1,192 test answers, and the AUC computed again from the scores matches each run's file.
+- f9 stays open: Oren's part is unchanged.
+
+## 2026-12-31 — Ido — f17: result, token features replace f12_all by the rule (with Claude)
+- The notebook ran on Kaggle (T4, commit 4927b7c) and scored all 4,768 train answers. Results: `results/metrics/f17_token_llr.md`. Train only; the test set and f14 were not used.
+- Out-of-fold AUC, `f12_all` to `f17`: gpt-5-mini 0.661 to **0.672** (+0.011 [+0.004, +0.017], Holm p 0.004); Nemotron 0.675 to **0.676** (+0.001 [-0.003, +0.005], p 0.710). The rule fixed before the run picks **`f17`**: a higher average, a significant gain for one generator and no loss.
+- The gain is small and only for gpt-5-mini. For Nemotron the token features add nothing measurable. Length-matched AUC: 0.672 and 0.655; with swapped labels about 0.5.
+- **One check was changed after the scores existed, before any AUC was seen.** The code required a correlation above 0.99 between the summed token ratios and the f16 ratios; it was 0.966, so the run stopped. The log-probabilities themselves agree (0.9998 for each prompt, same token counts, no bias); the f16 totals subtract two separate 8-bit passes in other batches and differ by about 1 nat, which is large next to the ratio. That 8-bit noise is the cause is likely, not proven. The check now requires 0.999 per prompt and 0.95 for the ratio, and still catches swapped prompts and misaligned answers. The decision rule did not change.
+- Extra run after the result, descriptive only: with the DictaLM 2.0 ratio of the new run in place of the f16 one, `f12_all` gets 0.664 and 0.675, and `f17` 0.676 and 0.675. So the gain for gpt-5-mini is not only a cleaner measurement of the ratio.
+- Consequence: scoring the test part and f14 for the frozen detector now also needs token scores of DictaLM 2.0 (`SEALED` in the notebook).
+
+## 2026-12-31 — Ido — f17: token-level features, code and notebook ready, not run yet (with Claude)
+- Second of the three improvements of D-052. New `src/evaluation/token_llr.py`, `tests/test_token_llr.py` and `notebooks/10_token_llr_f17_gpu.ipynb` (Kaggle or Colab). **No result yet: the token scores do not exist.**
+- Fixed before the run, in the docstring: DictaLM 2.0; five features of the per-token ratio (spread, 3 highest, 3 lowest, first 5 tokens, share of positive tokens); one candidate, `f17` = `f12_all` + these features. It replaces `f12_all` only with a higher averaged AUC, a significant gain for at least one generator and no significant loss. This is stricter than the f16 rule, so that noise does not add features. Train only.
+- The same script can score the c3 test part and f14 with the four models of `f12_all`, so that the frozen detector needs no further GPU run. This is off in the notebook (`SEALED = False`) until both agree; the files would stay unused until the freeze.
+- Checked: with Qwen2.5-0.5B on 12 train answers the token values add up to the saved f12 totals (largest difference 0.0004); the tokenizers of the three f16 models split every answer of train, test and f14 the same way after both prompts; the comparison ran end to end on made-up token values, which were not kept, and gives the f16 AUCs for `f12_all` (0.661 and 0.675); the notebook's job cell ran with a stand-in for the scoring. Not checked: the run on a GPU.
+- Next: Ido runs the notebook and unzips the result, then `python -m src.evaluation.token_llr --out results/metrics/f17_token_llr`.
+
 ## 2026-12-31 — Ido — f6: placement answers generated, not analyzed yet (with Claude)
 - `data/raw/generations/f6_start/`: 596 of 596 ok for both generators (298 c3 test prompts x 2 conditions), nothing missing. Generation ended on 2026-12-30. Nemotron needed several passes; its 67 failed attempts (63 rate limits, 2 empty answers, 1 timeout, 1 token limit) stay in the file as `error` lines.
 - Technical checks only: one ok answer per sample id, all prompts from `f6_inputs.jsonl`, every answer ended with `stop`, one served model and one settings hash per generator (`b81f5ea71990ca98`, `37e79cad4a18d866`; they differ from c2 because the prompt wording is part of the hash). No answer lacks Hebrew letters; 4 (gpt-5-mini) and 10 (Nemotron) are over 280 characters.
