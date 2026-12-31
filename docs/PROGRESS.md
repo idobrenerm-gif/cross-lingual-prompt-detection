@@ -4,6 +4,12 @@ Newest entries on top. Format: `## YYYY-MM-DD — Name — short title`, followe
 
 ---
 
+## 2026-12-31 — Ido — f6: placement answers generated, not analyzed yet (with Claude)
+- `data/raw/generations/f6_start/`: 596 of 596 ok for both generators (298 c3 test prompts x 2 conditions), nothing missing. Generation ended on 2026-12-30. Nemotron needed several passes; its 67 failed attempts (63 rate limits, 2 empty answers, 1 timeout, 1 token limit) stay in the file as `error` lines.
+- Technical checks only: one ok answer per sample id, all prompts from `f6_inputs.jsonl`, every answer ended with `stop`, one served model and one settings hash per generator (`b81f5ea71990ca98`, `37e79cad4a18d866`; they differ from c2 because the prompt wording is part of the hash). No answer lacks Hebrew letters; 4 (gpt-5-mini) and 10 (Nemotron) are over 280 characters.
+- **No result yet:** no detector was run on these answers. They belong to test prompts, so no detector or setting may be chosen from them.
+- Next: run the frozen detectors on them (after f16 to f18) and compare with the c2 answers to the same prompts. The source-language part of f6 (Russian) is still not decided (`docs/OPEN_QUESTIONS.md`).
+
 ## 2026-12-30 — Ido — f14 answers generated, branch merged into `main` (with Claude)
 - `data/raw/generations/f14_confirm/`: gpt-5-mini 1,200 of 1,200 ok, Nemotron 1,197 of 1,200. The three missing Nemotron answers (`dolly-10698` E, `dolly-13543` H, `no_robots-670132d3...` E) kept reaching the 4,096-token limit with an empty answer, so the retries were stopped and the settings were not changed. How to treat those prompts is part of the f15 rules (`docs/OPEN_QUESTIONS.md`).
 - Technical checks only, nobody read the answers (D-051): one ok answer per sample id, all prompts from `f14_inputs.jsonl`, every answer ended with `stop`, one served model and one settings hash per generator, equal to c2 (`5718bb7cd46175a1`, `59f16a4365063205`). Per generator 4 answers have no Hebrew letters; 13 (gpt-5-mini) and 16 (Nemotron) are over 280 characters. Not cleaned yet.
